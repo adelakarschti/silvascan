@@ -1,0 +1,12 @@
+earthengine-api
+geemap
+numpy
+pandas
+geopandas
+rasterio
+shapely
+pyproj
+scikit-learn
+matplotlib
+codecarbon
+jupyter

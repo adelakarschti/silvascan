@@ -108,7 +108,7 @@ Map.addLayer(roi, {color: 'white'}, 'Zona SilvaScan T-01', true, 0.3);
 // LABEL (new version)
 Export.image.toDrive({
   image: label,
-  description: 'silvascan_label_2020_2024_min05ha_v2',
+  description: 'silvascan_label_2020_2024_min05ha',
   folder: 'silvascan',
   region: exportRegion,
   crs: CRS,

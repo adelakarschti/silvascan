@@ -7,7 +7,7 @@ import numpy as np
 ROOT_DIR = Path(__file__).resolve().parents[2]
 
 features_path = ROOT_DIR / "data" / "raw" / "silvascan_features_2019_2024.tif"
-labels_path = ROOT_DIR / "data" / "labels" / "silvascan_label_2020_2024_min05ha.tif"
+labels_path = ROOT_DIR / "data" / "labels" / "silvascan_label_2020_2024_min05ha_v2.tif"
 
 with rasterio.open(features_path) as a, rasterio.open(labels_path) as b:
     print("crs:", a.crs == b.crs) # should show true

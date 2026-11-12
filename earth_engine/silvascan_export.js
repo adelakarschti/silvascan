@@ -1,56 +1,66 @@
+// SilvaScan T-01: labels (0 stable, 1 clear-cut >= 0.5 ha, 255 ignored)
+// Expected histogram (export grid): 0 ~ 2,357,046 | 1 ~ 74,819 | 255 ~ 1,695,946
+// Features (17 bands) were exported earlier with EXPORT_FEATURES = true.
+
 // ==========================================
-// 1. ZONA DE STUDIU SILVASCAN (T-01)
+// 1. ZONE AND EXPORT GRID
 // ==========================================
 var roi = ee.Geometry.BBox(25.0, 47.2, 25.26, 47.38);
 
+var CRS = 'EPSG:32635';
+// [pixel, 0, x_left, 0, -pixel, y_up] = grid for features files
+var GRID = [10, 0, 348510, 0, -10, 5249340];
+// UTM rectangle which covers the whole raster (2015 x 2049 px), slightly withdrawn 1 m
+var exportRegion = ee.Geometry.Rectangle([348511, 5228851, 368659, 5249339], CRS, false);
+
 // ==========================================
-// 2. DATE HANSEN SI DEFINITII
+// 2. HANSEN AND DEFINITIONS
 // ==========================================
 var hansen = ee.Image('UMD/hansen/global_forest_change_2024_v1_12');
-var treeCover2000 = hansen.select(['treecover2000']);
-var lossYear = hansen.select(['lossyear']);
+var treeCover2000 = hansen.select('treecover2000');
+var lossYear = hansen.select('lossyear');
+var hProj = lossYear.projection();   // native grid Hansen (~30 m)
 
-var MIN_HA = 0.5;  // suprafata minima a unui clear-cut (ha)
+// 10 pixela Hansen ~ 0.52 ha (9 pixels ~ 0.47 ha), so >= 10 pixel = 0.5 ha
+var MIN_PIXELS = 10;
 
-// Pierdere 2020-2024 pe teren cu >=30% acoperire in 2000
-var lossMask = lossYear.gte(20).and(lossYear.lte(24))
-  .and(treeCover2000.gte(30)).selfMask();
+// 1 = loss 2020-2024 on land with >=30% coverage in 2000
+var lossBin = lossYear.gte(20).and(lossYear.lte(24))
+  .and(treeCover2000.gte(30)).unmask(0);
 
-// Padure stabila: >=30% acoperire in 2000 si nicio pierdere pana in 2024
-var stable = treeCover2000.gte(30).and(lossYear.eq(0));
+// size of each spot (neighboring pixels, diagonal included), on grid Hansen
+var patchSize = lossBin.connectedPixelCount(128, true).reproject(hProj);
+var bigLoss = lossBin.and(patchSize.gte(MIN_PIXELS));
+
+// stable forest: >=30% coverage in 2000 and no loss until 2024
+var stable = treeCover2000.unmask(0).gte(30).and(lossYear.unmask(0).eq(0));
 
 // ==========================================
-// 3. PETE DE PIERDERE (aceeasi metoda ca in tabelul de praguri)
+// 3. LABEL: 0 = stable forest, 1 = clear-cut >= 0.5 ha, 255 = ignored
 // ==========================================
-var patches = lossMask.reduceToVectors({
-  geometry: roi,
-  scale: 30,
-  crs: hansen.select('lossyear').projection(),
-  geometryType: 'polygon',
-  eightConnected: true,
+var ll = ee.Image.pixelLonLat();
+var insideRoi = ll.select('longitude').gte(25.0).and(ll.select('longitude').lt(25.26))
+  .and(ll.select('latitude').gte(47.2)).and(ll.select('latitude').lt(47.38));
+
+var label = ee.Image(255)
+  .where(stable, 0)
+  .where(bigLoss, 1)
+  .where(insideRoi.not(), 255)     // edges out of the zone = ignored
+  .rename('label')
+  .toUint8();
+
+// VERIFYING: waiting 1 ~ 75.000, 0 = millions, 255 = margins (~190.000) + ignored
+var hist = label.reduceRegion({
+  reducer: ee.Reducer.frequencyHistogram(),
+  geometry: exportRegion,
+  crs: CRS,
+  crsTransform: GRID,
   maxPixels: 1e9
 });
-
-patches = patches.map(function (f) {
-  return f.set('ha', f.geometry().area(1).divide(10000));
-});
-
-var bigPatches = patches.filter(ee.Filter.gte('ha', MIN_HA));
-var smallPatches = patches.filter(ee.Filter.lt('ha', MIN_HA));
-
-// Verificare: asteptam ~346 pete / ~754.2 ha si ~568 pete / ~118.4 ha
-print('Pete >= 0.5 ha (nr, ha):', bigPatches.size(), bigPatches.aggregate_sum('ha'));
-print('Pete < 0.5 ha (nr, ha):', smallPatches.size(), smallPatches.aggregate_sum('ha'));
+print('Labels pixels (exporting grid):', hist);
 
 // ==========================================
-// 4. ETICHETE: 1 = clear-cut (>=0.5 ha), 0 = padure stabila, rest = ignorat
-// ==========================================
-var clearcut = ee.Image().byte().paint(bigPatches, 1).unmask(0).eq(1);
-var label = ee.Image(0).where(clearcut, 1)
-  .updateMask(clearcut.or(stable)).rename('label').clip(roi);
-
-// ==========================================
-// 5. COMPOZITE SENTINEL-2 (mediana de vara, masca de nori Cloud Score+)
+// 4. COMPOZITE SENTINEL-2 (for visual verification and reproducing)
 // ==========================================
 var csPlus = ee.ImageCollection('GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED');
 var BANDS = ['B2', 'B3', 'B4', 'B8', 'B11', 'B12'];
@@ -80,44 +90,48 @@ var after = addIndices(composite(2024));
 var dnbr = before.select('NBR').subtract(after.select('NBR')).rename('dNBR');
 
 // ==========================================
-// 6. VERIFICARE VIZUALA
+// 5. VISUAL VERIFICATION
 // ==========================================
 Map.setOptions('SATELLITE');
 Map.centerObject(roi, 11);
-
 var rgb = {bands: ['B4', 'B3', 'B2'], min: 0, max: 3000};
 Map.addLayer(before, rgb, 'Sentinel-2 vara 2019', false);
 Map.addLayer(after, rgb, 'Sentinel-2 vara 2024', false);
 Map.addLayer(dnbr, {min: -0.2, max: 0.8, palette: ['white', 'yellow', 'red']}, 'dNBR', false);
-Map.addLayer(label.eq(0).selfMask(), {palette: ['004D1A']}, 'Eticheta 0: padure stabila', false);
-Map.addLayer(label.updateMask(label), {palette: ['00FFFF']}, 'Eticheta 1: clear-cut >= 0.5 ha', true);
-Map.addLayer(smallPatches, {color: 'yellow'}, 'Pete < 0.5 ha (ignorate)', false);
+Map.addLayer(label.updateMask(label.neq(255)), {min: 0, max: 1, palette: ['004D1A', '00FFFF']},
+  'Eticheta (verde = stabil, cian = clear-cut)', true);
 Map.addLayer(roi, {color: 'white'}, 'Zona SilvaScan T-01', true, 0.3);
 
 // ==========================================
-// 7. EXPORT (o singura persoana, o singura data, din fila Tasks)
+// 6. EXPORT
 // ==========================================
-var features = before.regexpRename('$', '_pre')
-  .addBands(after.regexpRename('$', '_post'))
-  .addBands(dnbr)
-  .toFloat();
-
-var exportParams = {
-  region: roi,
-  scale: 10,
-  crs: 'EPSG:32635',
+// LABEL (new version)
+Export.image.toDrive({
+  image: label,
+  description: 'silvascan_label_2020_2024_min05ha_v2',
+  folder: 'silvascan',
+  region: exportRegion,
+  crs: CRS,
+  crsTransform: GRID,
   maxPixels: 1e9,
-  fileFormat: 'GeoTIFF',
-  folder: 'silvascan'
-};
+  fileFormat: 'GeoTIFF'
+});
 
-Export.image.toDrive(Object.assign({
-  image: features,
-  description: 'silvascan_features_2019_2024'
-}, exportParams));
-
-// 1 = clear-cut, 0 = padure stabila, 255 = ignorat
-Export.image.toDrive(Object.assign({
-  image: label.unmask(255).toUint8(),
-  description: 'silvascan_label_2020_2024_min05ha'
-}, exportParams));
+// Features: already exported. kept for reproducing the output
+var EXPORT_FEATURES = false;
+if (EXPORT_FEATURES) {
+  var features = before.regexpRename('$', '_pre')
+    .addBands(after.regexpRename('$', '_post'))
+    .addBands(dnbr)
+    .toFloat();
+  Export.image.toDrive({
+    image: features,
+    description: 'silvascan_features_2019_2024',
+    folder: 'silvascan',
+    region: exportRegion,
+    crs: CRS,
+    crsTransform: GRID,
+    maxPixels: 1e9,
+    fileFormat: 'GeoTIFF'
+  });
+}

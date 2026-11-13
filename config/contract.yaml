@@ -1,0 +1,92 @@
+# SilvaScan T-01: shared data contract. Everyone reads from here; change it only after agreeing as a team.
+
+project: SilvaScan
+study_area:
+  name: SilvaScan T-01
+  aoi_file: data/aoi/silvascan_t01.geojson
+  bbox_lonlat: [25.0, 47.2, 25.26, 47.38] # min lon, min lat, max lon, max lat (EPSG:4326)
+
+grid:
+  crs: EPSG:32635 # UTM 35N
+  resolution_m: 10
+  width: 2015
+  height: 2049
+  origin_x: 348510 # left edge (m)
+  origin_y: 5249340 # top edge (m)
+  bounds: [348510, 5228850, 368660, 5249340] # xmin, ymin, xmax, ymax
+
+files:
+  features: data/raw/silvascan_features_2019_2024.tif # kept in Drive, not in Git
+  labels: data/labels/silvascan_label_2020_2024_min05ha.tif # must match the file on disk (v2 export)
+
+definitions:
+  composites:
+    before_year: 2019
+    after_year: 2024
+    window: "Jun 1 - Sep 15"
+    method: median of Sentinel-2 L2A, Cloud Score+ cs_cdf >= 0.6
+  loss_years: [2020, 2024] # Hansen v1.12 lossyear 20-24
+  treecover_min_2000_percent: 30
+  min_clearcut_ha: 0.5 # = 10 Hansen pixels (8-connected, on the 30 m Hansen grid)
+
+# Band order in the features file (17 bands, Float32). Index = band number - 1.
+bands:
+  - B2_pre
+  - B3_pre
+  - B4_pre
+  - B8_pre
+  - B11_pre
+  - B12_pre
+  - NBR_pre
+  - NDVI_pre
+  - B2_post
+  - B3_post
+  - B4_post
+  - B8_post
+  - B11_post
+  - B12_post
+  - NBR_post
+  - NDVI_post
+  - dNBR
+band_notes:
+  reflectance_bands: "B2..B12 are surface reflectance x 10000; divide by 10000 before training (especially U-Net)"
+  index_bands: "NBR, NDVI, dNBR are roughly in [-1, 1]"
+  dnbr: "NBR_pre - NBR_post (high value = vegetation lost)"
+
+label_codes:
+  stable_forest: 0
+  clearcut: 1
+  ignore: 255 # outside AOI, non-forest, old loss, loss patches < 0.5 ha; never train or score on it
+
+label_stats_expected: # from verify_rasters.py, use as a sanity check
+  0: 2357047
+  1: 74819
+  255: 1696869
+  total: 4128735 # 2015 x 2049
+
+split:
+  file: config/split_blocks.csv
+  block_px: 200 # 200 px x 10 m = 2 km blocks
+  fractions: { train: 0.6, val: 0.2, test: 0.2 }
+  seed: 42
+  min_valid_fraction: 0.2 # keep a block if >= 20% of its pixels are labelled (0 or 1)
+  n_strata: 3 # blocks grouped by clear-cut pixel count before splitting
+
+rules:
+  - "Threshold (dNBR) is chosen on train blocks only."
+  - "Hyperparameters (Random Forest, U-Net) are compared on val blocks."
+  - "Test blocks are used once, for the final evaluation."
+  - "Manual validation points are drawn from test (and val) blocks."
+  - "U-Net patches are cut inside one block, never across two blocks."
+  - "Pixels with label 255 are excluded from training and from every metric."
+
+predictions:
+  path: outputs/predictions/pred_{method}_{seed}.tif
+  format: "GeoTIFF uint8 on the same grid as the features; 1 = clear-cut, 0 = not clear-cut, 255 = invalid"
+  methods: [threshold, random_forest, unet]
+
+energy:
+  tool: codecarbon
+  phases: [training, tuning, inference] # report separately
+  repeats: 5 # runs per method, report mean and spread
+  reference_machine: TODO # fill in once decided (same machine for all methods)

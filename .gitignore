@@ -233,3 +233,4 @@ data/processed/*
 # secrete și energie
 .env
 emissions.csv
+.DS_Store

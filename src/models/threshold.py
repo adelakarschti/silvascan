@@ -1,6 +1,6 @@
-"""Alege pragul dNBR pe train și exportă predicția pe grila comună.
+"""Select the dNBR threshold on train and export predictions on the shared grid.
 
-Rulare din rădăcina proiectului: python -m src.models.threshold
+Run from the project root: python -m src.models.threshold
 """
 import json
 
@@ -14,15 +14,15 @@ from .common import (
 
 
 def choose_threshold(dnbr, labels):
-    """Maximizează F1 pentru clasa 1; la egalitate alege pragul cel mai mic."""
+    """Maximize class 1 F1; break ties by choosing the lowest threshold."""
     if dnbr.size == 0 or set(np.unique(labels)) != {0, 1}:
-        raise ValueError("Train trebuie să conțină pixeli din ambele clase: 0 și 1.")
+        raise ValueError("Train must contain pixels from both classes: 0 and 1.")
     if not np.isfinite(dnbr).all():
-        raise ValueError("Valorile dNBR de antrenare trebuie să fie finite.")
+        raise ValueError("Training dNBR values must be finite.")
 
-    # Pragurile sunt valorile distincte din train, în ordine crescătoare.
+    # Thresholds are the distinct training values in ascending order.
     precision, recall, thresholds = precision_recall_curve(labels, dnbr)
-    # Ultimul punct al curbei nu are un prag asociat.
+    # The last curve point has no associated threshold.
     precision, recall = precision[:-1], recall[:-1]
     denominator = precision + recall
     f1 = np.divide(
@@ -36,7 +36,7 @@ def choose_threshold(dnbr, labels):
 def main():
     X, y, profile = load_data()
     if not np.isin(y, [0, 1, IGNORE]).all():
-        raise ValueError("Etichetele trebuie să fie 0, 1 sau 255.")
+        raise ValueError("Labels must be 0, 1, or 255.")
     valid = valid_mask(X, y)
     split = split_raster(y.shape)
     train = valid & (split == SPLIT_CODES["train"])
@@ -44,14 +44,14 @@ def main():
 
     threshold, train_f1 = choose_threshold(dnbr[train], y[train])
 
-    # Inferență pe toți pixelii eligibili, inclusiv în afara blocurilor train.
-    # Etichetele sunt folosite aici numai pentru masca de eligibilitate.
+    # Run inference on all eligible pixels, including those outside train blocks.
+    # Labels are used here only to define the eligibility mask.
     prediction = np.full(y.shape, IGNORE, dtype="uint8")
     prediction[valid] = (dnbr[valid] >= threshold).astype("uint8")
     prediction_path = ROOT / "outputs/predictions/pred_threshold_42.tif"
     save_prediction(prediction, profile, prediction_path)
 
-    # 42 identifică split-ul existent; metoda pragului este deterministă.
+    # 42 identifies the existing split; the threshold method is deterministic.
     metadata = {
         "method": "threshold", "split_seed": 42,
         "band": "dNBR", "rule": "dNBR >= threshold",
@@ -71,11 +71,11 @@ def main():
         json.dumps(metadata, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
-    print(f"Prag dNBR: {threshold:.8f}")
-    print(f"F1 pe train (folosit la alegere, nu evaluare independentă): {train_f1:.4f}")
-    print(f"Predicție: {prediction_path}")
-    print(f"Configurație: {metadata_path}")
-    print("Nu au fost calculate metrici pe test.")
+    print(f"dNBR threshold: {threshold:.8f}")
+    print(f"Train F1 (used for selection, not independent evaluation): {train_f1:.4f}")
+    print(f"Prediction: {prediction_path}")
+    print(f"Configuration: {metadata_path}")
+    print("No test metrics were calculated.")
 
 
 if __name__ == "__main__":

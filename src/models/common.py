@@ -1,4 +1,4 @@
-"""Încărcare date, măști și salvare predicții, comune pentru toate metodele."""
+"""Shared data loading, masking, and prediction export utilities."""
 from pathlib import Path
 
 import numpy as np
@@ -12,23 +12,23 @@ CONFIG = ROOT / "config"
 
 FEATURES_TIF = RAW / "silvascan_features_2019_2024.tif"
 LABEL_TIF = LABELS / "silvascan_label_2020_2024_min05ha.tif"
-SPLIT_CSV = CONFIG / "split_blocks.csv"   # coloane: row, col, split
+SPLIT_CSV = CONFIG / "split_blocks.csv"   # columns: row, col, split
 
-BLOCK = 200        # mărimea blocului în pixeli (blocuri de 200 px = 2 km)
-IGNORE = 255       # valoarea "ignorat" din raster-ul de etichete
+BLOCK = 200        # block size in pixels (200 px = 2 km)
+IGNORE = 255       # ignore value in the label raster
 SPLIT_CODES = {"train": 1, "val": 2, "test": 3}
 
-# Ordinea benzilor din exportul GEE (vezi config/contract.yaml)
+# Band order in the GEE export (see config/contract.yaml)
 _BASE = ["B2", "B3", "B4", "B8", "B11", "B12", "NBR", "NDVI"]
 BAND_NAMES = [f"{b}_pre" for b in _BASE] + [f"{b}_post" for b in _BASE] + ["dNBR"]
 
 
 def load_data():
-    """Întoarce X (H, W, 17) float32, y (H, W) uint8 și profilul rasterului."""
+    """Return X (H, W, 17) float32, y (H, W) uint8, and the raster profile."""
     with rasterio.open(FEATURES_TIF) as f, rasterio.open(LABEL_TIF) as l:
-        assert f.count == len(BAND_NAMES), f"Aștept {len(BAND_NAMES)} benzi, am {f.count}"
-        assert (f.height, f.width) == (l.height, l.width), "Formă diferită"
-        assert f.transform == l.transform and f.crs == l.crs, "Grilă sau CRS diferit"
+        assert f.count == len(BAND_NAMES), f"Expected {len(BAND_NAMES)} bands, got {f.count}"
+        assert (f.height, f.width) == (l.height, l.width), "Raster dimensions do not match"
+        assert f.transform == l.transform and f.crs == l.crs, "Raster grids or CRS do not match"
         X = np.moveaxis(f.read().astype("float32"), 0, -1)
         y = l.read(1)
         profile = f.profile
@@ -36,12 +36,12 @@ def load_data():
 
 
 def valid_mask(X, y):
-    """Pixeli utilizabili: toate benzile finite și etichetă 0 sau 1."""
+    """Usable pixels: all bands are finite and the label is 0 or 1."""
     return np.isfinite(X).all(axis=-1) & np.isin(y, [0, 1])
 
 
 def split_raster(shape):
-    """Raster (H, W) uint8: 0 = în afara împărțirii, 1 = train, 2 = val, 3 = test."""
+    """Return an (H, W) uint8 raster: 0 = unassigned, 1 = train, 2 = val, 3 = test."""
     out = np.zeros(shape, dtype="uint8")
     for r in pd.read_csv(SPLIT_CSV).itertuples():
         out[r.row:r.row + BLOCK,
@@ -50,14 +50,14 @@ def split_raster(shape):
 
 
 def get_samples(X, y, split, bands=None):
-    """Pixelii valizi dintr-un split, ca matrice (n, n_benzi) și vector de etichete."""
+    """Return valid split pixels as an (n, n_bands) matrix and a label vector."""
     idx = [BAND_NAMES.index(b) for b in bands] if bands else list(range(len(BAND_NAMES)))
     mask = valid_mask(X, y) & (split_raster(y.shape) == SPLIT_CODES[split])
     return X[mask][:, idx], y[mask]
 
 
 def save_prediction(pred, profile, path):
-    """Salvează o predicție (H, W) uint8 cu aceeași grilă și CRS ca datele."""
+    """Save an (H, W) uint8 prediction using the input grid and CRS."""
     profile = profile.copy()
     profile.update(count=1, dtype="uint8", nodata=IGNORE, compress="lzw")
     path = Path(path)

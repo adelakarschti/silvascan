@@ -1,0 +1,16 @@
+{
+  "method": "threshold",
+  "split_seed": 42,
+  "band": "dNBR",
+  "rule": "dNBR >= threshold",
+  "threshold": 0.19606240093708038,
+  "selection_split": "train",
+  "selection_metric": "F1_class_1",
+  "candidate_thresholds": "all distinct train dNBR values",
+  "tie_break": "lowest threshold",
+  "train_f1_for_selection_only": 0.47997026414551386,
+  "train_pixels": 1428945,
+  "train_positive_pixels": 44847,
+  "prediction_mask": "all features finite and label in {0, 1}",
+  "test_evaluated": false
+}

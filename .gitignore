@@ -234,3 +234,6 @@ data/processed/*
 .env
 emissions.csv
 .DS_Store
+
+# Trained model artifacts (share separately from source code)
+*.joblib

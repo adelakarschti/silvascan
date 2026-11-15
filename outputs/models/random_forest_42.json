@@ -1,0 +1,231 @@
+{
+  "method": "random_forest",
+  "seed": 42,
+  "split_seed": 42,
+  "bands": [
+    "B2_pre",
+    "B3_pre",
+    "B4_pre",
+    "B8_pre",
+    "B11_pre",
+    "B12_pre",
+    "NBR_pre",
+    "NDVI_pre",
+    "B2_post",
+    "B3_post",
+    "B4_post",
+    "B8_post",
+    "B11_post",
+    "B12_post",
+    "NBR_post",
+    "NDVI_post",
+    "dNBR"
+  ],
+  "feature_scale": [
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    1.0,
+    1.0,
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "sampling": "equal class counts without replacement, train only",
+  "train_pixels_per_class": 44847,
+  "validation_distribution": "original, no balancing",
+  "selection_metric": "validation F1 for class 1",
+  "tie_break": "first candidate",
+  "selected_candidate": 0,
+  "refit_on_validation": false,
+  "test_evaluated": false,
+  "prediction_mask": "all features finite and label in {0, 1}",
+  "threshold_baseline": {
+    "threshold_selected_on_train": 0.19606240093708038,
+    "validation": {
+      "pixels": 507030,
+      "precision": 0.4723690533397405,
+      "recall": 0.3838044666562549,
+      "f1": 0.4235060962474689,
+      "iou": 0.2686379536510713,
+      "confusion_matrix": [
+        [
+          488734,
+          5490
+        ],
+        [
+          7891,
+          4915
+        ]
+      ]
+    }
+  },
+  "trials": [
+    {
+      "candidate": 0,
+      "parameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": 12,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 5,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 200,
+        "n_jobs": 2,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "validation": {
+        "pixels": 507030,
+        "precision": 0.297079060106452,
+        "recall": 0.8934874277682336,
+        "f1": 0.44589933945168647,
+        "iou": 0.28691792672835326,
+        "confusion_matrix": [
+          [
+            467151,
+            27073
+          ],
+          [
+            1364,
+            11442
+          ]
+        ]
+      },
+      "fit_seconds": 18.367413125000894,
+      "validation_prediction_seconds": 2.462535750004463
+    },
+    {
+      "candidate": 1,
+      "parameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": 20,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 5,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 200,
+        "n_jobs": 2,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "validation": {
+        "pixels": 507030,
+        "precision": 0.2947503860010293,
+        "recall": 0.8944244885210058,
+        "f1": 0.4433863662756939,
+        "iou": 0.2848403461653238,
+        "confusion_matrix": [
+          [
+            466818,
+            27406
+          ],
+          [
+            1352,
+            11454
+          ]
+        ]
+      },
+      "fit_seconds": 22.30633679102175,
+      "validation_prediction_seconds": 3.479360625031404
+    },
+    {
+      "candidate": 2,
+      "parameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": 20,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 200,
+        "n_jobs": 2,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "validation": {
+        "pixels": 507030,
+        "precision": 0.29481065195535044,
+        "recall": 0.8930188973918476,
+        "f1": 0.443281586138729,
+        "iou": 0.28475386569059535,
+        "confusion_matrix": [
+          [
+            466869,
+            27355
+          ],
+          [
+            1370,
+            11436
+          ]
+        ]
+      },
+      "fit_seconds": 23.454391375067644,
+      "validation_prediction_seconds": 3.8108268750365824
+    }
+  ],
+  "selected_validation": {
+    "pixels": 507030,
+    "precision": 0.297079060106452,
+    "recall": 0.8934874277682336,
+    "f1": 0.44589933945168647,
+    "iou": 0.28691792672835326,
+    "confusion_matrix": [
+      [
+        467151,
+        27073
+      ],
+      [
+        1364,
+        11442
+      ]
+    ]
+  },
+  "inference_seconds": 12.426919499994256,
+  "energy_measured": false,
+  "timing_note": "Wall time only, not energy; inference excludes raster export.",
+  "versions": {
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1",
+    "rasterio": "1.5.2",
+    "joblib": "1.6.0"
+  },
+  "model_path": "outputs/models/random_forest_42.joblib",
+  "prediction_path": "outputs/predictions/pred_random_forest_42.tif"
+}

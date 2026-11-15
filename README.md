@@ -102,3 +102,33 @@ Run `python src/data/verify_rasters.py` after downloading to check that features
 
 Large files are not stored in git.
 Drive link: https://drive.google.com/drive/folders/1JjetIHvXB9cnrASRDTAsK4-a1Pq_ajMS?usp=sharing
+
+## Random Forest baseline
+
+From the repository root, with the project environment activated:
+
+```bash
+python -m src.models.random_forest
+```
+
+The script samples equal class counts from train only (seed 42), scales the
+12 reflectance bands by 1/10000, and trains three 200-tree configurations.
+It selects the highest class-1 F1 on the original, unbalanced validation set;
+exact ties keep the first configuration. The dNBR baseline is selected on train
+and scored on the same validation pixels. Test metrics are not computed.
+
+Outputs:
+
+- `outputs/predictions/pred_random_forest_42.tif`: full-grid prediction, with 255
+  for ignored or invalid pixels.
+- `outputs/models/random_forest_42.json`: configuration trials, validation
+  precision/recall/F1/IoU, confusion matrices, package versions, and wall times.
+- `outputs/models/random_forest_42.joblib`: selected estimator, band order, and
+  feature scale vector. Apply the saved scale vector before estimator inference.
+  This binary artifact is excluded from Git.
+
+Optional flags: `--seed 42 --n-jobs 2 --batch-size 100000`. The seed affects
+sampling and the forest, not the existing spatial split. Re-running with the
+same seed overwrites that seed's outputs. Validation scores are used for model
+selection, not final evaluation. Energy measurement and final test evaluation
+remain separate steps.

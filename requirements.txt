@@ -11,3 +11,4 @@ matplotlib
 codecarbon
 jupyter
 joblib
+pyyaml

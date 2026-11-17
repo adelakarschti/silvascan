@@ -237,3 +237,6 @@ emissions.csv
 
 # Trained model artifacts (share separately from source code)
 *.joblib
+
+# GDAL/QGIS auxiliary raster metadata
+*.aux.xml

@@ -8,7 +8,7 @@ What it does:
   3. Cuts PATCH x PATCH patches with step STRIDE, strictly inside the block
      (a patch never touches another block => no leakage between train/val/test).
   4. Keeps patches with >= MIN_LABELLED labelled pixels (the rest is 255 = ignored).
-  5. Saves X_*.npy, y_*.npy, meta_*.csv, norm_stats.json, params.json.
+  5. Saves raw X_*.npy with missing values as NaN, labels, metadata and train statistics.
 
 By default only train and val are generated. The test set is evaluated by
 sliding-window prediction over the test blocks (not by patches) - see README.
@@ -97,7 +97,8 @@ def main():
 
             win = Window(b.col, b.row, BLOCK_PX, BLOCK_PX)
             lab_b = ls.read(1, window=win)
-            feat_b = fs.read(window=win).astype(np.float32)
+            feat_b = fs.read(window=win, masked=True).astype(np.float32).filled(np.nan)
+            feat_b[~np.isfinite(feat_b)] = np.nan
             finite_b = np.isfinite(feat_b)
 
             # normalization stats: train blocks only, labelled and finite pixels only
@@ -120,7 +121,8 @@ def main():
                         continue
                     x = feat_b[:, r:r + a.patch, c:c + a.patch]
                     nonfinite = float(1.0 - finite_b[:, r:r + a.patch, c:c + a.patch].mean())
-                    x = np.nan_to_num(x, nan=0.0, posinf=0.0, neginf=0.0)
+                    # Preserve missingness; P2 replaces NaN only after normalization.
+                    x = x.copy()
 
                     X[b.split].append(x)
                     Y[b.split].append(lab.copy())
@@ -159,7 +161,7 @@ def main():
         print(f"[{s}] {len(meta)} patches from {meta.block_id.nunique()} blocks | "
               f"with clear-cut: {int(meta.has_clear.sum())} ({meta.has_clear.mean():.0%}) | "
               f"clear-cut pixels: {tot_clear} ({tot_clear / max(tot_lab, 1):.1%} of labelled) | "
-              f"NaN/inf replaced: {meta.nonfinite_frac.mean():.3%} | "
+              f"Missing values retained as NaN: {meta.nonfinite_frac.mean():.3%} | "
               f"X: {Xs.shape}, {Xs.nbytes / 1e6:.0f} MB")
 
     mean = (s1 / np.maximum(cnt, 1))
@@ -168,11 +170,11 @@ def main():
                    note="computed from TRAIN blocks only, labelled pixels only (label != 255)"),
               open(out / "norm_stats.json", "w"), indent=2)
     json.dump(dict(patch=a.patch, stride=a.stride, min_labelled=a.min_labelled, positions=pos,
-                   block_px=BLOCK_PX, splits=a.splits, split_csv=str(Path(a.split_csv).name)),
+                   block_px=BLOCK_PX, splits=a.splits, split_csv=str(Path(a.split_csv).name),
+                   missing_values="nan", format_version=2),
               open(out / "params.json", "w"), indent=2)
     print(f"\nDone. Files written to: {out}")
 
 
 if __name__ == "__main__":
     main()
-    

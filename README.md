@@ -67,7 +67,8 @@ Output in `data/processed/patches_p128_s36/`:
 - `params.json` - parameters used
 
 Current result: train 372 patches (262 with clear-cut), val 153 patches (93 with clear-cut).
-NaN values (only outside the AOI) are replaced by 0; no labelled pixel has missing features.
+Missing feature values are preserved as NaN in the raw patches and replaced with
+zero only after normalization in the P2 loader.
 
 Notes:
 
@@ -145,3 +146,97 @@ The energy CSV is written under the selected output directory as
 of a valid energy measurement: inspect P3's CSV and hardware coverage. Default runs
 perform no energy measurement. `--output-dir` also controls raster/model/report
 locations; running again in the same directory overwrites those artifacts.
+
+## U-Net input normalization (P2)
+
+`src.models.unet_data.UNetPatchDataset('train')` (or `'val'`) loads P1's
+saved patches and train-only statistics. Each item contains `image` (17,H,W),
+`target` (1,H,W), and a boolean `valid_mask` (1,H,W). Both Dice and BCE in `MaskedDiceBCELoss` use this mask.
+
+P1 exports raw patches with missing values preserved as NaN (including masked
+source values and infinities). P2 uses these locations directly: finite values
+are standardized, and missing entries are set to zero afterward. Genuine zeros
+are standardized normally. Pixels with any missing band or label 255 are excluded
+from the loss mask. Finite features with label 255 remain as image context.
+Loading patches no longer reads the original feature GeoTIFF.
+
+`params.json` identifies this format with `format_version: 2` and
+`missing_values: "nan"`. Old zero-filled exports are rejected: regenerate them
+with `python src/data/make_patches.py` rather than reusing the old patch arrays.
+
+Normalization uses `(raw - train_mean) / train_std`. The existing statistics are
+in raw units, so do not independently divide features by 10000 first. The same
+normalization helper must also be used for future U-Net inference windows.
+This module does not train a model or measure energy.
+
+
+## U-Net architecture and loss (P2-04)
+
+`src.models.unet.UNet` accepts `(N,17,H,W)` normalized input and returns
+`(N,1,H,W)` logits. Four encoder/decoder levels use 16,32,64,128 channels and
+an additional 256-channel bottleneck; `base_channels=32` doubles these widths.
+Two padded 3x3 convolutions and ReLU activations form each block. Max pooling
+reduces resolution; transposed convolutions and concatenated skip connections
+restore it. Heights and widths must be multiples of 16 (64/128px patches work).
+The default model has 1,943,121 trainable parameters and no pretrained weights.
+
+`src.models.unet_loss.MaskedDiceBCELoss` defaults to
+`0.5 * BCEWithLogits + 0.5 * (1 - soft Dice)`, with Dice smoothing 1.
+BCE is averaged over valid pixels; Dice pools valid pixels across the batch.
+Both exclude the loader's invalid mask and raw target 255. Missing features must
+already be replaced with zero after normalization by the loader. Do not apply
+sigmoid before passing logits to the loss. For inference, use `logits.sigmoid()`.
+This soft training objective is separate from P3's binary evaluation metrics.
+An entirely ignored batch returns differentiable zero; a future training loop
+must skip its optimizer step to avoid momentum/weight-decay updates.
+
+```python
+from src.models.unet import UNet
+from src.models.unet_loss import MaskedDiceBCELoss
+from src.models.unet_data import UNetPatchDataset
+
+sample = UNetPatchDataset('train')[0]
+model = UNet()
+logits = model(sample['image'].unsqueeze(0))
+loss = MaskedDiceBCELoss()(
+    logits, sample['target'].unsqueeze(0), sample['valid_mask'].unsqueeze(0)
+)
+```
+
+Checks: `python -m unittest discover -s tests -p 'test_unet.py' -v`.
+These components do not run training epochs, export predictions or track energy.
+The one-epoch training/validation runner is described below.
+
+
+## One-epoch U-Net smoke run (P2-05)
+
+```bash
+python -m src.models.train_unet --device mps
+```
+
+This command runs **exactly one epoch** over the saved train patches, without
+augmentation, energy tracking, hyperparameter search, or test evaluation. It
+uses batch size 4, seed 42, Adam (lr 0.001), 16 base channels, and gradient norm
+clipping at 1.0. Every training patch is visited once, including a final partial
+batch. Empty loss masks skip optimizer updates. Use `--device cpu` if necessary.
+
+After training, the saved checkpoint is reloaded, validation patch loss is
+computed without gradients, and predictions are reconstructed over all validation
+blocks. Windows stay inside each 200px block; overlapping probabilities are
+averaged before applying a fixed 0.5 threshold. Unlike diagnostic patch losses,
+P3's raster metrics count each valid validation pixel only once. No threshold
+selection is performed, and no features from test blocks are used for inference.
+
+Default output directory: `outputs/unet_smoke_seed42/`:
+
+- `unet_epoch1.pt`: CPU-portable weights, architecture, normalization and seed.
+- `pred_unet_val_epoch1.tif`: original raster grid, validation predictions only;
+  all other pixels (including train and test) have value 255.
+- `report.json`: batch losses, optimizer step count, device, timings and P3 metrics.
+  Undefined metrics are JSON null. Scores describe an initial smoke run, not a
+  tuned U-Net or final comparison with RF.
+
+The runner refuses to overwrite an existing output directory. Rerunning with a
+new `--output-dir` starts a new randomly initialized one-epoch experiment; it does
+not continue the previous checkpoint. There is deliberately no epochs or energy
+option in this initial runner. Augmentations remain coordinated with P1.

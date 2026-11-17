@@ -12,3 +12,4 @@ codecarbon
 jupyter
 joblib
 pyyaml
+torch==2.15.0

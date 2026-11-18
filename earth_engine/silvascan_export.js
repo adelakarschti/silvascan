@@ -1,5 +1,7 @@
 // SilvaScan T-01: labels (0 stable, 1 clear-cut >= 0.5 ha, 255 ignored)
-// Expected histogram (export grid): 0 ~ 2,357,046 | 1 ~ 74,819 | 255 ~ 1,695,946
+// Label pixels in the exported GeoTIFF (checked by src/data/verify_rasters.py):
+//   0 = 2,357,047 | 1 = 74,819 | 255 = 1,696,869
+// The histogram printed in section 3 can differ slightly for 0 and 255.
 // Features (17 bands) were exported earlier with EXPORT_FEATURES = true.
 
 // ==========================================
@@ -95,12 +97,12 @@ var dnbr = before.select('NBR').subtract(after.select('NBR')).rename('dNBR');
 Map.setOptions('SATELLITE');
 Map.centerObject(roi, 11);
 var rgb = {bands: ['B4', 'B3', 'B2'], min: 0, max: 3000};
-Map.addLayer(before, rgb, 'Sentinel-2 vara 2019', false);
-Map.addLayer(after, rgb, 'Sentinel-2 vara 2024', false);
+Map.addLayer(before, rgb, 'Sentinel-2 summer 2019', false);
+Map.addLayer(after, rgb, 'Sentinel-2 summer 2024', false);
 Map.addLayer(dnbr, {min: -0.2, max: 0.8, palette: ['white', 'yellow', 'red']}, 'dNBR', false);
 Map.addLayer(label.updateMask(label.neq(255)), {min: 0, max: 1, palette: ['004D1A', '00FFFF']},
-  'Eticheta (verde = stabil, cian = clear-cut)', true);
-Map.addLayer(roi, {color: 'white'}, 'Zona SilvaScan T-01', true, 0.3);
+  'Label (green = stable, cyan = clear-cut)', true);
+Map.addLayer(roi, {color: 'white'}, 'SilvaScan AOI T-01', true, 0.3);
 
 // ==========================================
 // 6. EXPORT

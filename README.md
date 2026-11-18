@@ -20,7 +20,7 @@ The full grid definition is in `config/contract.yaml`.
 
 | Item               | Definition                                                                                         |
 | ------------------ | -------------------------------------------------------------------------------------------------- |
-| Imagery            | Sentinel-2 L2A (harmonized), summer median composites (1 Jun - 16 Sep), Cloud Score+ cloud masking |
+| Imagery            | Sentinel-2 L2A (harmonized), summer median composites (1 Jun - 15 Sep), Cloud Score+ cloud masking |
 | "Before" / "after" | Summer 2019 / summer 2024                                                                          |
 | Features           | 17 bands: B2, B3, B4, B8, B11, B12, NBR, NDVI (before), the same 8 (after), dNBR                   |
 | Labels             | Hansen Global Forest Change v1.12, loss years 2020-2024, tree cover 2000 >= 30%                    |

@@ -332,6 +332,65 @@ existing output directories are never overwritten and no resume is implemented.
 for each seed: this is seed variability, not five fixed-seed energy repetitions.
 The system-wide GPU values during CPU work can include other applications.
 
+## Energy comparison including model selection
+
+The corrected [comparison table](outputs/comparison_fixedseed_20261201_192448_387691/comparison.csv)
+includes tuning, final training and single-map inference (CPU + GPU, Wh):
+
+| Method | Tuning | Final training | Inference | Total |
+| --- | ---: | ---: | ---: | ---: |
+| Threshold | 0.00032133 | 0 (no training phase) | 0.00001125 | 0.00033258 |
+| Random Forest | 0.17187384 | 0.04291679 | 0.02457130 | 0.23936192 |
+| U-Net | 0.46622971 | 0.03194196 | 0.00151004 | 0.49968171 |
+
+Total means one complete search + one final fit + one full-map prediction.
+Training and inference use means of five fixed-seed-42 repetitions, with
+inference normalized per execution. RF/threshold tuning uses the mean cost of
+five complete searches. U-Net tuning is the **sum of all four measured trials**
+(`unet_tuning_trial01_seed42` through `unet_tuning_trial04_seed42`, including the
+pilot), representing one observed search. Different configurations are not
+statistical repetitions: no U-Net search SD or combined total SD is reported.
+In `energy_by_phase.csv`, this cumulative row uses `*_total`, leaves `*_mean`
+and `*_sd` empty, and records `n_runs=1`, `n_trials=4` and every source CSV.
+
+Including search increases U-Net's reported lifecycle energy from 0.03345200
+Wh to 0.49968171 Wh (14.94 times). For these measured search budgets, its total
+is 2.09 times RF's total, although its inference energy remains lower and its
+Hansen-labelled test F1 remains higher (0.7582 versus 0.5097). Thus the results
+support an inference-energy advantage over RF, not a lower total cost for
+search, training and one prediction. Search budgets and measurement sessions
+differ; this is the observed experiment cost, not a universal model ranking.
+CPU/GPU estimates exclude RAM and other components and have no idle subtraction.
+
+The five fixed-seed repetitions describe **within-session repeatability**, not
+total measurement uncertainty. RF inference averaged 0.024571 Wh in the
+fixed-seed session (sample SD / mean = 0.68%), versus 0.016540 Wh in the
+separate seeds-43–46 campaign, a 32.7% decrease. U-Net inference averaged
+0.002058 Wh in the seeds-42–46 campaign versus 0.001510 Wh in the fixed-seed
+session, a 26.6% decrease. Both session conditions and seed populations changed,
+so these differences cannot isolate a session effect or provide a numerical
+estimate of total uncertainty. Small within-session SDs do not establish
+comparable reproducibility across sessions; the campaigns remain separate.
+
+Power estimates cover CPU and GPU activity across the system, including other
+processes, **not the entire laptop's electrical consumption**. No idle baseline
+is subtracted, so longer measurement intervals also accumulate more baseline
+energy. Results describe gross CPU/GPU energy during each phase, not energy
+attributable exclusively to the model.
+
+RF used `n_jobs=2` (two parallel workers) in the measured campaigns. This is a
+parallelism setting, not a guarantee of two reserved physical CPU cores. The
+reported runtime and energy depend on that setting; RF was not benchmarked
+across alternative worker counts, so the comparison does not establish its
+best achievable runtime or energy efficiency.
+
+Regenerate a new timestamped comparison from the saved measurements without
+training or scoring models again:
+
+```bash
+.venv/bin/python scripts/update_unet_energy_comparison.py
+```
+
 ## U-Net tuning and one-epoch integration runs
 
 For the first multi-epoch tuning experiment, use the separate runner:

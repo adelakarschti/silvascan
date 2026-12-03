@@ -5,13 +5,15 @@ import csv
 import json
 import statistics
 
+from energy_comparison import include_unet_tuning, add_lifecycle_totals, write_table
+
 ROOT=Path(__file__).resolve().parents[1]
 BASE=ROOT/'outputs'
 PREVIOUS=BASE/'comparison_rf5_20261201_191007_781888/report.json'
 CAMPAIGN=BASE/'unet_energy_repeats_20261201_191300_305932'
 
 
-def main():
+def main(output_dir=None):
     report=json.loads(PREVIOUS.read_text())
     manifest=json.loads((CAMPAIGN/'manifest.json').read_text())
     if manifest['status']!='complete' or manifest['seeds']!=[42] or manifest['repeat_per_seed']!=5:
@@ -33,6 +35,7 @@ def main():
         for component in ('cpu','gpu','cpu_gpu'):
             row[f'inference_{component}_wh_per_km2']=row[component+'_wh_mean']/area if phase=='inference' else None
         report['energy_by_phase'].append(row)
+    include_unet_tuning(report, ROOT)
     comparison=[]
     for score in report['summaries']:
         for e in report['energy_by_phase']:
@@ -44,6 +47,7 @@ def main():
               inference_cpu_wh=e['cpu_wh_mean'],inference_gpu_wh=e['gpu_wh_mean'],
               inference_cpu_gpu_wh=e['cpu_gpu_wh_mean'],inference_cpu_gpu_wh_sd=e['cpu_gpu_wh_sd'],
               inference_seconds=e['seconds_mean'],inference_cpu_gpu_wh_per_km2=e['inference_cpu_gpu_wh_per_km2']))
+    add_lifecycle_totals(comparison, report)
     primary=[r for r in comparison if r['energy_protocol']=='fixed_seed_42_energy_repeats']
     assert len(primary)==3 and {r['method'] for r in primary}=={'threshold','random_forest','unet'}
     report['comparison']=comparison
@@ -53,20 +57,22 @@ def main():
     report['notes']=[
       'Performance uses unchanged Hansen-labelled test scores: RF/U-Net five seeds; threshold deterministic. Manual reference validation is separate.',
       'Primary energy table uses five fixed-seed-42 repetitions per method. Performance and energy sample populations are explicitly distinct.',
-      'Methods were measured in different sessions. Session conditions may affect system power; matching repetition counts does not eliminate that limitation.',
+      'Fixed-seed SD measures within-session repeatability, not total measurement uncertainty. RF inference: 0.024571 Wh (CV 0.68%) versus 0.016540 Wh in the other campaign (-32.7%); U-Net: 0.002058 versus 0.001510 Wh (-26.6%). Sessions and seed populations both changed, so session effects cannot be isolated and total uncertainty is not quantified.',
       'All seed-variability energy campaigns remain separate; no pooling with fixed-seed repetitions.',
-      'CPU/GPU are system-wide powermetrics estimates; sum excludes RAM/other components. No idle subtraction. Loading and saving excluded.',
+      'CPU/GPU are system-wide powermetrics estimates, not whole-laptop electrical consumption; sum excludes RAM/other components and includes background processes. No idle subtraction: longer intervals accumulate more baseline energy. Loading and saving excluded.',
+      'RF used n_jobs=2 (two parallel workers, not reserved physical cores). Runtime and energy are conditional on this setting; other worker counts were not benchmarked.',
       'Inference uses per-execution batch-normalized energy on the same eligible area. Test scores use test blocks only.',
       'Energy SD is across measured runs; performance SD is across seeds. Neither is a spatial confidence interval.',
-      'U-Net tuning is cumulative cost of four trials; RF/threshold tuning values are mean costs per search, not directly equivalent.',
+      'U-Net tuning sums all four measured trials (one observed search, no SD); RF/threshold tuning values are means of five complete searches.',
+      'Total energy is one search + mean final training + mean single-map inference. Threshold has no training. Search budgets differ; no total SD is inferred.',
       'No retraining, new test scoring, or model selection was performed for this update.'
     ]
-    out=BASE/('comparison_fixedseed_'+datetime.now().strftime('%Y%m%d_%H%M%S_%f'));out.mkdir()
+    out=Path(output_dir) if output_dir is not None else BASE/('comparison_fixedseed_'+datetime.now().strftime('%Y%m%d_%H%M%S_%f'))
+    out.mkdir(exist_ok=output_dir is not None)
     tables={'comparison.csv':primary,'all_campaigns.csv':comparison,'energy_by_phase.csv':report['energy_by_phase'],
             'test_summary.csv':report['summaries'],'per_model.csv':report['results']}
     for name,rows in tables.items():
-        with (out/name).open('w',newline='') as file:
-            writer=csv.DictWriter(file,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
+        write_table(out/name, rows)
     (out/'report.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
     # Verify saved principal table has the intended populations and finite numbers.
     with (out/'comparison.csv').open() as file: saved=list(csv.DictReader(file))

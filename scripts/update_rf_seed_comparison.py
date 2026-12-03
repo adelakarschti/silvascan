@@ -7,6 +7,8 @@ import json
 import statistics
 import sys
 
+from energy_comparison import include_unet_tuning, add_lifecycle_totals, write_table
+
 import numpy as np
 import rasterio
 
@@ -74,6 +76,9 @@ def main():
         for component in ('cpu','gpu','cpu_gpu'):
             row[f'inference_{component}_wh_per_km2']=row[component+'_wh_mean']/previous['eligible_area_km2'] if phase=='inference' else None
         energy.append(row)
+    energy_report=dict(eligible_area_km2=previous['eligible_area_km2'], energy_by_phase=energy)
+    include_unet_tuning(energy_report, ROOT)
+    energy=energy_report['energy_by_phase']
     comparison=[]
     for score in summaries:
         for e in energy:
@@ -83,19 +88,19 @@ def main():
                      energy_protocol=e['protocol'],energy_n_runs=e['n_runs'],energy_source=e['source'],
                      inference_cpu_wh=e['cpu_wh_mean'],inference_gpu_wh=e['gpu_wh_mean'],inference_cpu_gpu_wh=e['cpu_gpu_wh_mean'],
                      inference_seconds=e['seconds_mean'],inference_cpu_gpu_wh_per_km2=e['inference_cpu_gpu_wh_per_km2']))
+    add_lifecycle_totals(comparison, energy_report)
     notes=[n for n in previous['notes'] if 'RF final training has one seed' not in n]
     notes+=['RF test summary now uses seeds 42–46 equally; seed 42 energy repetitions are not extra models.',
             'RF energy has two separate groups: five repetitions of seed 42 in the earlier session, and seeds 43–46 in the later session. No pooled energy mean is reported.',
             'Both RF and U-Net performance SDs are across five seeds, not confidence intervals. No seed selected by test scores. Manual validation remains separate.']
     out=BASE/('comparison_rf5_'+datetime.now().strftime('%Y%m%d_%H%M%S_%f'));out.mkdir()
     for name,rows in [('per_model.csv',results),('test_summary.csv',summaries),('energy_by_phase.csv',energy),('comparison.csv',comparison)]:
-        with (out/name).open('w',newline='') as f:
-            writer=csv.DictWriter(f,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
+        write_table(out/name, rows)
     report=dict(previous_comparison=str(PREVIOUS.relative_to(ROOT)),previous_test=str(TEST.relative_to(ROOT)),
                 additional_rf_source=str(RF.relative_to(ROOT)),reference=prior_test['reference'],split='test',
                 labels_sha256=prior_test['labels_sha256'],split_sha256=prior_test['split_sha256'],
                 configuration_frozen=True,no_model_selection_on_test=True,eligible_area_km2=previous['eligible_area_km2'],
-                results=results,summaries=summaries,comparison=comparison,energy_by_phase=energy,unet_tuning=previous['unet_tuning'],notes=notes)
+                results=results,summaries=summaries,comparison=comparison,energy_by_phase=energy,unet_tuning=energy_report['unet_tuning'],notes=notes)
     (out/'report.json').write_text(json.dumps(report,indent=2,allow_nan=False)+'\n')
     print('Saved:',out)
     print(json.dumps(summaries,indent=2))

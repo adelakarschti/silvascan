@@ -397,7 +397,20 @@
       "inference_cpu_gpu_wh": 1.1250618984749338e-05,
       "inference_cpu_gpu_wh_sd": 7.257273495582022e-07,
       "inference_seconds": 0.006531165996643764,
-      "inference_cpu_gpu_wh_per_km2": 4.626331789970886e-08
+      "inference_cpu_gpu_wh_per_km2": 4.626331789970886e-08,
+      "tuning_protocol": "fixed_seed_42_energy_repeats",
+      "tuning_n_trials": null,
+      "tuning_n_searches": 5,
+      "tuning_cpu_wh": 0.00032066149923355014,
+      "training_cpu_wh": 0.0,
+      "total_cpu_wh": 0.00033189298175917366,
+      "tuning_gpu_wh": 6.710749338719307e-07,
+      "training_gpu_wh": 0.0,
+      "total_gpu_wh": 6.902113929977304e-07,
+      "tuning_cpu_gpu_wh": 0.00032133257416742207,
+      "training_cpu_gpu_wh": 0.0,
+      "total_cpu_gpu_wh": 0.0003325831931521714,
+      "total_protocol": "one_search_plus_one_final_training_plus_one_inference"
     },
     {
       "method": "random_forest",
@@ -415,7 +428,20 @@
       "inference_cpu_gpu_wh": 0.024571296423665047,
       "inference_cpu_gpu_wh_sd": 0.00016739240140171087,
       "inference_seconds": 9.591821533162147,
-      "inference_cpu_gpu_wh_per_km2": 0.00010103885832387576
+      "inference_cpu_gpu_wh_per_km2": 0.00010103885832387576,
+      "tuning_protocol": "fixed_seed_42_energy_repeats",
+      "tuning_n_trials": null,
+      "tuning_n_searches": 5,
+      "tuning_cpu_wh": 0.1716763810953647,
+      "training_cpu_wh": 0.04286994055417571,
+      "total_cpu_wh": 0.23907949099870343,
+      "tuning_gpu_wh": 0.00019745427496446709,
+      "training_gpu_wh": 4.685039604384737e-05,
+      "total_gpu_wh": 0.0002824317455103284,
+      "tuning_cpu_gpu_wh": 0.17187383537032916,
+      "training_cpu_gpu_wh": 0.04291679095021955,
+      "total_cpu_gpu_wh": 0.23936192274421375,
+      "total_protocol": "one_search_plus_one_final_training_plus_one_inference"
     },
     {
       "method": "random_forest",
@@ -433,7 +459,20 @@
       "inference_cpu_gpu_wh": 0.016539879887179552,
       "inference_cpu_gpu_wh_sd": 0.00011396994127192624,
       "inference_seconds": 11.806087291479344,
-      "inference_cpu_gpu_wh_per_km2": 6.801312196962971e-05
+      "inference_cpu_gpu_wh_per_km2": 6.801312196962971e-05,
+      "tuning_protocol": "fixed_seed_42_energy_repeats",
+      "tuning_n_trials": null,
+      "tuning_n_searches": 5,
+      "tuning_cpu_wh": 0.1716763810953647,
+      "training_cpu_wh": 0.02888173367158567,
+      "total_cpu_wh": 0.21709638134137546,
+      "tuning_gpu_wh": 0.00019745427496446709,
+      "training_gpu_wh": 3.1231125467287106e-05,
+      "total_gpu_wh": 0.00023029871318622704,
+      "tuning_cpu_gpu_wh": 0.17187383537032916,
+      "training_cpu_gpu_wh": 0.028912964797052958,
+      "total_cpu_gpu_wh": 0.21732668005456168,
+      "total_protocol": "one_search_plus_one_final_training_plus_one_inference"
     },
     {
       "method": "unet",
@@ -451,7 +490,20 @@
       "inference_cpu_gpu_wh": 0.002058251949608088,
       "inference_cpu_gpu_wh_sd": 0.0006412066392693657,
       "inference_seconds": 1.3510912444316856,
-      "inference_cpu_gpu_wh_per_km2": 8.463673366904625e-06
+      "inference_cpu_gpu_wh_per_km2": 8.463673366904625e-06,
+      "tuning_protocol": "cumulative_four_trial_search",
+      "tuning_n_trials": 4,
+      "tuning_n_searches": 1,
+      "tuning_cpu_wh": 0.11119133203302409,
+      "training_cpu_wh": 0.012880267083241087,
+      "total_cpu_wh": 0.12484614877132379,
+      "tuning_gpu_wh": 0.35503838277753114,
+      "training_gpu_wh": 0.029061697163849955,
+      "total_gpu_wh": 0.38538378223593056,
+      "tuning_cpu_gpu_wh": 0.4662297148105552,
+      "training_cpu_gpu_wh": 0.04194196424709104,
+      "total_cpu_gpu_wh": 0.5102299310072543,
+      "total_protocol": "one_search_plus_one_final_training_plus_one_inference"
     },
     {
       "method": "unet",
@@ -469,7 +521,20 @@
       "inference_cpu_gpu_wh": 0.0015100442644785444,
       "inference_cpu_gpu_wh_sd": 2.236452790598426e-05,
       "inference_seconds": 1.4819072345404753,
-      "inference_cpu_gpu_wh_per_km2": 6.209405717578783e-06
+      "inference_cpu_gpu_wh_per_km2": 6.209405717578783e-06,
+      "tuning_protocol": "cumulative_four_trial_search",
+      "tuning_n_trials": 4,
+      "tuning_n_searches": 1,
+      "tuning_cpu_wh": 0.11119133203302409,
+      "training_cpu_wh": 0.009377245080064711,
+      "total_cpu_wh": 0.1211213363681585,
+      "tuning_gpu_wh": 0.35503838277753114,
+      "training_gpu_wh": 0.022564710317296708,
+      "total_gpu_wh": 0.3785603781042367,
+      "tuning_cpu_gpu_wh": 0.4662297148105552,
+      "training_cpu_gpu_wh": 0.031941955397361416,
+      "total_cpu_gpu_wh": 0.4996817144723952,
+      "total_protocol": "one_search_plus_one_final_training_plus_one_inference"
     }
   ],
   "energy_by_phase": [
@@ -681,56 +746,79 @@
       "inference_cpu_wh_per_km2": 2.2729840174980736e-06,
       "inference_gpu_wh_per_km2": 3.93642170008071e-06,
       "inference_cpu_gpu_wh_per_km2": 6.209405717578783e-06
+    },
+    {
+      "method": "unet",
+      "phase": "tuning",
+      "n_runs": 1,
+      "n_trials": 4,
+      "protocol": "cumulative_four_trial_search",
+      "eligible_area_km2": 243.1866,
+      "source": "outputs/unet_tuning_trial01_seed42/energy/power_metrics.csv;outputs/unet_tuning_trial02_seed42/energy/power_metrics.csv;outputs/unet_tuning_trial03_seed42/energy/power_metrics.csv;outputs/unet_tuning_trial04_seed42/energy/power_metrics.csv",
+      "cpu_wh_total": 0.11119133203302409,
+      "cpu_wh_mean": null,
+      "cpu_wh_sd": null,
+      "gpu_wh_total": 0.35503838277753114,
+      "gpu_wh_mean": null,
+      "gpu_wh_sd": null,
+      "cpu_gpu_wh_total": 0.4662297148105552,
+      "cpu_gpu_wh_mean": null,
+      "cpu_gpu_wh_sd": null,
+      "seconds_total": 147.90543416701257,
+      "seconds_mean": null,
+      "seconds_sd": null
     }
   ],
   "unet_tuning": {
     "method": "unet",
     "n_trials": 4,
-    "protocol": "cumulative actual search; not repeated identical searches",
-    "cpu_wh": 0.11119133203302409,
-    "gpu_wh": 0.35503838277753114,
-    "seconds": 147.90543416701257,
+    "protocol": "cumulative_four_trial_search",
     "trials": [
       {
         "trial": 1,
+        "source": "outputs/unet_tuning_trial01_seed42/energy/power_metrics.csv",
         "cpu_wh": 0.011437063667073834,
         "gpu_wh": 0.01984588863375299,
-        "seconds": 13.534553749952465,
-        "source": "outputs/unet_tuning_trial01_seed42"
+        "seconds": 13.534553749952465
       },
       {
         "trial": 2,
+        "source": "outputs/unet_tuning_trial02_seed42/energy/power_metrics.csv",
         "cpu_wh": 0.031989228491299274,
         "gpu_wh": 0.06087555958751092,
-        "seconds": 39.006888416945,
-        "source": "outputs/unet_tuning_trial02_seed42"
+        "seconds": 39.006888416945
       },
       {
         "trial": 3,
+        "source": "outputs/unet_tuning_trial03_seed42/energy/power_metrics.csv",
         "cpu_wh": 0.03197902136080601,
         "gpu_wh": 0.06128114116381782,
-        "seconds": 38.92102037509903,
-        "source": "outputs/unet_tuning_trial03_seed42"
+        "seconds": 38.92102037509903
       },
       {
         "trial": 4,
+        "source": "outputs/unet_tuning_trial04_seed42/energy/power_metrics.csv",
         "cpu_wh": 0.03578601851384497,
         "gpu_wh": 0.2130357933924494,
-        "seconds": 56.44297162501607,
-        "source": "outputs/unet_tuning_trial04_seed42"
+        "seconds": 56.44297162501607
       }
     ],
+    "cpu_wh": 0.11119133203302409,
+    "gpu_wh": 0.35503838277753114,
+    "seconds": 147.90543416701257,
     "cpu_gpu_wh": 0.4662297148105552
   },
   "notes": [
     "Performance uses unchanged Hansen-labelled test scores: RF/U-Net five seeds; threshold deterministic. Manual reference validation is separate.",
     "Primary energy table uses five fixed-seed-42 repetitions per method. Performance and energy sample populations are explicitly distinct.",
-    "Methods were measured in different sessions. Session conditions may affect system power; matching repetition counts does not eliminate that limitation.",
+    "Fixed-seed SD measures within-session repeatability, not total measurement uncertainty. RF inference: 0.024571 Wh (CV 0.68%) versus 0.016540 Wh in the other campaign (-32.7%); U-Net: 0.002058 versus 0.001510 Wh (-26.6%). Sessions and seed populations both changed, so session effects cannot be isolated and total uncertainty is not quantified.",
     "All seed-variability energy campaigns remain separate; no pooling with fixed-seed repetitions.",
-    "CPU/GPU are system-wide powermetrics estimates; sum excludes RAM/other components. No idle subtraction. Loading and saving excluded.",
+    "CPU/GPU are system-wide powermetrics estimates, not whole-laptop electrical consumption; sum excludes RAM/other components and includes background processes. No idle subtraction: longer intervals accumulate more baseline energy. Loading and saving excluded.",
+    "RF used n_jobs=2 (two parallel workers, not reserved physical cores). Runtime and energy are conditional on this setting; other worker counts were not benchmarked.",
     "Inference uses per-execution batch-normalized energy on the same eligible area. Test scores use test blocks only.",
     "Energy SD is across measured runs; performance SD is across seeds. Neither is a spatial confidence interval.",
-    "U-Net tuning is cumulative cost of four trials; RF/threshold tuning values are mean costs per search, not directly equivalent.",
+    "U-Net tuning sums all four measured trials (one observed search, no SD); RF/threshold tuning values are means of five complete searches.",
+    "Total energy is one search + mean final training + mean single-map inference. Threshold has no training. Search budgets differ; no total SD is inferred.",
     "No retraining, new test scoring, or model selection was performed for this update."
   ],
   "fixed_seed_energy_comparison": [
@@ -750,7 +838,20 @@
       "inference_cpu_gpu_wh": 1.1250618984749338e-05,
       "inference_cpu_gpu_wh_sd": 7.257273495582022e-07,
       "inference_seconds": 0.006531165996643764,
-      "inference_cpu_gpu_wh_per_km2": 4.626331789970886e-08
+      "inference_cpu_gpu_wh_per_km2": 4.626331789970886e-08,
+      "tuning_protocol": "fixed_seed_42_energy_repeats",
+      "tuning_n_trials": null,
+      "tuning_n_searches": 5,
+      "tuning_cpu_wh": 0.00032066149923355014,
+      "training_cpu_wh": 0.0,
+      "total_cpu_wh": 0.00033189298175917366,
+      "tuning_gpu_wh": 6.710749338719307e-07,
+      "training_gpu_wh": 0.0,
+      "total_gpu_wh": 6.902113929977304e-07,
+      "tuning_cpu_gpu_wh": 0.00032133257416742207,
+      "training_cpu_gpu_wh": 0.0,
+      "total_cpu_gpu_wh": 0.0003325831931521714,
+      "total_protocol": "one_search_plus_one_final_training_plus_one_inference"
     },
     {
       "method": "random_forest",
@@ -768,7 +869,20 @@
       "inference_cpu_gpu_wh": 0.024571296423665047,
       "inference_cpu_gpu_wh_sd": 0.00016739240140171087,
       "inference_seconds": 9.591821533162147,
-      "inference_cpu_gpu_wh_per_km2": 0.00010103885832387576
+      "inference_cpu_gpu_wh_per_km2": 0.00010103885832387576,
+      "tuning_protocol": "fixed_seed_42_energy_repeats",
+      "tuning_n_trials": null,
+      "tuning_n_searches": 5,
+      "tuning_cpu_wh": 0.1716763810953647,
+      "training_cpu_wh": 0.04286994055417571,
+      "total_cpu_wh": 0.23907949099870343,
+      "tuning_gpu_wh": 0.00019745427496446709,
+      "training_gpu_wh": 4.685039604384737e-05,
+      "total_gpu_wh": 0.0002824317455103284,
+      "tuning_cpu_gpu_wh": 0.17187383537032916,
+      "training_cpu_gpu_wh": 0.04291679095021955,
+      "total_cpu_gpu_wh": 0.23936192274421375,
+      "total_protocol": "one_search_plus_one_final_training_plus_one_inference"
     },
     {
       "method": "unet",
@@ -786,7 +900,20 @@
       "inference_cpu_gpu_wh": 0.0015100442644785444,
       "inference_cpu_gpu_wh_sd": 2.236452790598426e-05,
       "inference_seconds": 1.4819072345404753,
-      "inference_cpu_gpu_wh_per_km2": 6.209405717578783e-06
+      "inference_cpu_gpu_wh_per_km2": 6.209405717578783e-06,
+      "tuning_protocol": "cumulative_four_trial_search",
+      "tuning_n_trials": 4,
+      "tuning_n_searches": 1,
+      "tuning_cpu_wh": 0.11119133203302409,
+      "training_cpu_wh": 0.009377245080064711,
+      "total_cpu_wh": 0.1211213363681585,
+      "tuning_gpu_wh": 0.35503838277753114,
+      "training_gpu_wh": 0.022564710317296708,
+      "total_gpu_wh": 0.3785603781042367,
+      "tuning_cpu_gpu_wh": 0.4662297148105552,
+      "training_cpu_gpu_wh": 0.031941955397361416,
+      "total_cpu_gpu_wh": 0.4996817144723952,
+      "total_protocol": "one_search_plus_one_final_training_plus_one_inference"
     }
   ],
   "additional_unet_energy_source": "outputs/unet_energy_repeats_20261201_191300_305932"

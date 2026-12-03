@@ -1,0 +1,4965 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.078386,
+     47.3163909
+    ]
+   },
+   "properties": {
+    "point_id": "P01",
+    "set": "practice",
+    "assigned_to": "both",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1449849,
+     47.2925623
+    ]
+   },
+   "properties": {
+    "point_id": "P02",
+    "set": "practice",
+    "assigned_to": "both",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0755844,
+     47.3133743
+    ]
+   },
+   "properties": {
+    "point_id": "P03",
+    "set": "practice",
+    "assigned_to": "both",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0221569,
+     47.362227
+    ]
+   },
+   "properties": {
+    "point_id": "P04",
+    "set": "practice",
+    "assigned_to": "both",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1228855,
+     47.2143632
+    ]
+   },
+   "properties": {
+    "point_id": "P05",
+    "set": "practice",
+    "assigned_to": "both",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0601256,
+     47.3091542
+    ]
+   },
+   "properties": {
+    "point_id": "P06",
+    "set": "practice",
+    "assigned_to": "both",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2304136,
+     47.2612485
+    ]
+   },
+   "properties": {
+    "point_id": "P07",
+    "set": "practice",
+    "assigned_to": "both",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1348254,
+     47.209069
+    ]
+   },
+   "properties": {
+    "point_id": "P08",
+    "set": "practice",
+    "assigned_to": "both",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1339115,
+     47.2050047
+    ]
+   },
+   "properties": {
+    "point_id": "P09",
+    "set": "practice",
+    "assigned_to": "both",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1991145,
+     47.3149327
+    ]
+   },
+   "properties": {
+    "point_id": "P10",
+    "set": "practice",
+    "assigned_to": "both",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1628202,
+     47.2473162
+    ]
+   },
+   "properties": {
+    "point_id": "V001",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0720252,
+     47.3529985
+    ]
+   },
+   "properties": {
+    "point_id": "V002",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0117584,
+     47.2829486
+    ]
+   },
+   "properties": {
+    "point_id": "V003",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0512238,
+     47.2849765
+    ]
+   },
+   "properties": {
+    "point_id": "V004",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0862278,
+     47.3007745
+    ]
+   },
+   "properties": {
+    "point_id": "V005",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.243956,
+     47.2154735
+    ]
+   },
+   "properties": {
+    "point_id": "V006",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.169137,
+     47.2519167
+    ]
+   },
+   "properties": {
+    "point_id": "V007",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": "B"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1777778,
+     47.2543042
+    ]
+   },
+   "properties": {
+    "point_id": "V008",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1674833,
+     47.2462211
+    ]
+   },
+   "properties": {
+    "point_id": "V009",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": "B"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2362225,
+     47.2535092
+    ]
+   },
+   "properties": {
+    "point_id": "V010",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": "B"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.085866,
+     47.303468
+    ]
+   },
+   "properties": {
+    "point_id": "V011",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0886237,
+     47.3003645
+    ]
+   },
+   "properties": {
+    "point_id": "V012",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2521631,
+     47.3674059
+    ]
+   },
+   "properties": {
+    "point_id": "V013",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1710358,
+     47.3118783
+    ]
+   },
+   "properties": {
+    "point_id": "V014",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2542474,
+     47.3724769
+    ]
+   },
+   "properties": {
+    "point_id": "V015",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0444433,
+     47.2895403
+    ]
+   },
+   "properties": {
+    "point_id": "V016",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1830869,
+     47.2420603
+    ]
+   },
+   "properties": {
+    "point_id": "V017",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1734177,
+     47.2042917
+    ]
+   },
+   "properties": {
+    "point_id": "V018",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0647206,
+     47.3535952
+    ]
+   },
+   "properties": {
+    "point_id": "V019",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1681701,
+     47.3105727
+    ]
+   },
+   "properties": {
+    "point_id": "V020",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1688924,
+     47.3203027
+    ]
+   },
+   "properties": {
+    "point_id": "V021",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0684884,
+     47.2975072
+    ]
+   },
+   "properties": {
+    "point_id": "V022",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0500507,
+     47.2917056
+    ]
+   },
+   "properties": {
+    "point_id": "V023",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": "B"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0458674,
+     47.2903745
+    ]
+   },
+   "properties": {
+    "point_id": "V024",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1727458,
+     47.254584
+    ]
+   },
+   "properties": {
+    "point_id": "V025",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.057636,
+     47.3048826
+    ]
+   },
+   "properties": {
+    "point_id": "V026",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0976202,
+     47.2966448
+    ]
+   },
+   "properties": {
+    "point_id": "V027",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0481276,
+     47.2900531
+    ]
+   },
+   "properties": {
+    "point_id": "V028",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2560275,
+     47.2138582
+    ]
+   },
+   "properties": {
+    "point_id": "V029",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": "B"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1782136,
+     47.2570107
+    ]
+   },
+   "properties": {
+    "point_id": "V030",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0629056,
+     47.3091112
+    ]
+   },
+   "properties": {
+    "point_id": "V031",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2425994,
+     47.2644956
+    ]
+   },
+   "properties": {
+    "point_id": "V032",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": "B"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1701102,
+     47.3118635
+    ]
+   },
+   "properties": {
+    "point_id": "V033",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1741218,
+     47.3183165
+    ]
+   },
+   "properties": {
+    "point_id": "V034",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1765526,
+     47.2514951
+    ]
+   },
+   "properties": {
+    "point_id": "V035",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2493194,
+     47.2491208
+    ]
+   },
+   "properties": {
+    "point_id": "V036",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2430167,
+     47.367626
+    ]
+   },
+   "properties": {
+    "point_id": "V037",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.055265,
+     47.347856
+    ]
+   },
+   "properties": {
+    "point_id": "V038",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2177913,
+     47.2395459
+    ]
+   },
+   "properties": {
+    "point_id": "V039",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": "B"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0529319,
+     47.2816761
+    ]
+   },
+   "properties": {
+    "point_id": "V040",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1009766,
+     47.2952607
+    ]
+   },
+   "properties": {
+    "point_id": "V041",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1724665,
+     47.3202698
+    ]
+   },
+   "properties": {
+    "point_id": "V042",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2562391,
+     47.2114317
+    ]
+   },
+   "properties": {
+    "point_id": "V043",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": "B"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1897809,
+     47.3402516
+    ]
+   },
+   "properties": {
+    "point_id": "V044",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0710819,
+     47.2953012
+    ]
+   },
+   "properties": {
+    "point_id": "V045",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0687366,
+     47.3524032
+    ]
+   },
+   "properties": {
+    "point_id": "V046",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0319957,
+     47.2899571
+    ]
+   },
+   "properties": {
+    "point_id": "V047",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": "B"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1653173,
+     47.2477162
+    ]
+   },
+   "properties": {
+    "point_id": "V048",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": "B"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2109102,
+     47.2359291
+    ]
+   },
+   "properties": {
+    "point_id": "V049",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.195337,
+     47.3326005
+    ]
+   },
+   "properties": {
+    "point_id": "V050",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0455898,
+     47.2907297
+    ]
+   },
+   "properties": {
+    "point_id": "V051",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2492799,
+     47.2623483
+    ]
+   },
+   "properties": {
+    "point_id": "V052",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.074612,
+     47.2891515
+    ]
+   },
+   "properties": {
+    "point_id": "V053",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": "B"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0987293,
+     47.2952234
+    ]
+   },
+   "properties": {
+    "point_id": "V054",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": "B"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0329876,
+     47.2881744
+    ]
+   },
+   "properties": {
+    "point_id": "V055",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": "B"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2455988,
+     47.3696453
+    ]
+   },
+   "properties": {
+    "point_id": "V056",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.257641,
+     47.2492477
+    ]
+   },
+   "properties": {
+    "point_id": "V057",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1820356,
+     47.2071284
+    ]
+   },
+   "properties": {
+    "point_id": "V058",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2414369,
+     47.2516997
+    ]
+   },
+   "properties": {
+    "point_id": "V059",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0438914,
+     47.2901608
+    ]
+   },
+   "properties": {
+    "point_id": "V060",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1662146,
+     47.3020827
+    ]
+   },
+   "properties": {
+    "point_id": "V061",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1694386,
+     47.220156
+    ]
+   },
+   "properties": {
+    "point_id": "V062",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": "B"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2491221,
+     47.2510975
+    ]
+   },
+   "properties": {
+    "point_id": "V063",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1579801,
+     47.2458887
+    ]
+   },
+   "properties": {
+    "point_id": "V064",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1769729,
+     47.2546513
+    ]
+   },
+   "properties": {
+    "point_id": "V065",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": "B"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2509131,
+     47.2087409
+    ]
+   },
+   "properties": {
+    "point_id": "V066",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1687712,
+     47.2433621
+    ]
+   },
+   "properties": {
+    "point_id": "V067",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": "B"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0694657,
+     47.2851954
+    ]
+   },
+   "properties": {
+    "point_id": "V068",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.250808,
+     47.2480637
+    ]
+   },
+   "properties": {
+    "point_id": "V069",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1818752,
+     47.3468754
+    ]
+   },
+   "properties": {
+    "point_id": "V070",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1491012,
+     47.3791955
+    ]
+   },
+   "properties": {
+    "point_id": "V071",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.065934,
+     47.2986339
+    ]
+   },
+   "properties": {
+    "point_id": "V072",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0664093,
+     47.2964822
+    ]
+   },
+   "properties": {
+    "point_id": "V073",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1733262,
+     47.3145244
+    ]
+   },
+   "properties": {
+    "point_id": "V074",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2358597,
+     47.3200936
+    ]
+   },
+   "properties": {
+    "point_id": "V075",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0617234,
+     47.2980228
+    ]
+   },
+   "properties": {
+    "point_id": "V076",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": "B"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2391661,
+     47.2205292
+    ]
+   },
+   "properties": {
+    "point_id": "V077",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0103575,
+     47.2744654
+    ]
+   },
+   "properties": {
+    "point_id": "V078",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0577817,
+     47.2792387
+    ]
+   },
+   "properties": {
+    "point_id": "V079",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0751097,
+     47.2863702
+    ]
+   },
+   "properties": {
+    "point_id": "V080",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0697371,
+     47.2959085
+    ]
+   },
+   "properties": {
+    "point_id": "V081",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2524742,
+     47.3138692
+    ]
+   },
+   "properties": {
+    "point_id": "V082",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1732942,
+     47.2078892
+    ]
+   },
+   "properties": {
+    "point_id": "V083",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2507322,
+     47.3786323
+    ]
+   },
+   "properties": {
+    "point_id": "V084",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2497952,
+     47.2667655
+    ]
+   },
+   "properties": {
+    "point_id": "V085",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0689439,
+     47.2958951
+    ]
+   },
+   "properties": {
+    "point_id": "V086",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": "B"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2164662,
+     47.2317864
+    ]
+   },
+   "properties": {
+    "point_id": "V087",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0711337,
+     47.3483942
+    ]
+   },
+   "properties": {
+    "point_id": "V088",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1780686,
+     47.3151398
+    ]
+   },
+   "properties": {
+    "point_id": "V089",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1706078,
+     47.2437514
+    ]
+   },
+   "properties": {
+    "point_id": "V090",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2531232,
+     47.262047
+    ]
+   },
+   "properties": {
+    "point_id": "V091",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0205834,
+     47.2768023
+    ]
+   },
+   "properties": {
+    "point_id": "V092",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2416803,
+     47.2523333
+    ]
+   },
+   "properties": {
+    "point_id": "V093",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": "B"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0733513,
+     47.3092874
+    ]
+   },
+   "properties": {
+    "point_id": "V094",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": "B"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0613913,
+     47.3071059
+    ]
+   },
+   "properties": {
+    "point_id": "V095",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2545851,
+     47.2095168
+    ]
+   },
+   "properties": {
+    "point_id": "V096",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2014803,
+     47.3426855
+    ]
+   },
+   "properties": {
+    "point_id": "V097",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0647785,
+     47.2904256
+    ]
+   },
+   "properties": {
+    "point_id": "V098",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2209948,
+     47.230687
+    ]
+   },
+   "properties": {
+    "point_id": "V099",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": "B"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0826559,
+     47.3080936
+    ]
+   },
+   "properties": {
+    "point_id": "V100",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1776346,
+     47.2045388
+    ]
+   },
+   "properties": {
+    "point_id": "V101",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0668028,
+     47.274802
+    ]
+   },
+   "properties": {
+    "point_id": "V102",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0984841,
+     47.3057478
+    ]
+   },
+   "properties": {
+    "point_id": "V103",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2553353,
+     47.319402
+    ]
+   },
+   "properties": {
+    "point_id": "V104",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2527748,
+     47.3769537
+    ]
+   },
+   "properties": {
+    "point_id": "V105",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0688591,
+     47.3526752
+    ]
+   },
+   "properties": {
+    "point_id": "V106",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1750848,
+     47.317252
+    ]
+   },
+   "properties": {
+    "point_id": "V107",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1808171,
+     47.208009
+    ]
+   },
+   "properties": {
+    "point_id": "V108",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1769698,
+     47.2547413
+    ]
+   },
+   "properties": {
+    "point_id": "V109",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1746974,
+     47.2208698
+    ]
+   },
+   "properties": {
+    "point_id": "V110",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0739054,
+     47.2903994
+    ]
+   },
+   "properties": {
+    "point_id": "V111",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.173238,
+     47.2518022
+    ]
+   },
+   "properties": {
+    "point_id": "V112",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1763145,
+     47.2430325
+    ]
+   },
+   "properties": {
+    "point_id": "V113",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.167526,
+     47.2104967
+    ]
+   },
+   "properties": {
+    "point_id": "V114",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": "B"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1621283,
+     47.2558539
+    ]
+   },
+   "properties": {
+    "point_id": "V115",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1661928,
+     47.3027122
+    ]
+   },
+   "properties": {
+    "point_id": "V116",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1004739,
+     47.3092903
+    ]
+   },
+   "properties": {
+    "point_id": "V117",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.243156,
+     47.3714075
+    ]
+   },
+   "properties": {
+    "point_id": "V118",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2402024,
+     47.2490711
+    ]
+   },
+   "properties": {
+    "point_id": "V119",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": "B"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1719379,
+     47.3087431
+    ]
+   },
+   "properties": {
+    "point_id": "V120",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1644284,
+     47.2198958
+    ]
+   },
+   "properties": {
+    "point_id": "V121",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1744473,
+     47.212767
+    ]
+   },
+   "properties": {
+    "point_id": "V122",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1609581,
+     47.2552952
+    ]
+   },
+   "properties": {
+    "point_id": "V123",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0571511,
+     47.354187
+    ]
+   },
+   "properties": {
+    "point_id": "V124",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0500872,
+     47.2871169
+    ]
+   },
+   "properties": {
+    "point_id": "V125",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.160378,
+     47.2415179
+    ]
+   },
+   "properties": {
+    "point_id": "V126",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1576973,
+     47.2464241
+    ]
+   },
+   "properties": {
+    "point_id": "V127",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2522136,
+     47.2495249
+    ]
+   },
+   "properties": {
+    "point_id": "V128",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.178445,
+     47.2502654
+    ]
+   },
+   "properties": {
+    "point_id": "V129",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": "B"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1729883,
+     47.2552178
+    ]
+   },
+   "properties": {
+    "point_id": "V130",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0140825,
+     47.2809192
+    ]
+   },
+   "properties": {
+    "point_id": "V131",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": "B"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2526187,
+     47.2492612
+    ]
+   },
+   "properties": {
+    "point_id": "V132",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2508613,
+     47.2464447
+    ]
+   },
+   "properties": {
+    "point_id": "V133",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0732453,
+     47.3085657
+    ]
+   },
+   "properties": {
+    "point_id": "V134",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": "B"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1709119,
+     47.2541048
+    ]
+   },
+   "properties": {
+    "point_id": "V135",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": "B"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1630571,
+     47.3015822
+    ]
+   },
+   "properties": {
+    "point_id": "V136",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1746208,
+     47.3153549
+    ]
+   },
+   "properties": {
+    "point_id": "V137",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": "B"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1733377,
+     47.3065158
+    ]
+   },
+   "properties": {
+    "point_id": "V138",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1758087,
+     47.2539129
+    ]
+   },
+   "properties": {
+    "point_id": "V139",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2402261,
+     47.2124466
+    ]
+   },
+   "properties": {
+    "point_id": "V140",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0134604,
+     47.2869375
+    ]
+   },
+   "properties": {
+    "point_id": "V141",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2482048,
+     47.326942
+    ]
+   },
+   "properties": {
+    "point_id": "V142",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0708908,
+     47.2969177
+    ]
+   },
+   "properties": {
+    "point_id": "V143",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": "B"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1789605,
+     47.254503
+    ]
+   },
+   "properties": {
+    "point_id": "V144",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0666114,
+     47.2981954
+    ]
+   },
+   "properties": {
+    "point_id": "V145",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1006516,
+     47.3744433
+    ]
+   },
+   "properties": {
+    "point_id": "V146",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.165594,
+     47.2550096
+    ]
+   },
+   "properties": {
+    "point_id": "V147",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1744173,
+     47.3174214
+    ]
+   },
+   "properties": {
+    "point_id": "V148",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1765581,
+     47.3167356
+    ]
+   },
+   "properties": {
+    "point_id": "V149",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.06662,
+     47.3052145
+    ]
+   },
+   "properties": {
+    "point_id": "V150",
+    "set": "main",
+    "assigned_to": "A",
+    "second_label_by": "B"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0574775,
+     47.2767139
+    ]
+   },
+   "properties": {
+    "point_id": "V151",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": "A"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2558366,
+     47.2599286
+    ]
+   },
+   "properties": {
+    "point_id": "V152",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1790155,
+     47.2567535
+    ]
+   },
+   "properties": {
+    "point_id": "V153",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": "A"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1719181,
+     47.3131522
+    ]
+   },
+   "properties": {
+    "point_id": "V154",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2151359,
+     47.2359951
+    ]
+   },
+   "properties": {
+    "point_id": "V155",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": "A"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0068514,
+     47.2798037
+    ]
+   },
+   "properties": {
+    "point_id": "V156",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": "A"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1018502,
+     47.2930255
+    ]
+   },
+   "properties": {
+    "point_id": "V157",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": "A"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2555106,
+     47.2738716
+    ]
+   },
+   "properties": {
+    "point_id": "V158",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2464533,
+     47.3798267
+    ]
+   },
+   "properties": {
+    "point_id": "V159",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0154227,
+     47.2875115
+    ]
+   },
+   "properties": {
+    "point_id": "V160",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1739007,
+     47.3170532
+    ]
+   },
+   "properties": {
+    "point_id": "V161",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1829716,
+     47.2106528
+    ]
+   },
+   "properties": {
+    "point_id": "V162",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": "A"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0917933,
+     47.3005073
+    ]
+   },
+   "properties": {
+    "point_id": "V163",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2521521,
+     47.2152389
+    ]
+   },
+   "properties": {
+    "point_id": "V164",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1705117,
+     47.2465395
+    ]
+   },
+   "properties": {
+    "point_id": "V165",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.001159,
+     47.283484
+    ]
+   },
+   "properties": {
+    "point_id": "V166",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1592557,
+     47.2128838
+    ]
+   },
+   "properties": {
+    "point_id": "V167",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": "A"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.179839,
+     47.2558667
+    ]
+   },
+   "properties": {
+    "point_id": "V168",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2591214,
+     47.2202043
+    ]
+   },
+   "properties": {
+    "point_id": "V169",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2516526,
+     47.2505062
+    ]
+   },
+   "properties": {
+    "point_id": "V170",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0917794,
+     47.308246
+    ]
+   },
+   "properties": {
+    "point_id": "V171",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0926439,
+     47.3062807
+    ]
+   },
+   "properties": {
+    "point_id": "V172",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": "A"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0714188,
+     47.2860382
+    ]
+   },
+   "properties": {
+    "point_id": "V173",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1710762,
+     47.2032645
+    ]
+   },
+   "properties": {
+    "point_id": "V174",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": "A"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2264115,
+     47.2267215
+    ]
+   },
+   "properties": {
+    "point_id": "V175",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2560066,
+     47.274869
+    ]
+   },
+   "properties": {
+    "point_id": "V176",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0275185,
+     47.2894301
+    ]
+   },
+   "properties": {
+    "point_id": "V177",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1660211,
+     47.2464677
+    ]
+   },
+   "properties": {
+    "point_id": "V178",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0932759,
+     47.3071011
+    ]
+   },
+   "properties": {
+    "point_id": "V179",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1622575,
+     47.3017493
+    ]
+   },
+   "properties": {
+    "point_id": "V180",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0505529,
+     47.299633
+    ]
+   },
+   "properties": {
+    "point_id": "V181",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0653058,
+     47.2977234
+    ]
+   },
+   "properties": {
+    "point_id": "V182",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.173075,
+     47.2526995
+    ]
+   },
+   "properties": {
+    "point_id": "V183",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2441628,
+     47.2611901
+    ]
+   },
+   "properties": {
+    "point_id": "V184",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": "A"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0892873,
+     47.3039751
+    ]
+   },
+   "properties": {
+    "point_id": "V185",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2195294,
+     47.3295595
+    ]
+   },
+   "properties": {
+    "point_id": "V186",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0754703,
+     47.2873662
+    ]
+   },
+   "properties": {
+    "point_id": "V187",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1741927,
+     47.254787
+    ]
+   },
+   "properties": {
+    "point_id": "V188",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": "A"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0469416,
+     47.2863434
+    ]
+   },
+   "properties": {
+    "point_id": "V189",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2449704,
+     47.2607525
+    ]
+   },
+   "properties": {
+    "point_id": "V190",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1810161,
+     47.3294945
+    ]
+   },
+   "properties": {
+    "point_id": "V191",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2502826,
+     47.2479657
+    ]
+   },
+   "properties": {
+    "point_id": "V192",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1718219,
+     47.3159402
+    ]
+   },
+   "properties": {
+    "point_id": "V193",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0752418,
+     47.2863725
+    ]
+   },
+   "properties": {
+    "point_id": "V194",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": "A"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1696451,
+     47.3138358
+    ]
+   },
+   "properties": {
+    "point_id": "V195",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": "A"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2589219,
+     47.3149572
+    ]
+   },
+   "properties": {
+    "point_id": "V196",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1783021,
+     47.3160434
+    ]
+   },
+   "properties": {
+    "point_id": "V197",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": "A"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0686205,
+     47.3628396
+    ]
+   },
+   "properties": {
+    "point_id": "V198",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1312807,
+     47.3773765
+    ]
+   },
+   "properties": {
+    "point_id": "V199",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0734272,
+     47.292641
+    ]
+   },
+   "properties": {
+    "point_id": "V200",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.068023,
+     47.2993891
+    ]
+   },
+   "properties": {
+    "point_id": "V201",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0631207,
+     47.361127
+    ]
+   },
+   "properties": {
+    "point_id": "V202",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0602507,
+     47.3057368
+    ]
+   },
+   "properties": {
+    "point_id": "V203",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2320572,
+     47.239677
+    ]
+   },
+   "properties": {
+    "point_id": "V204",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.018813,
+     47.281721
+    ]
+   },
+   "properties": {
+    "point_id": "V205",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1712113,
+     47.2492503
+    ]
+   },
+   "properties": {
+    "point_id": "V206",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": "A"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2215173,
+     47.325541
+    ]
+   },
+   "properties": {
+    "point_id": "V207",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1731282,
+     47.2088764
+    ]
+   },
+   "properties": {
+    "point_id": "V208",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0982586,
+     47.2935959
+    ]
+   },
+   "properties": {
+    "point_id": "V209",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0746984,
+     47.2904127
+    ]
+   },
+   "properties": {
+    "point_id": "V210",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": "A"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0643129,
+     47.3502589
+    ]
+   },
+   "properties": {
+    "point_id": "V211",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0513186,
+     47.347159
+    ]
+   },
+   "properties": {
+    "point_id": "V212",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2578661,
+     47.3189006
+    ]
+   },
+   "properties": {
+    "point_id": "V213",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1766765,
+     47.3094486
+    ]
+   },
+   "properties": {
+    "point_id": "V214",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": "A"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0485076,
+     47.2905095
+    ]
+   },
+   "properties": {
+    "point_id": "V215",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2480508,
+     47.2755575
+    ]
+   },
+   "properties": {
+    "point_id": "V216",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": "A"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0743607,
+     47.2887873
+    ]
+   },
+   "properties": {
+    "point_id": "V217",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0569882,
+     47.3045117
+    ]
+   },
+   "properties": {
+    "point_id": "V218",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2499586,
+     47.3779905
+    ]
+   },
+   "properties": {
+    "point_id": "V219",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0513593,
+     47.2812894
+    ]
+   },
+   "properties": {
+    "point_id": "V220",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0527804,
+     47.3002108
+    ]
+   },
+   "properties": {
+    "point_id": "V221",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.253484,
+     47.2148992
+    ]
+   },
+   "properties": {
+    "point_id": "V222",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": "A"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0708581,
+     47.2978171
+    ]
+   },
+   "properties": {
+    "point_id": "V223",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1712693,
+     47.3127819
+    ]
+   },
+   "properties": {
+    "point_id": "V224",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.255763,
+     47.2742354
+    ]
+   },
+   "properties": {
+    "point_id": "V225",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0866034,
+     47.2940317
+    ]
+   },
+   "properties": {
+    "point_id": "V226",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0066889,
+     47.2806108
+    ]
+   },
+   "properties": {
+    "point_id": "V227",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1768373,
+     47.2393513
+    ]
+   },
+   "properties": {
+    "point_id": "V228",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0016266,
+     47.2851119
+    ]
+   },
+   "properties": {
+    "point_id": "V229",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0318915,
+     47.2856359
+    ]
+   },
+   "properties": {
+    "point_id": "V230",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2553328,
+     47.210878
+    ]
+   },
+   "properties": {
+    "point_id": "V231",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1839629,
+     47.2202972
+    ]
+   },
+   "properties": {
+    "point_id": "V232",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2467944,
+     47.3735329
+    ]
+   },
+   "properties": {
+    "point_id": "V233",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1345177,
+     47.3794989
+    ]
+   },
+   "properties": {
+    "point_id": "V234",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1689956,
+     47.2521844
+    ]
+   },
+   "properties": {
+    "point_id": "V235",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.257143,
+     47.2603985
+    ]
+   },
+   "properties": {
+    "point_id": "V236",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": "A"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2280982,
+     47.2355664
+    ]
+   },
+   "properties": {
+    "point_id": "V237",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1743325,
+     47.3122008
+    ]
+   },
+   "properties": {
+    "point_id": "V238",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0305999,
+     47.2848038
+    ]
+   },
+   "properties": {
+    "point_id": "V239",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": "A"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1697587,
+     47.3143775
+    ]
+   },
+   "properties": {
+    "point_id": "V240",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0975073,
+     47.296103
+    ]
+   },
+   "properties": {
+    "point_id": "V241",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0751129,
+     47.2862803
+    ]
+   },
+   "properties": {
+    "point_id": "V242",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0628981,
+     47.356354
+    ]
+   },
+   "properties": {
+    "point_id": "V243",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0679662,
+     47.2973184
+    ]
+   },
+   "properties": {
+    "point_id": "V244",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": "A"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1761416,
+     47.2134239
+    ]
+   },
+   "properties": {
+    "point_id": "V245",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0203447,
+     47.2725687
+    ]
+   },
+   "properties": {
+    "point_id": "V246",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1718025,
+     47.2551089
+    ]
+   },
+   "properties": {
+    "point_id": "V247",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0621891,
+     47.3504029
+    ]
+   },
+   "properties": {
+    "point_id": "V248",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1742758,
+     47.3176891
+    ]
+   },
+   "properties": {
+    "point_id": "V249",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0866504,
+     47.3000616
+    ]
+   },
+   "properties": {
+    "point_id": "V250",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2002994,
+     47.3462664
+    ]
+   },
+   "properties": {
+    "point_id": "V251",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2491073,
+     47.2515472
+    ]
+   },
+   "properties": {
+    "point_id": "V252",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.054592,
+     47.3085204
+    ]
+   },
+   "properties": {
+    "point_id": "V253",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0428252,
+     47.2832136
+    ]
+   },
+   "properties": {
+    "point_id": "V254",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2525541,
+     47.215065
+    ]
+   },
+   "properties": {
+    "point_id": "V255",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0911097,
+     47.3011259
+    ]
+   },
+   "properties": {
+    "point_id": "V256",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1783124,
+     47.2541327
+    ]
+   },
+   "properties": {
+    "point_id": "V257",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0629352,
+     47.3083018
+    ]
+   },
+   "properties": {
+    "point_id": "V258",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2529741,
+     47.3227855
+    ]
+   },
+   "properties": {
+    "point_id": "V259",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.174042,
+     47.2130305
+    ]
+   },
+   "properties": {
+    "point_id": "V260",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2559618,
+     47.2198863
+    ]
+   },
+   "properties": {
+    "point_id": "V261",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0512023,
+     47.3611049
+    ]
+   },
+   "properties": {
+    "point_id": "V262",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": "A"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2377951,
+     47.2658616
+    ]
+   },
+   "properties": {
+    "point_id": "V263",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2446165,
+     47.2434696
+    ]
+   },
+   "properties": {
+    "point_id": "V264",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2431993,
+     47.2623452
+    ]
+   },
+   "properties": {
+    "point_id": "V265",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0033175,
+     47.2823518
+    ]
+   },
+   "properties": {
+    "point_id": "V266",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1731637,
+     47.2539607
+    ]
+   },
+   "properties": {
+    "point_id": "V267",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0523009,
+     47.3564443
+    ]
+   },
+   "properties": {
+    "point_id": "V268",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1728192,
+     47.2178703
+    ]
+   },
+   "properties": {
+    "point_id": "V269",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": "A"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1639343,
+     47.2494938
+    ]
+   },
+   "properties": {
+    "point_id": "V270",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2305913,
+     47.2241766
+    ]
+   },
+   "properties": {
+    "point_id": "V271",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0340228,
+     47.2852226
+    ]
+   },
+   "properties": {
+    "point_id": "V272",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2145722,
+     47.3274127
+    ]
+   },
+   "properties": {
+    "point_id": "V273",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2199149,
+     47.3259661
+    ]
+   },
+   "properties": {
+    "point_id": "V274",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": "A"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1737126,
+     47.3186699
+    ]
+   },
+   "properties": {
+    "point_id": "V275",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1255524,
+     47.3782728
+    ]
+   },
+   "properties": {
+    "point_id": "V276",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1759194,
+     47.2198994
+    ]
+   },
+   "properties": {
+    "point_id": "V277",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.236137,
+     47.3793084
+    ]
+   },
+   "properties": {
+    "point_id": "V278",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2299559,
+     47.2353252
+    ]
+   },
+   "properties": {
+    "point_id": "V279",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": "A"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1131324,
+     47.3773491
+    ]
+   },
+   "properties": {
+    "point_id": "V280",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2108258,
+     47.3286141
+    ]
+   },
+   "properties": {
+    "point_id": "V281",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.169185,
+     47.2160125
+    ]
+   },
+   "properties": {
+    "point_id": "V282",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0751113,
+     47.2899697
+    ]
+   },
+   "properties": {
+    "point_id": "V283",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": "A"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2591392,
+     47.3164003
+    ]
+   },
+   "properties": {
+    "point_id": "V284",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0459215,
+     47.2781372
+    ]
+   },
+   "properties": {
+    "point_id": "V285",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0709104,
+     47.2963782
+    ]
+   },
+   "properties": {
+    "point_id": "V286",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": "A"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0906067,
+     47.3003976
+    ]
+   },
+   "properties": {
+    "point_id": "V287",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": "A"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2459835,
+     47.2140647
+    ]
+   },
+   "properties": {
+    "point_id": "V288",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1624205,
+     47.2550487
+    ]
+   },
+   "properties": {
+    "point_id": "V289",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": "A"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0248333,
+     47.2869542
+    ]
+   },
+   "properties": {
+    "point_id": "V290",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.032258,
+     47.2864521
+    ]
+   },
+   "properties": {
+    "point_id": "V291",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0829497,
+     47.3072887
+    ]
+   },
+   "properties": {
+    "point_id": "V292",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1782317,
+     47.3142426
+    ]
+   },
+   "properties": {
+    "point_id": "V293",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.166661,
+     47.30065
+    ]
+   },
+   "properties": {
+    "point_id": "V294",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2138744,
+     47.3284816
+    ]
+   },
+   "properties": {
+    "point_id": "V295",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0514948,
+     47.2920001
+    ]
+   },
+   "properties": {
+    "point_id": "V296",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0223093,
+     47.2801616
+    ]
+   },
+   "properties": {
+    "point_id": "V297",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2422228,
+     47.2599005
+    ]
+   },
+   "properties": {
+    "point_id": "V298",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0996353,
+     47.2957784
+    ]
+   },
+   "properties": {
+    "point_id": "V299",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0730931,
+     47.3600354
+    ]
+   },
+   "properties": {
+    "point_id": "V300",
+    "set": "main",
+    "assigned_to": "B",
+    "second_label_by": ""
+   }
+  }
+ ]
+}

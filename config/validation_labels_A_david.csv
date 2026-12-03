@@ -1,0 +1,191 @@
+point_id,ref_label,confidence,loss_type,source,image_date,annotator,notes
+P01,0,high,none,GEP 2019 + S2 composites,2019-09-16,David,no high-res image after 2019
+P02,1,medium,windthrow,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,salvage logging
+P03,0,high,none,GEP 2019 + S2 composites,2019-09-16,David,no high-res image after 2019
+P04,1,low,harvest,GEP 2019 + S2 composites,2019-09-16,David,no high-res image after 2019
+P05,0,medium,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,forest at margin of deforestation
+P06,0,high,none,GEP 2019 + S2 composites,2019-09-16,David,no high-res image after 2019
+P07,1,high,harvest,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+P08,1,medium,harvest,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+P09,0,medium,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,forest at margin of deforestation
+P10,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,no trees before and after
+V001,1,medium,unknown,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,forest at margin of deforestation
+V002,0,high,none,GEP 2019 + S2 composites,2019-09-16,David,no high-res image after 2019
+V003,0,high,none,GEP 2019 + S2 composites,2019-09-16,David,no high-res image after 2019
+V004,0,high,none,GEP 2019 + S2 composites,2019-09-16,David,no high-res image after 2019
+V005,0,high,none,GEP 2019 + S2 composites,2019-10-18,David,forest at margin of deforestation
+V006,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V007,0,medium,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,forest at margin of deforestation
+V008,1,high,harvest,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V009,0,high,none,GEP 2017/2019 + GEP 2025 + S2 composites,2025-07-26,David,weird date notation
+V010,1,high,harvest,GEP 2017 + GEP 2025 + S2 composites,2025-07-26,David,no photo from 2019
+V011,0,high,none,GEP 2019 + S2 composites,2019-10-18,David,
+V012,0,medium,none,GEP 2019 + S2 composites,2019-10-18,David,forest at margin of deforestation
+V013,0,medium,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V014,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,forest at margin of deforestation
+V015,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V016,0,high,none,GEP 2019 + S2 composites,2019-09-16,David,forest at margin of deforestation
+V017,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,forest at margin of deforestation
+V018,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V019,0,high,none,GEP 2019 + S2 composites,2019-10-18,David,
+V020,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V021,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V022,0,medium,none,GEP 2019 + S2 composites,2019-10-18,David,forest at margin of deforestation
+V023,0,high,none,GEP 2019 + S2 composites,2019-09-16,David,forest at margin of deforestation
+V024,0,high,none,GEP 2019 + S2 composites,2019-09-16,David,forest at margin of deforestation
+V025,1,high,unknown,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V026,0,high,none,GEP 2019 + S2 composites,2019-10-18,David,
+V027,0,low,none,GEP 2019 + S2 composites,2019-10-18,David,forest at margin of deforestation
+V028,0,high,none,GEP 2019 + S2 composites,2019-09-16,David,forest at margin of deforestation
+V029,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,forest at margin of deforestation
+V030,1,high,harvest,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V031,0,high,none,GEP 2019 + S2 composites,2019-10-18,David,
+V032,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V033,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,forest at margin of deforestation
+V034,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,forest at margin of deforestation
+V035,0,low,none,GEP 2017 + GEP 2025 + S2 composites,2025-07-26,David,no photo from 2019
+V036,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,forest at margin of deforestation
+V037,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V038,0,high,none,GEP 2019 + S2 composites,2019-09-16,David,
+V039,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,forest at margin of deforestation
+V040,0,high,none,GEP 2019 + S2 composites,2019-09-16,David,
+V041,0,high,none,GEP 2019 + S2 composites,2019-10-18,David,
+V042,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V043,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,forest at margin of deforestation
+V044,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V045,0,high,none,GEP 2019 + S2 composites,2019-10-18,David,
+V046,0,high,none,GEP 2019 + S2 composites,2019-10-18,David,
+V047,0,high,none,GEP 2019 + S2 composites,2019-09-16,David,
+V048,1,high,unknown,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V049,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V050,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V051,0,high,none,GEP 2019 + S2 composites,2019-09-16,David,
+V052,1,medium,unknown,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V053,1,low,unknown,GEP 2019 + S2 composites,2019-09-16,David,
+V054,0,high,none,GEP 2019 + S2 composites,2019-10-18,David,
+V055,0,high,none,GEP 2019 + S2 composites,2019-09-16,David,forest at margin of deforestation
+V056,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,forest at margin of deforestation
+V057,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,forest at margin of deforestation
+V058,0,high,none,GEP 2017 + GEP 2025 + S2 composites,2025-07-26,David,no photo from 2019
+V059,0,high,none,GEP 2017 + GEP 2025 + S2 composites,2025-07-26,David,no photo from 2019
+V060,0,high,none,GEP 2019 + S2 composites,2019-09-16,David,
+V061,1,high,unknown,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V062,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V063,1,high,harvest,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V064,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,forest at margin of deforestation
+V065,1,high,unknown,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V066,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V067,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V068,0,high,none,GEP 2019 + S2 composites,2019-10-18,David,
+V069,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V070,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V071,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V072,0,high,none,GEP 2019 + S2 composites,2019-10-18,David,
+V073,0,low,none,GEP 2019 + S2 composites,2019-10-18,David,forest at margin of deforestation
+V074,1,medium,unknown,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V075,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V076,0,high,none,GEP 2019 + S2 composites,2019-10-18,David,
+V077,0,medium,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,forest at margin of deforestation
+V078,0,high,none,GEP 2019 + S2 composites,2019-09-16,David,
+V079,0,high,none,GEP 2019 + S2 composites,2019-10-18,David,
+V080,0,medium,none,GEP 2019 + S2 composites,2019-10-18,David,forest at margin of deforestation
+V081,1,low,unknown,GEP 2019 + S2 composites,2019-10-18,David,
+V082,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V083,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V084,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V085,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V086,1,low,unknown,GEP 2019 + S2 composites,2019-10-18,David,
+V087,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V088,0,high,none,GEP 2019 + S2 composites,2019-10-18,David,
+V089,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V090,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V091,1,low,unknown,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V092,0,high,none,GEP 2019 + S2 composites,2019-09-16,David,
+V093,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V094,1,low,unknown,GEP 2019 + S2 composites,2019-10-18,David,
+V095,0,high,none,GEP 2019 + S2 composites,2019-09-16,David,
+V096,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V097,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V098,0,high,none,GEP 2019 + S2 composites,2019-10-18,David,
+V099,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V100,0,medium,none,GEP 2019 + S2 composites,2019-10-18,David,forest at margin of deforestation
+V101,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V102,0,high,none,GEP 2019 + S2 composites,2019-10-18,David,
+V103,0,high,none,GEP 2019 + S2 composites,2019-10-18,David,
+V104,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V105,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V106,0,high,none,GEP 2019 + S2 composites,2019-10-18,David,
+V107,0,medium,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,forest at margin of deforestation
+V108,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V109,1,high,unknown,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V110,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V111,1,low,unknown,GEP 2019 + S2 composites,2019-10-18,David,
+V112,0,medium,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,forest at margin of deforestation
+V113,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V114,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V115,1,medium,unknown,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V116,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V117,0,high,none,GEP 2019 + S2 composites,2019-10-18,David,
+V118,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V119,1,high,harvest,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V120,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V121,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V122,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V123,1,low,unknown,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V124,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V125,0,high,none,GEP 2019 + S2 composites,2019-09-16,David,
+V126,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V127,1,medium,unknown,GEP 2017 + GEP 2025 + S2 composites,2025-07-26,David,no photo from 2019
+V128,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,forest at margin of deforestation
+V129,0,low,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,forest at margin of deforestation
+V130,1,high,unknown,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V131,0,high,none,GEP 2019 + S2 composites,2019-09-16,David,
+V132,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,forest at margin of deforestation
+V133,0,medium,none,GEP 2017 + GEP 2025 + S2 composites,2025-07-26,David,no photo from 2019
+V134,0,high,none,GEP 2019 + S2 composites,2019-09-16,David,
+V135,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,the trees grew
+V136,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,forest at margin of deforestation
+V137,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,forest at margin of deforestation
+V138,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V139,1,medium,unknown,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V140,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V141,0,high,none,GEP 2019 + S2 composites,2019-09-16,David,
+V142,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V143,0,medium,none,GEP 2019 + S2 composites,2019-09-16,David,forest at margin of deforestation
+V144,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,forest at margin of deforestation
+V145,1,low,unknown,GEP 2019 + S2 composites,2019-10-18,David,
+V146,0,high,none,GEP 2019 + S2 composites,2019-10-18,David,
+V147,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V148,1,high,unknown,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V149,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V150,0,high,none,GEP 2019 + S2 composites,2019-10-18,David,
+V151,0,high,none,GEP 2019 + S2 composites,2019-10-18,David,
+V153,1,low,harvest,GEP 2017 + GEP 2025 + S2 composites,2025-07-26,David,forest at margin of deforestation
+V155,0,high,none,GEP 2017 + GEP 2025 + S2 composites,2025-07-26,David,no photo from 2019
+V156,0,high,none,GEP 2019 + S2 composites,2019-09-16,David,
+V157,0,low,none,GEP 2019 + S2 composites,2019-10-18,David,
+V162,0,high,none,GEP 2017 + GEP 2025 + S2 composites,2025-07-26,David,no photo from 2019
+V167,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V172,0,medium,none,GEP 2019 + S2 composites,2019-10-18,David,
+V174,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V184,0,low,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,forest at margin of deforestation
+V188,0,low,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,forest at margin of deforestation
+V194,0,medium,none,GEP 2019 + S2 composites,2019-10-18,David,
+V195,1,high,unknown,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V197,1,medium,unknown,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V206,0,medium,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,forest at margin of deforestation
+V210,0,high,none,GEP 2019 + S2 composites,2019-10-18,David,forest at margin of deforestation
+V214,0,low,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,forest at margin of deforestation
+V216,1,high,unknown,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V222,1,high,harvest,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V236,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,forest at margin of deforestation
+V239,0,high,none,GEP 2019 + S2 composites,2019-10-18,David,
+V244,0,high,none,GEP 2019 + S2 composites,2019-10-18,David,forest at margin of deforestation
+V262,1,low,unknown,GEP 2019 + S2 composites,2019-09-16,David,
+V269,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V274,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,forest at margin of deforestation
+V279,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,
+V283,0,high,none,GEP 2019 + S2 composites,2019-09-16,David,
+V286,1,low,unknown,GEP 2019 + S2 composites,2019-10-18,David,
+V287,1,low,unknown,GEP 2019 + S2 composites,2019-10-18,David,
+V289,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,forest at margin of deforestation

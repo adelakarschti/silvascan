@@ -1,0 +1,191 @@
+point_id,ref_label,confidence,loss_type,source,image_date,annotator,notes
+P01,0,high,none,GEP 2019 + S2 composites,2019-09-16,Adela,no high-res image after 2019
+P02,1,medium,windthrow,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,salvage logging
+P03,0,high,none,GEP 2019 + S2 composites,2019-09-16,Adela,no high-res image after 2019
+P04,1,low,harvest,GEP 2019 + S2 composites,2019-09-16,Adela,no high-res image after 2019
+P05,0,medium,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,forest at margin of deforestation
+P06,0,high,none,GEP 2019 + S2 composites,2019-09-16,Adela,no high-res image after 2019
+P07,1,high,harvest,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+P08,1,medium,harvest,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+P09,0,medium,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,forest at margin of deforestation
+P10,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,no trees before and after
+V151,0,high,none,GEP 2019 + S2 composites,2019-09-16,Adela,no high-res image after 2019
+V152,0,medium,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,forest at margin of deforestation
+V153,1,medium,harvest,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V154,1,high,harvest,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V155,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V156,0,high,none,GEP 2019 + S2 composites,2019-09-16,Adela,no high-res image after 2019
+V157,1,low,windthrow,GEP 2019 + S2 composites,2019-09-16,Adela,no high-res image after 2019
+V158,0,medium,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,forest at margin of deforestation
+V159,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V160,0,high,none,GEP 2019 + S2 composites,2019-09-16,Adela,no high-res image after 2019
+V161,1,medium,harvest,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V162,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V163,1,low,harvest,GEP 2019 + S2 composites,2019-09-16,Adela,no high-res image after 2019
+V164,0,low,none,GEP 2017 + GEP 2025 + S2 composites,2025-07-26,Adela,forest at margin of deforestation
+V165,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V166,0,high,none,GEP 2019 + S2 composites,2019-09-16,Adela,no high-res image after 2019
+V167,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V168,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,forest at margin of deforestation
+V169,1,low,windthrow,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,forest at margin of deforestation
+V170,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V171,0,high,none,GEP 2019 + S2 composites,2019-10-18,Adela,no high-res image after 2019
+V172,0,high,none,GEP 2019 + S2 composites,2019-10-18,Adela,no high-res image after 2019
+V173,0,high,none,GEP 2019 + S2 composites,2019-09-16,Adela,no high-res image after 2019
+V174,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V175,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V176,0,medium,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,forest at margin of deforestation
+V177,0,high,none,GEP 2019 + S2 composites,2019-09-16,Adela,no high-res image after 2019
+V178,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V179,0,high,none,GEP 2019 + S2 composites,2019-10-18,Adela,no high-res image after 2019
+V180,1,medium,windthrow,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,"forest at margin of deforestation, salvage logging"
+V181,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,no trees before and after
+V182,1,low,harvest,GEP 2019 + S2 composites,2019-10-18,Adela,no high-res image after 2019
+V183,1,high,harvest,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V184,1,high,harvest,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V185,0,high,none,GEP 2019 + S2 composites,2019-10-18,Adela,no high-res image after 2019
+V186,0,medium,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V187,0,high,none,GEP 2019 + S2 composites,2019-10-18,Adela,no high-res image after 2019
+V188,0,medium,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,forest at margin of deforestation
+V189,0,high,none,GEP 2019 + S2 composites,2019-09-16,Adela,no high-res image after 2019
+V190,1,high,harvest,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V191,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,no trees before and after
+V192,1,low,unknown,GEP 2017 + GEP 2025 + S2 composites,2025-07-26,Adela,forest at margin of deforestation
+V193,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,forest at margin of deforestation
+V194,0,high,none,GEP 2019 + S2 composites,2019-10-18,Adela,no trees before and after
+V195,1,high,harvest,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V196,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V197,1,medium,harvest,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,forest at margin of deforestation
+V198,0,high,none,GEP 2019 + S2 composites,2019-10-18,Adela,no high-res image after 2019
+V199,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V200,0,high,none,GEP 2019 + S2 composites,2019-10-18,Adela,no high-res image after 2019
+V201,0,high,none,GEP 2019 + S2 composites,2019-09-16,Adela,no trees before and after
+V202,0,medium,none,GEP 2019 + S2 composites,2019-09-16,Adela,forest at margin of deforestation
+V203,0,high,none,GEP 2019 + S2 composites,2019-09-16,Adela,no high-res image after 2019
+V204,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V205,0,high,none,GEP 2019 + S2 composites,2019-09-16,Adela,no high-res image after 2019
+V206,0,medium,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,forest at margin of deforestation
+V207,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,no trees before and after
+V208,0,medium,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,no trees before and after
+V209,0,high,none,GEP 2019 + S2 composites,2019-10-18,Adela,no high-res image after 2019
+V210,0,high,none,GEP 2019 + S2 composites,2019-09-16,Adela,no high-res image after 2019
+V211,0,high,none,GEP 2019 + S2 composites,2019-09-16,Adela,no high-res image after 2019
+V212,0,high,none,GEP 2019 + S2 composites,2019-09-16,Adela,no high-res image after 2019
+V213,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V214,1,medium,windthrow,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,salvage logging
+V215,0,high,none,GEP 2019 + S2 composites,2019-09-16,Adela,no high-res image after 2019
+V216,1,high,windthrow,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V217,0,medium,none,GEP 2019 + S2 composites,2019-09-16,Adela,no trees before and after
+V218,0,high,none,GEP 2019 + S2 composites,2019-10-18,Adela,no high-res image after 2019
+V219,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V220,0,high,none,GEP 2019 + S2 composites,2019-10-18,Adela,no high-res image after 2019
+V221,0,high,none,GEP 2019 + S2 composites,2019-10-18,Adela,no high-res image after 2019
+V222,1,high,harvest,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V223,0,high,none,GEP 2019 + S2 composites,2019-10-18,Adela,forest at margin of deforestation
+V224,1,medium,harvest,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,forest at margin of deforestation
+V225,1,high,harvest,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V226,0,high,none,GEP 2019 + S2 composites,2019-10-18,Adela,no high-res image after 2019
+V227,0,high,none,GEP 2019 + S2 composites,2019-09-16,Adela,no high-res image after 2019
+V228,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,no trees before and after
+V229,0,high,none,GEP 2019 + S2 composites,2019-09-16,Adela,no high-res image after 2019
+V230,1,low,harvest,GEP 2019 + S2 composites,2019-09-16,Adela,no high-res image after 2019
+V231,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,no trees before and after
+V232,0,medium,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,forest at margin of deforestation
+V233,1,low,unknown,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,forest at margin of deforestation
+V234,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,no trees before and after
+V235,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V236,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V237,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V238,0,medium,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,no trees before and after
+V239,0,high,none,GEP 2019 + S2 composites,2019-09-16,Adela,no high-res image after 2019
+V240,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V241,0,high,none,GEP 2019 + S2 composites,2019-10-18,Adela,forest at margin of deforestation
+V242,0,high,none,GEP 2019 + S2 composites,2019-10-18,Adela,no trees before and after
+V243,0,high,none,GEP 2019 + S2 composites,2019-10-18,Adela,no high-res image after 2019
+V244,0,high,none,GEP 2019 + S2 composites,2019-10-18,Adela,forest at margin of deforestation
+V245,0,high,none,GEP 2017 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V246,0,high,none,GEP 2019 + S2 composites,2019-09-16,Adela,no high-res image after 2019
+V247,1,high,harvest,GEP 2017 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V248,0,high,none,GEP 2019 + S2 composites,2019-09-16,Adela,no high-res image after 2019
+V249,1,high,harvest,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V250,0,high,none,GEP 2019 + S2 composites,2019-10-18,Adela,forest at margin of deforestation
+V251,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V252,1,high,windthrow,GEP 2017 + GEP 2025 + S2 composites,2025-07-26,Adela,salvage logging
+V253,0,high,none,GEP 2019 + S2 composites,2019-10-18,Adela,no high-res image after 2019
+V254,0,high,none,GEP 2019 + S2 composites,2019-10-18,Adela,no high-res image after 2019
+V255,1,high,harvest,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V256,0,medium,none,GEP 2019 + S2 composites,2019-10-18,Adela,no high-res image after 2019
+V257,1,high,harvest,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V258,0,high,none,GEP 2019 + S2 composites,2019-10-18,Adela,no high-res image after 2019
+V259,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V260,0,high,none,GEP 2017 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V261,1,high,windthrow,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,salvage logging
+V262,1,low,harvest,GEP 2019 + S2 composites,2019-09-16,Adela,no high-res image after 2019
+V263,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V264,0,high,none,GEP 2017 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V265,1,low,harvest,GEP 2017 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V266,0,high,none,GEP 2019 + S2 composites,2019-09-16,Adela,no high-res image after 2019
+V267,1,high,harvest,GEP 2017 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V268,0,high,none,GEP 2019 + S2 composites,2019-09-16,Adela,no high-res image after 2019
+V269,0,high,none,GEP 2017 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V270,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V271,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V272,1,low,harvest,GEP 2019 + S2 composites,2019-09-16,Adela,forest at margin of deforestation
+V273,1,medium,windthrow,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,salvage logging
+V274,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V275,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V276,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V277,0,high,none,GEP 2017 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V278,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V279,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V280,0,high,none,GEP 2019 + S2 composites,2019-10-18,Adela,no high-res image after 2019
+V281,1,low,windthrow,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,"salvage logging, forest at margin of deforestation"
+V282,0,high,none,GEP 2017 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V283,0,high,none,GEP 2019 + S2 composites,2019-09-16,Adela,no high-res image after 2019
+V284,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V285,0,high,none,GEP 2019 + S2 composites,2019-10-18,Adela,no high-res image after 2019
+V286,1,low,harvest,GEP 2019 + S2 composites,2019-10-18,Adela,
+V287,1,low,harvest,GEP 2019 + S2 composites,2019-10-18,Adela,
+V288,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,no trees before and after
+V289,0,high,none,GEP 2017 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V290,0,high,none,GEP 2019 + S2 composites,2019-09-16,Adela,no high-res image after 2019
+V291,1,low,harvest,GEP 2019 + S2 composites,2019-09-16,Adela,forest at margin of deforestation
+V292,1,low,harvest,GEP 2019 + S2 composites,2019-09-16,Adela,forest at margin of deforestation
+V293,1,high,harvest,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V294,1,low,harvest,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V295,1,high,windthrow,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,salvage logging
+V296,0,high,none,GEP 2019 + S2 composites,2019-09-16,Adela,no trees before and after
+V297,0,high,none,GEP 2019 + S2 composites,2019-09-16,Adela,no high-res image after 2019
+V298,1,low,harvest,GEP 2017 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V299,0,high,none,GEP 2019 + S2 composites,2019-10-18,Adela,no high-res image after 2019
+V300,0,high,none,GEP 2019 + S2 composites,2019-10-18,Adela,no high-res image after 2019
+V007,0,high,none,GEP 2017 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V009,0,high,none,GEP 2017 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V010,1,high,windthrow,GEP 2017 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V023,0,medium,none,GEP 2019 + S2 composites,2019-09-16,Adela,no high-res image after 2019
+V029,0,high,none,GEP 2017 + GEP 2025 + S2 composites,2025-07-26,Adela,forest at margin of deforestation
+V032,0,high,none,GEP 2017 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V039,0,high,none,GEP 2017 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V043,0,high,none,GEP 2017 + GEP 2025 + S2 composites,2025-07-26,Adela,no trees before and after
+V047,0,high,none,GEP 2019 + S2 composites,2019-09-16,Adela,no high-res image after 2019
+V048,1,high,harvest,GEP 2017 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V053,1,low,harvest,GEP 2019 + S2 composites,2019-10-18,Adela,
+V054,0,high,none,GEP 2019 + S2 composites,2019-10-18,Adela,
+V055,0,high,none,GEP 2019 + S2 composites,2019-09-16,Adela,no high-res image after 2019
+V062,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V065,1,high,harvest,GEP 2017 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V067,0,high,none,GEP 2017 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V076,0,high,none,GEP 2019 + S2 composites,2019-09-16,Adela,no high-res image after 2019
+V086,0,high,none,GEP 2019 + S2 composites,2019-09-16,Adela,no high-res image after 2019
+V093,0,high,none,GEP 2017 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V094,1,low,harvest,GEP 2019 + S2 composites,2019-10-18,Adela,no high-res image after 2019
+V099,0,high,none,GEP 2017 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V114,0,high,none,GEP 2017 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V119,1,high,harvest,GEP 2017 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V129,0,high,none,GEP 2017 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V131,0,high,none,GEP 2019 + S2 composites,2019-09-16,Adela,no high-res image after 2019
+V134,0,high,none,GEP 2019 + S2 composites,2019-10-18,Adela,no high-res image after 2019
+V135,0,high,none,GEP 2017 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V137,0,high,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V143,0,high,none,GEP 2019 + S2 composites,2019-09-16,Adela,forest at margin of deforestation
+V150,0,high,none,GEP 2019 + S2 composites,2019-09-16,Adela,no high-res image after 2019

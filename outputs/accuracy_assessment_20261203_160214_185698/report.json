@@ -1,0 +1,703 @@
+{
+  "created": "2026-12-03T16:02:14",
+  "method": "Olofsson et al. (2014) stratified estimators, src/validation/olofsson.py",
+  "settings": {
+    "n_boot": 2000,
+    "bootstrap_seed": 42,
+    "pixel_area_ha": 0.01,
+    "positive_class": 1,
+    "split": "test"
+  },
+  "inputs": {
+    "config/validation_points.csv": "b466ef0c6d52cb43ad992159d42cbfa8516cbf94723c9e6363d18991e1968e2a",
+    "config/validation_strata.csv": "e94a2ab7b56d5aaf9254e1a0f9a6297063ebb45eecbdf2db496d8fe7f9d6e0f3",
+    "config/validation_labels_A_david.csv": "c2a7bf90a93eeabd22323b7c645547d068e72682b17575850d929ade9d591832",
+    "config/validation_labels_B_adela.csv": "c747bd4979d4f1c49038e15f1a9e5315e2372dc3538304582fe1b38c93488409",
+    "config/validation_labels_agreed.csv": "aa3852f8312d6dbc772aca5e754d592cf0d0bb3d1416136f4551826ccab9be97",
+    "outputs/comparison_fixedseed_20261201_192448_387691/per_model.csv": "d2fda3dee7e9dfc9097d94bd8bdd0342ea22d44dafa0dd2b8954cfd18c983f21"
+  },
+  "strata": {
+    "clearcut": {
+      "N_h": 14146,
+      "n_points": 70,
+      "n_used": 70,
+      "n_ref_clearcut": 52
+    },
+    "edge": {
+      "N_h": 13377,
+      "n_points": 68,
+      "n_used": 68,
+      "n_ref_clearcut": 8
+    },
+    "stable": {
+      "N_h": 415780,
+      "n_points": 162,
+      "n_used": 162,
+      "n_ref_clearcut": 4
+    }
+  },
+  "reference": {
+    "n_points": 300,
+    "n_used": 300,
+    "n_excluded_cannot_decide": 0,
+    "excluded_points": [],
+    "n_clearcut": 64,
+    "n_not_clearcut": 236,
+    "n_agreed_labels": 4,
+    "confidence_by_label": {
+      "0": {
+        "high": 205,
+        "low": 8,
+        "medium": 23
+      },
+      "1": {
+        "high": 29,
+        "low": 23,
+        "medium": 12
+      }
+    },
+    "clearcut_area_ha": 223.48394688245665,
+    "clearcut_area_ha_se": 51.66124311604128,
+    "frame_area_ha": 4433.03
+  },
+  "annotator_agreement": {
+    "n_points": 60,
+    "n_agree": 56,
+    "percent_agreement": 93.33333333333333,
+    "expected_agreement": 0.6083333333333333,
+    "cohen_kappa": 0.8297872340425533,
+    "disagreements": [
+      {
+        "point_id": "V086",
+        "label_A": 1,
+        "label_B": 0,
+        "agreed_label": 0
+      },
+      {
+        "point_id": "V157",
+        "label_A": 0,
+        "label_B": 1,
+        "agreed_label": 0
+      },
+      {
+        "point_id": "V184",
+        "label_A": 0,
+        "label_B": 1,
+        "agreed_label": 1
+      },
+      {
+        "point_id": "V214",
+        "label_A": 0,
+        "label_B": 1,
+        "agreed_label": 0
+      }
+    ]
+  },
+  "results": [
+    {
+      "method": "hansen_labels",
+      "seed": null,
+      "prediction": "data/labels/silvascan_label_2020_2024_min05ha.tif",
+      "prediction_sha256": "25825d68f56c918f74c8d3484aaa46bd27c17f6067d144b1c4af824e5efaa7f0",
+      "map_area_ha": 141.46,
+      "f1_vs_hansen_labels": null,
+      "n_points": 300,
+      "n_map_clearcut": 70,
+      "n_ref_clearcut": 64,
+      "n_agree": 270,
+      "overall_accuracy": 0.9650860012169298,
+      "users_accuracy": 0.7428571428571429,
+      "producers_accuracy": 0.4702108267482924,
+      "f1": 0.5758943110374026,
+      "iou": 0.404390148498682,
+      "overall_accuracy_se": 0.011653709340122055,
+      "users_accuracy_se": 0.052615698346701524,
+      "producers_accuracy_se": 0.1089989562351099,
+      "users_accuracy_ci_low": 0.6428571428571429,
+      "users_accuracy_ci_high": 0.8428571428571429,
+      "producers_accuracy_ci_low": 0.3107374994044899,
+      "producers_accuracy_ci_high": 0.7546375168883416,
+      "f1_ci_low": 0.43309727143721616,
+      "f1_ci_high": 0.7663703150898901,
+      "iou_ci_low": 0.2764034274928626,
+      "iou_ci_high": 0.6212321258340566,
+      "confusion_proportions": [
+        [
+          0.9413810925137243,
+          0.026708453462729837
+        ],
+        [
+          0.008205545320340391,
+          0.023704908703205577
+        ]
+      ],
+      "area_ref_ha": 223.48394688245665,
+      "area_ref_ha_se": 51.66124311604128
+    },
+    {
+      "method": "threshold",
+      "seed": 42,
+      "prediction": "outputs/powermetrics_20261130_062708_714505/threshold/repeat_1/predictions/pred_threshold_42.tif",
+      "prediction_sha256": "511aa2d57b141c5e0e883ef2b20ef57087328c1b234ef2e416fe7419f60ffea8",
+      "map_area_ha": 89.52,
+      "f1_vs_hansen_labels": 0.5041129102086761,
+      "n_points": 300,
+      "n_map_clearcut": 30,
+      "n_ref_clearcut": 64,
+      "n_agree": 256,
+      "overall_accuracy": 0.9587039104122206,
+      "users_accuracy": 0.8345174700740946,
+      "producers_accuracy": 0.2255827622237937,
+      "f1": 0.35516029576800867,
+      "iou": 0.21592395590538116,
+      "overall_accuracy_se": 0.011689834687828535,
+      "users_accuracy_se": 0.06774151779207366,
+      "producers_accuracy_se": 0.062201009290990664,
+      "users_accuracy_ci_low": 0.6928105829518834,
+      "users_accuracy_ci_high": 0.9637699053340057,
+      "producers_accuracy_ci_low": 0.13450178395785742,
+      "producers_accuracy_ci_high": 0.3999452177411741,
+      "f1_ci_low": 0.22630081684584033,
+      "f1_ci_high": 0.5442124376359511,
+      "iou_ci_low": 0.12758692760692147,
+      "iou_ci_high": 0.3738268221799188,
+      "confusion_proportions": [
+        [
+          0.9473315249218404,
+          0.03904097667555521
+        ],
+        [
+          0.0022551129122242147,
+          0.011372385490380206
+        ]
+      ],
+      "area_ref_ha": 223.48394688245665,
+      "area_ref_ha_se": 51.66124311604128
+    },
+    {
+      "method": "random_forest",
+      "seed": 42,
+      "prediction": "outputs/powermetrics_20261130_063150_379811/random_forest/repeat_1/predictions/pred_random_forest_42.tif",
+      "prediction_sha256": "d52c38cb6a688f750dde0b2cdd1ce2bf45d76a57c49559fe26221c9d97220322",
+      "map_area_ha": 348.09000000000003,
+      "f1_vs_hansen_labels": 0.5122663670718006,
+      "n_points": 300,
+      "n_map_clearcut": 98,
+      "n_ref_clearcut": 64,
+      "n_agree": 254,
+      "overall_accuracy": 0.9098975572983569,
+      "users_accuracy": 0.307460328700715,
+      "producers_accuracy": 0.6285853296298689,
+      "f1": 0.4129393696652161,
+      "iou": 0.2601913006802445,
+      "overall_accuracy_se": 0.02020949789744678,
+      "users_accuracy_se": 0.06889170772086461,
+      "producers_accuracy_se": 0.13326046747427758,
+      "users_accuracy_ci_low": 0.2022464110790428,
+      "users_accuracy_ci_high": 0.4596589939546778,
+      "producers_accuracy_ci_low": 0.41993497380569134,
+      "producers_accuracy_ci_high": 0.9575476778088603,
+      "f1_ci_low": 0.2905858903098128,
+      "f1_ci_high": 0.5634594064155446,
+      "iou_ci_low": 0.16999151299574652,
+      "iou_ci_high": 0.3922336622471662,
+      "confusion_proportions": [
+        [
+          0.8782084574235325,
+          0.01872426229111094
+        ],
+        [
+          0.07137818041053216,
+          0.031689099874824475
+        ]
+      ],
+      "area_ref_ha": 223.48394688245665,
+      "area_ref_ha_se": 51.66124311604128
+    },
+    {
+      "method": "random_forest",
+      "seed": 43,
+      "prediction": "outputs/rf_final_20261201_190522_719458/seed_43/pred_random_forest_43.tif",
+      "prediction_sha256": "9b38086cd4d94988bc47d320bc7452674f3ed8b594db61ba90eae8b1e0df3018",
+      "map_area_ha": 350.97,
+      "f1_vs_hansen_labels": 0.5078082163962391,
+      "n_points": 300,
+      "n_map_clearcut": 96,
+      "n_ref_clearcut": 64,
+      "n_agree": 256,
+      "overall_accuracy": 0.9214767399787201,
+      "users_accuracy": 0.3463740169966646,
+      "producers_accuracy": 0.6285853296298689,
+      "f1": 0.4466352907994058,
+      "iou": 0.28752764122551555,
+      "overall_accuracy_se": 0.018733980670095813,
+      "users_accuracy_se": 0.07678612470701947,
+      "producers_accuracy_se": 0.13326046747427758,
+      "users_accuracy_ci_low": 0.22384702373099832,
+      "users_accuracy_ci_high": 0.5116300953640924,
+      "producers_accuracy_ci_low": 0.41993497380569134,
+      "producers_accuracy_ci_high": 0.9575476778088603,
+      "f1_ci_low": 0.3126100545697088,
+      "f1_ci_high": 0.6016403536605262,
+      "iou_ci_low": 0.18526248629656253,
+      "iou_ci_high": 0.43024722256427955,
+      "confusion_proportions": [
+        [
+          0.8897876401038958,
+          0.01872426229111094
+        ],
+        [
+          0.059798997730168876,
+          0.031689099874824475
+        ]
+      ],
+      "area_ref_ha": 223.48394688245665,
+      "area_ref_ha_se": 51.66124311604128
+    },
+    {
+      "method": "random_forest",
+      "seed": 44,
+      "prediction": "outputs/rf_final_20261201_190522_719458/seed_44/pred_random_forest_44.tif",
+      "prediction_sha256": "1bf3f403cd65c7a3cb8c8cdbee2a856054bbbf2f7ae33afb81da402bb778876d",
+      "map_area_ha": 351.48,
+      "f1_vs_hansen_labels": 0.508905749178399,
+      "n_points": 300,
+      "n_map_clearcut": 97,
+      "n_ref_clearcut": 64,
+      "n_agree": 255,
+      "overall_accuracy": 0.9103413183111073,
+      "users_accuracy": 0.3087898378406459,
+      "producers_accuracy": 0.6285853296298689,
+      "f1": 0.4141367698681257,
+      "iou": 0.2611428034898619,
+      "overall_accuracy_se": 0.020206952630371564,
+      "users_accuracy_se": 0.06931243163136784,
+      "producers_accuracy_se": 0.13326046747427758,
+      "users_accuracy_ci_low": 0.20044220225489812,
+      "users_accuracy_ci_high": 0.4625259736516096,
+      "producers_accuracy_ci_low": 0.41993497380569134,
+      "producers_accuracy_ci_high": 0.9575476778088603,
+      "f1_ci_low": 0.2897486062805268,
+      "f1_ci_high": 0.5698648692080829,
+      "iou_ci_low": 0.16941875504757894,
+      "iou_ci_high": 0.3984692473853482,
+      "confusion_proportions": [
+        [
+          0.8786522184362828,
+          0.01872426229111094
+        ],
+        [
+          0.07093441939778175,
+          0.031689099874824475
+        ]
+      ],
+      "area_ref_ha": 223.48394688245665,
+      "area_ref_ha_se": 51.66124311604128
+    },
+    {
+      "method": "random_forest",
+      "seed": 45,
+      "prediction": "outputs/rf_final_20261201_190522_719458/seed_45/pred_random_forest_45.tif",
+      "prediction_sha256": "852691bab8d3681286a32333dbe871b9f6cd02e234ed8e84715fd36e72d4b881",
+      "map_area_ha": 349.87,
+      "f1_vs_hansen_labels": 0.5097592249608206,
+      "n_points": 300,
+      "n_map_clearcut": 95,
+      "n_ref_clearcut": 64,
+      "n_agree": 255,
+      "overall_accuracy": 0.9210208763498123,
+      "users_accuracy": 0.34310084331360846,
+      "producers_accuracy": 0.6195428137308633,
+      "f1": 0.4416289668652022,
+      "iou": 0.2833914115926728,
+      "overall_accuracy_se": 0.018736954581231875,
+      "users_accuracy_se": 0.07684370863658012,
+      "producers_accuracy_se": 0.13220514774470415,
+      "users_accuracy_ci_low": 0.22147365715282338,
+      "users_accuracy_ci_high": 0.5136265427277682,
+      "producers_accuracy_ci_low": 0.4149338372229217,
+      "producers_accuracy_ci_high": 0.9442077003456248,
+      "f1_ci_low": 0.30750676088158113,
+      "f1_ci_high": 0.6022260958494233,
+      "iou_ci_low": 0.1816886199472861,
+      "iou_ci_high": 0.43084661151139303,
+      "confusion_proportions": [
+        [
+          0.8897876401038958,
+          0.01918012592001874
+        ],
+        [
+          0.059798997730168876,
+          0.031233236245916673
+        ]
+      ],
+      "area_ref_ha": 223.48394688245665,
+      "area_ref_ha_se": 51.66124311604128
+    },
+    {
+      "method": "random_forest",
+      "seed": 46,
+      "prediction": "outputs/rf_final_20261201_190522_719458/seed_46/pred_random_forest_46.tif",
+      "prediction_sha256": "9461daf8e53edd64e5b561b9efc98b6f3af38053b3b60749634a6bd7b1d0070d",
+      "map_area_ha": 350.53000000000003,
+      "f1_vs_hansen_labels": 0.5095225512713673,
+      "n_points": 300,
+      "n_map_clearcut": 98,
+      "n_ref_clearcut": 64,
+      "n_agree": 254,
+      "overall_accuracy": 0.904563829587083,
+      "users_accuracy": 0.2923321513376471,
+      "producers_accuracy": 0.6285853296298689,
+      "f1": 0.3990709385099952,
+      "iou": 0.24927459192887344,
+      "overall_accuracy_se": 0.02089049182700505,
+      "users_accuracy_se": 0.06573027849770263,
+      "producers_accuracy_se": 0.13326046747427758,
+      "users_accuracy_ci_low": 0.19137264584275346,
+      "users_accuracy_ci_high": 0.4407207093577144,
+      "producers_accuracy_ci_low": 0.41993497380569134,
+      "producers_accuracy_ci_high": 0.9575476778088603,
+      "f1_ci_low": 0.27817745427806395,
+      "f1_ci_high": 0.5451520395511288,
+      "iou_ci_low": 0.16155988604886348,
+      "iou_ci_high": 0.3747141060759624,
+      "confusion_proportions": [
+        [
+          0.8728747297122587,
+          0.01872426229111094
+        ],
+        [
+          0.076711908121806,
+          0.031689099874824475
+        ]
+      ],
+      "area_ref_ha": 223.48394688245665,
+      "area_ref_ha_se": 51.66124311604128
+    },
+    {
+      "method": "unet",
+      "seed": 42,
+      "prediction": "outputs/unet_final_20261201_184333_796713/seed_42/pred_unet_42.tif",
+      "prediction_sha256": "778e72e34b617894b18f4947818cbe7df586e1f719d818b58a20ea365b7d061b",
+      "map_area_ha": 139.28,
+      "f1_vs_hansen_labels": 0.7564294364892783,
+      "n_points": 300,
+      "n_map_clearcut": 63,
+      "n_ref_clearcut": 64,
+      "n_agree": 271,
+      "overall_accuracy": 0.9601839319022489,
+      "users_accuracy": 0.6560430503479152,
+      "producers_accuracy": 0.44188294092290825,
+      "f1": 0.5280760903095602,
+      "iou": 0.3587658892100067,
+      "overall_accuracy_se": 0.012936201960000806,
+      "users_accuracy_se": 0.1199362094713911,
+      "producers_accuracy_se": 0.10496623721599137,
+      "users_accuracy_ci_low": 0.4608845785069237,
+      "users_accuracy_ci_high": 0.8680125984624119,
+      "producers_accuracy_ci_low": 0.2910785669748772,
+      "producers_accuracy_ci_high": 0.7205479924149127,
+      "f1_ci_low": 0.3816275306280346,
+      "f1_ci_high": 0.725528613478027,
+      "iou_ci_low": 0.23580949123709363,
+      "iou_ci_high": 0.5692780731666375,
+      "confusion_proportions": [
+        [
+          0.9379071271665538,
+          0.028136557430240197
+        ],
+        [
+          0.011679510667510863,
+          0.022276804735695217
+        ]
+      ],
+      "area_ref_ha": 223.48394688245665,
+      "area_ref_ha_se": 51.66124311604128
+    },
+    {
+      "method": "unet",
+      "seed": 43,
+      "prediction": "outputs/unet_final_20261201_184333_796713/seed_43/pred_unet_43.tif",
+      "prediction_sha256": "f1d9b3c3f79863a26a03f747c98d2759ed01ced345e901fdc21b45a5aba58b4d",
+      "map_area_ha": 120.39,
+      "f1_vs_hansen_labels": 0.7618865762841321,
+      "n_points": 300,
+      "n_map_clearcut": 59,
+      "n_ref_clearcut": 64,
+      "n_agree": 269,
+      "overall_accuracy": 0.964630137588022,
+      "users_accuracy": 0.7806713869249441,
+      "producers_accuracy": 0.4149954608515649,
+      "f1": 0.5419153045733758,
+      "iou": 0.3716624324177655,
+      "overall_accuracy_se": 0.011657972789623558,
+      "users_accuracy_se": 0.05380038237423409,
+      "producers_accuracy_se": 0.09959211861098657,
+      "users_accuracy_ci_low": 0.6691983111972577,
+      "users_accuracy_ci_high": 0.8842608599884063,
+      "producers_accuracy_ci_low": 0.2693520465466732,
+      "producers_accuracy_ci_high": 0.6870334216623815,
+      "f1_ci_low": 0.39607767230891094,
+      "f1_ci_high": 0.7417270614753697,
+      "iou_ci_low": 0.24694317515928638,
+      "iou_ci_high": 0.5894802625832053,
+      "confusion_proportions": [
+        [
+          0.9437088211228928,
+          0.0294920457008062
+        ],
+        [
+          0.005877816711171824,
+          0.020921316465129215
+        ]
+      ],
+      "area_ref_ha": 223.48394688245665,
+      "area_ref_ha_se": 51.66124311604128
+    },
+    {
+      "method": "unet",
+      "seed": 44,
+      "prediction": "outputs/unet_final_20261201_184333_796713/seed_44/pred_unet_44.tif",
+      "prediction_sha256": "016009da8eb52431a47bec8e7842d96d3c526a7210cf1ba2bc711c99ec9edcd8",
+      "map_area_ha": 140.9,
+      "f1_vs_hansen_labels": 0.7648392123530245,
+      "n_points": 300,
+      "n_map_clearcut": 65,
+      "n_ref_clearcut": 64,
+      "n_agree": 269,
+      "overall_accuracy": 0.9646543428203367,
+      "users_accuracy": 0.7552973392940479,
+      "producers_accuracy": 0.4421230085485818,
+      "f1": 0.5577562342231227,
+      "iou": 0.38672812977817406,
+      "overall_accuracy_se": 0.011661794280994932,
+      "users_accuracy_se": 0.052819910558121366,
+      "producers_accuracy_se": 0.10478731602775201,
+      "users_accuracy_ci_low": 0.6490620471738489,
+      "users_accuracy_ci_high": 0.8537003435900714,
+      "producers_accuracy_ci_low": 0.2901912668785824,
+      "producers_accuracy_ci_high": 0.7279104990736931,
+      "f1_ci_low": 0.4140126571723991,
+      "f1_ci_high": 0.7546224830726243,
+      "iou_ci_low": 0.26104411694273216,
+      "iou_ci_high": 0.6059387431910762,
+      "confusion_proportions": [
+        [
+          0.9423654354684842,
+          0.0281244548140828
+        ],
+        [
+          0.007221202365580444,
+          0.022288907351852613
+        ]
+      ],
+      "area_ref_ha": 223.48394688245665,
+      "area_ref_ha_se": 51.66124311604128
+    },
+    {
+      "method": "unet",
+      "seed": 45,
+      "prediction": "outputs/unet_final_20261201_184333_796713/seed_45/pred_unet_45.tif",
+      "prediction_sha256": "68a78295dcb25e0c1a7a21563d37dc2657e1d824b08eb443ad3d244c00838552",
+      "map_area_ha": 109.52,
+      "f1_vs_hansen_labels": 0.7460355406805323,
+      "n_points": 300,
+      "n_map_clearcut": 54,
+      "n_ref_clearcut": 64,
+      "n_agree": 270,
+      "overall_accuracy": 0.965061795984615,
+      "users_accuracy": 0.8152531244687773,
+      "producers_accuracy": 0.39691042905355367,
+      "f1": 0.5338924214968841,
+      "iou": 0.36415637523815547,
+      "overall_accuracy_se": 0.011648358886531398,
+      "users_accuracy_se": 0.053078020474823254,
+      "producers_accuracy_se": 0.09611823197804978,
+      "users_accuracy_ci_low": 0.702411192794572,
+      "users_accuracy_ci_high": 0.9105236695325843,
+      "producers_accuracy_ci_low": 0.2565418284968151,
+      "producers_accuracy_ci_high": 0.6571958682006546,
+      "f1_ci_low": 0.3871374571707541,
+      "f1_ci_high": 0.7411943851694235,
+      "iou_ci_low": 0.24003131816363316,
+      "iou_ci_high": 0.5888076988308483,
+      "confusion_proportions": [
+        [
+          0.9450522067773014,
+          0.0304037729586218
+        ],
+        [
+          0.004534431056763211,
+          0.020009589207313615
+        ]
+      ],
+      "area_ref_ha": 223.48394688245665,
+      "area_ref_ha_se": 51.66124311604128
+    },
+    {
+      "method": "unet",
+      "seed": 46,
+      "prediction": "outputs/unet_final_20261201_184333_796713/seed_46/pred_unet_46.tif",
+      "prediction_sha256": "62b4c02c35dfb25e7b653e0ac7009e1c29bf994adcad641a32e52ecd1a9c72bd",
+      "map_area_ha": 134.76,
+      "f1_vs_hansen_labels": 0.7617840851495185,
+      "n_points": 300,
+      "n_map_clearcut": 64,
+      "n_ref_clearcut": 64,
+      "n_agree": 262,
+      "overall_accuracy": 0.9561295697067083,
+      "users_accuracy": 0.5951340127036209,
+      "producers_accuracy": 0.40595294495255935,
+      "f1": 0.48266817033379866,
+      "iou": 0.31810323944761715,
+      "overall_accuracy_se": 0.012976647195205908,
+      "users_accuracy_se": 0.11058068335860191,
+      "producers_accuracy_se": 0.09785629136833439,
+      "users_accuracy_ci_low": 0.4143858635095882,
+      "users_accuracy_ci_high": 0.8066576186674658,
+      "producers_accuracy_ci_low": 0.2642554736484648,
+      "producers_accuracy_ci_high": 0.67017390647243,
+      "f1_ci_low": 0.34818160822257743,
+      "f1_ci_high": 0.6645258664420154,
+      "iou_ci_low": 0.21078685779049258,
+      "iou_ci_high": 0.49759546080435213,
+      "confusion_proportions": [
+        [
+          0.9356641168704869,
+          0.029947909329713997
+        ],
+        [
+          0.01392252096357768,
+          0.020465452836221417
+        ]
+      ],
+      "area_ref_ha": 223.48394688245665,
+      "area_ref_ha_se": 51.66124311604128
+    }
+  ],
+  "summary": [
+    {
+      "method": "hansen_labels",
+      "n_maps": 1,
+      "seeds": "",
+      "overall_accuracy_mean": 0.9650860012169298,
+      "overall_accuracy_sd": null,
+      "overall_accuracy_min": 0.9650860012169298,
+      "overall_accuracy_max": 0.9650860012169298,
+      "users_accuracy_mean": 0.7428571428571429,
+      "users_accuracy_sd": null,
+      "users_accuracy_min": 0.7428571428571429,
+      "users_accuracy_max": 0.7428571428571429,
+      "producers_accuracy_mean": 0.4702108267482924,
+      "producers_accuracy_sd": null,
+      "producers_accuracy_min": 0.4702108267482924,
+      "producers_accuracy_max": 0.4702108267482924,
+      "f1_mean": 0.5758943110374026,
+      "f1_sd": null,
+      "f1_min": 0.5758943110374026,
+      "f1_max": 0.5758943110374026,
+      "iou_mean": 0.404390148498682,
+      "iou_sd": null,
+      "iou_min": 0.404390148498682,
+      "iou_max": 0.404390148498682,
+      "map_area_ha_mean": 141.46,
+      "map_area_ha_sd": null,
+      "map_area_ha_min": 141.46,
+      "map_area_ha_max": 141.46
+    },
+    {
+      "method": "threshold",
+      "n_maps": 1,
+      "seeds": "42",
+      "overall_accuracy_mean": 0.9587039104122206,
+      "overall_accuracy_sd": null,
+      "overall_accuracy_min": 0.9587039104122206,
+      "overall_accuracy_max": 0.9587039104122206,
+      "users_accuracy_mean": 0.8345174700740946,
+      "users_accuracy_sd": null,
+      "users_accuracy_min": 0.8345174700740946,
+      "users_accuracy_max": 0.8345174700740946,
+      "producers_accuracy_mean": 0.2255827622237937,
+      "producers_accuracy_sd": null,
+      "producers_accuracy_min": 0.2255827622237937,
+      "producers_accuracy_max": 0.2255827622237937,
+      "f1_mean": 0.35516029576800867,
+      "f1_sd": null,
+      "f1_min": 0.35516029576800867,
+      "f1_max": 0.35516029576800867,
+      "iou_mean": 0.21592395590538116,
+      "iou_sd": null,
+      "iou_min": 0.21592395590538116,
+      "iou_max": 0.21592395590538116,
+      "map_area_ha_mean": 89.52,
+      "map_area_ha_sd": null,
+      "map_area_ha_min": 89.52,
+      "map_area_ha_max": 89.52
+    },
+    {
+      "method": "random_forest",
+      "n_maps": 5,
+      "seeds": "42 43 44 45 46",
+      "overall_accuracy_mean": 0.9134600643050159,
+      "overall_accuracy_sd": 0.007466491688498521,
+      "overall_accuracy_min": 0.904563829587083,
+      "overall_accuracy_max": 0.9214767399787201,
+      "users_accuracy_mean": 0.3196114356378562,
+      "users_accuracy_sd": 0.023858456386355916,
+      "users_accuracy_min": 0.2923321513376471,
+      "users_accuracy_max": 0.3463740169966646,
+      "producers_accuracy_mean": 0.6267768264500677,
+      "producers_accuracy_sd": 0.004043936047559839,
+      "producers_accuracy_min": 0.6195428137308633,
+      "producers_accuracy_max": 0.6285853296298689,
+      "f1_mean": 0.422882267141589,
+      "f1_sd": 0.020359083890266885,
+      "f1_min": 0.3990709385099952,
+      "f1_max": 0.4466352907994058,
+      "iou_mean": 0.26830554978343363,
+      "iou_sd": 0.016404232348482106,
+      "iou_min": 0.24927459192887344,
+      "iou_max": 0.28752764122551555,
+      "map_area_ha_mean": 350.188,
+      "map_area_ha_sd": 1.3134382360811618,
+      "map_area_ha_min": 348.09000000000003,
+      "map_area_ha_max": 351.48
+    },
+    {
+      "method": "unet",
+      "n_maps": 5,
+      "seeds": "42 43 44 45 46",
+      "overall_accuracy_mean": 0.9621319556003861,
+      "overall_accuracy_sd": 0.003905468856389181,
+      "overall_accuracy_min": 0.9561295697067083,
+      "overall_accuracy_max": 0.965061795984615,
+      "users_accuracy_mean": 0.7204797827478611,
+      "users_accuracy_sd": 0.09176182799586777,
+      "users_accuracy_min": 0.5951340127036209,
+      "users_accuracy_max": 0.8152531244687773,
+      "producers_accuracy_mean": 0.42037295686583354,
+      "producers_accuracy_sd": 0.020755051075836205,
+      "producers_accuracy_min": 0.39691042905355367,
+      "producers_accuracy_max": 0.4421230085485818,
+      "f1_mean": 0.5288616441873482,
+      "f1_sd": 0.028129425094999893,
+      "f1_min": 0.48266817033379866,
+      "f1_max": 0.5577562342231227,
+      "iou_mean": 0.3598832132183437,
+      "iou_sd": 0.02561481058353764,
+      "iou_min": 0.31810323944761715,
+      "iou_max": 0.38672812977817406,
+      "map_area_ha_mean": 128.97,
+      "map_area_ha_sd": 13.546807742047573,
+      "map_area_ha_min": 109.52,
+      "map_area_ha_max": 140.9
+    }
+  ],
+  "notes": [
+    "Estimates describe the test blocks only (the sampling frame), not the whole study area.",
+    "Strata come from the Hansen labels, so every map is evaluated on the same 300 points; user's and producer's accuracy use ratio estimators that allow map classes to cut across strata.",
+    "Intervals for F1 and IoU are percentile intervals of a stratified bootstrap; the bootstrap uses the same resamples for every map.",
+    "clearcut_area_ha is the reference (adjusted) clear-cut area; it depends only on the reference labels and the strata, so it is the same for every map.",
+    "f1_vs_hansen_labels is the pixel-level F1 against the Hansen labels on the whole test split, copied from the maps CSV, for comparison."
+  ]
+}

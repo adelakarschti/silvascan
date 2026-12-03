@@ -127,8 +127,10 @@ The reference label of a point is the label of its assigned annotator. For a
 double-labelled point where the two annotators disagree, it is the label they
 agree on after discussion (protocol, section 7).
 
-For each method and seed, read the map class at each point from
-`outputs/predictions/pred_{method}_{seed}.tif`. Then:
+`python -m src.validation.assess_accuracy` does the steps below. For each method
+and seed, it reads the map class at each point from the prediction listed in
+`outputs/comparison_fixedseed_20261201_192448_387691/per_model.csv` (the file's
+SHA-256 must match the one recorded there). Then:
 
 - `estimate(map_label, ref_label, stratum, N_h)`: accuracies, F1, IoU and the
   adjusted clear-cut area with standard errors;

@@ -27,11 +27,16 @@ What it does:
      the same, the conclusions do not depend on the uncertain labels. Leaving
      points out is not part of the sampling design, so these numbers do not
      replace the main ones.
-  7. Writes outputs/accuracy_assessment_<timestamp>/:
+  7. Compares every two methods with a paired bootstrap: the difference in mean
+     F1 (over seeds), with a 95% interval, computed on the same resamples of the
+     points for both methods. If the interval is above 0, the first method is
+     better on these points.
+  8. Writes outputs/accuracy_assessment_<timestamp>/:
        per_map.csv               one row per map (method, seed)
        summary.csv               mean, SD, min and max over the seeds of each method
        per_map_without_low.csv   the same two tables for the sensitivity check
        summary_without_low.csv
+       f1_differences.csv        paired F1 differences, with all points and without low
        points.csv                reference label and the class of every map at each point
        report.json               all of the above, plus inputs, agreement and notes
 
@@ -48,7 +53,7 @@ import pandas as pd
 import rasterio
 
 from src.validation.metrics import LABELS_PATH, ROOT_DIR
-from src.validation.olofsson import bootstrap, estimate
+from src.validation.olofsson import BOOTSTRAP_METRICS, bootstrap, bootstrap_draws, estimate
 from src.validation.sample_points import (ANNOTATORS, CONFIG_DIR, EXPECTED_TEST_SIZES,
                                           FEATURES_PATH, STRATA, build_strata, read_inputs,
                                           write_csv)
@@ -70,6 +75,7 @@ METHOD_ORDER = (HANSEN, "threshold", "random_forest", "unet")
 METRICS = ("overall_accuracy", "users_accuracy", "producers_accuracy", "f1", "iou")
 WITH_SE = ("overall_accuracy", "users_accuracy", "producers_accuracy")
 WITH_CI = ("users_accuracy", "producers_accuracy", "f1", "iou")
+F1_DRAW = BOOTSTRAP_METRICS.index("f1")
 
 PER_MAP_COLUMNS = (
     ["method", "seed", "prediction", "prediction_sha256", "n_points", "n_map_clearcut",
@@ -280,6 +286,37 @@ def ranking(summary, metric="f1_mean"):
     return [r["method"] for r in sorted(rows, key=lambda r: r[metric], reverse=True)]
 
 
+def compare_methods(reference, maps, N_h, n_boot=2000, seed=42):
+    """Paired bootstrap of the difference in F1 between every two methods.
+
+    The F1 of a method is the mean over its seeds. All maps are scored on the same
+    resamples of the points (bootstrap_draws with one seed), so in every resample
+    both methods are judged on the same points. One row per pair: the method later
+    in METHOD_ORDER minus the earlier one, with a 95% percentile interval and the
+    share of resamples in which the first method has the higher F1."""
+    used = reference[reference["ref_label"] != CANNOT_DECIDE]
+    rows, cols = used["row"].to_numpy(), used["col"].to_numpy()
+    ref, stratum = used["ref_label"].to_numpy(), used["stratum"].to_numpy()
+    f1, draws = {}, {}
+    for m in maps:
+        at_points = np.asarray(m["values"][rows, cols])
+        f1.setdefault(m["method"], []).append(estimate(at_points, ref, stratum, N_h)["f1"])
+        draws.setdefault(m["method"], []).append(
+            bootstrap_draws(at_points, ref, stratum, N_h, n_boot, seed)[:, F1_DRAW])
+    methods = sorted(f1, key=_method_rank)
+    out = []
+    for i, earlier in enumerate(methods):
+        for later in methods[i + 1:]:
+            diff = np.mean(draws[later], axis=0) - np.mean(draws[earlier], axis=0)
+            diff = diff[~np.isnan(diff)]
+            out.append({"method": later, "compared_with": earlier,
+                        "f1_difference": np.mean(f1[later]) - np.mean(f1[earlier]),
+                        "ci_low": np.percentile(diff, 2.5), "ci_high": np.percentile(diff, 97.5),
+                        "share_resamples_higher": float(np.mean(diff > 0)),
+                        "n_seeds": len(f1[later]), "n_seeds_compared_with": len(f1[earlier])})
+    return out
+
+
 def evaluate(reference, maps, N_h, n_boot=2000, seed=42):
     """Estimates on all points, and the same estimates without low-confidence points."""
     subsets = {"all_points": reference,
@@ -288,7 +325,8 @@ def evaluate(reference, maps, N_h, n_boot=2000, seed=42):
     for name, subset in subsets.items():
         results = assess_maps(subset, maps, N_h, n_boot, seed)
         summary = summarize(results)
-        out[name] = {"results": results, "summary": summary, "f1_ranking": ranking(summary)}
+        out[name] = {"results": results, "summary": summary, "f1_ranking": ranking(summary),
+                     "f1_differences": compare_methods(subset, maps, N_h, n_boot, seed)}
     return out
 
 
@@ -387,6 +425,7 @@ def run(maps_csv=MAPS_CSV, labels_path=LABELS_PATH, features_path=FEATURES_PATH,
         "results": results,
         "summary": summary,
         "f1_ranking": main_set["f1_ranking"],
+        "f1_differences": main_set["f1_differences"],
         "sensitivity_without_low_confidence": {
             "n_points_left_out": len(used) - len(confident),
             "n_used": len(confident),
@@ -397,6 +436,7 @@ def run(maps_csv=MAPS_CSV, labels_path=LABELS_PATH, features_path=FEATURES_PATH,
             "clearcut_area_ha_se": check["results"][0]["area_ref_ha_se"],
             "f1_ranking": check["f1_ranking"],
             "f1_ranking_unchanged": check["f1_ranking"] == main_set["f1_ranking"],
+            "f1_differences": check["f1_differences"],
             "results": check["results"],
             "summary": check["summary"],
         },
@@ -414,6 +454,10 @@ def run(maps_csv=MAPS_CSV, labels_path=LABELS_PATH, features_path=FEATURES_PATH,
             "final confidence is low. Leaving points out is not part of the sampling design, so "
             "these numbers show how much the conclusions depend on uncertain labels; they do not "
             "replace the main estimates.",
+            "f1_differences come from a paired stratified bootstrap: every map is scored on the "
+            "same resamples of the points, and a method's F1 is the mean over its seeds. The "
+            "interval shows the uncertainty from the sample of points, not from training "
+            "randomness; the SD over seeds in the summary shows the latter.",
         ],
     }
 
@@ -427,6 +471,10 @@ def run(maps_csv=MAPS_CSV, labels_path=LABELS_PATH, features_path=FEATURES_PATH,
                   [{**r, "confusion_proportions": json.dumps(_jsonable(r["confusion_proportions"]))}
                    for r in part["results"]], PER_MAP_COLUMNS)
         write_csv(output_dir / f"summary{suffix}.csv", part["summary"], list(part["summary"][0]))
+    differences = [{"points": points_used, **row}
+                   for points_used, part in (("all", main_set), ("without_low", check))
+                   for row in part["f1_differences"]]
+    write_csv(output_dir / "f1_differences.csv", differences, list(differences[0]))
     points.to_csv(output_dir / "points.csv", index=False, lineterminator="\n")
     (output_dir / "report.json").write_text(
         json.dumps(_jsonable(report), indent=2, allow_nan=False) + "\n", encoding="utf-8")
@@ -465,6 +513,11 @@ def main(argv=None):
               f"{r['producers_accuracy']:>7.3f}{r['overall_accuracy']:>7.3f}  {c['f1']:>9.3f}")
     print(f"Ranking by mean F1: {' > '.join(report['f1_ranking'])}; without low-confidence points: "
           f"{' > '.join(check['f1_ranking'])}.")
+    print("Paired F1 differences (mean over seeds), 95% CI; all points | without low:")
+    for a, c in zip(report["f1_differences"], check["f1_differences"]):
+        print(f"  {a['method'] + ' - ' + a['compared_with']:<32}"
+              f"{a['f1_difference']:+.3f} [{a['ci_low']:+.3f}, {a['ci_high']:+.3f}]  |  "
+              f"{c['f1_difference']:+.3f} [{c['ci_low']:+.3f}, {c['ci_high']:+.3f}]")
     print(f"Saved to {_relative(output_dir)}")
 
 

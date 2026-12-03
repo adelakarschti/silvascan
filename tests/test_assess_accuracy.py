@@ -9,8 +9,9 @@ import rasterio
 from rasterio.transform import from_origin
 from sklearn.metrics import cohen_kappa_score
 
-from src.validation.assess_accuracy import (HANSEN, assess_map, assess_maps, build_reference, cohen_kappa, evaluate,
-                                            read_map, sha256, summarize)
+from src.validation.assess_accuracy import (HANSEN, assess_map, assess_maps, build_reference, cohen_kappa,
+                                            compare_methods, evaluate, read_map, sha256, summarize)
+from src.validation.olofsson import bootstrap, bootstrap_draws
 
 
 def sheet(rows):
@@ -137,6 +138,43 @@ class EstimateTests(unittest.TestCase):
         good_check = out["without_low_confidence"]["results"][2]
         self.assertAlmostEqual(good_check["producers_accuracy"], 1.0)
         self.assertAlmostEqual(good_check["users_accuracy"], 1.0)
+
+    def paired_design(self):
+        """Clear-cuts at a0-a3, b4, b5. U-Net finds everything the threshold finds, and more."""
+        reference = pd.DataFrame({
+            "row": [0] * 6 + [1] * 6, "col": list(range(6)) * 2, "stratum": ["a"] * 6 + ["b"] * 6,
+            "ref_label": [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1], "confidence": ["high"] * 12})
+        threshold = np.array([[1, 1, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]])
+        unet_1 = np.array([[1, 1, 1, 0, 0, 0], [0, 0, 0, 0, 1, 0]])
+        unet_2 = np.array([[1, 1, 1, 1, 0, 0], [0, 0, 0, 0, 1, 0]])
+        maps = [{"method": "unet", "seed": 1, "values": unet_1},
+                {"method": "threshold", "seed": 1, "values": threshold},
+                {"method": "unet", "seed": 2, "values": unet_2}]
+        return reference, maps, {"a": 100, "b": 900}
+
+    def test_maps_share_bootstrap_resamples(self):
+        reference, maps, N_h = self.paired_design()
+        args = (reference["ref_label"].to_numpy(), reference["stratum"].to_numpy(), N_h, 300, 7)
+        rows, cols = reference["row"].to_numpy(), reference["col"].to_numpy()
+        weak = bootstrap_draws(maps[1]["values"][rows, cols], *args)
+        strong = bootstrap_draws(maps[0]["values"][rows, cols], *args)
+        # Same points in every resample: the map with more hits and no extra
+        # false alarms can never have the lower F1.
+        self.assertTrue(np.all(strong[:, 2] >= weak[:, 2] - 1e-12))
+        self.assertTrue(np.any(strong[:, 2] > weak[:, 2]))
+        summary = bootstrap(maps[0]["values"][rows, cols], *args)
+        self.assertAlmostEqual(summary["f1"][1], np.nanpercentile(strong[:, 2], 2.5))
+
+    def test_paired_difference_between_methods(self):
+        reference, maps, N_h = self.paired_design()
+        [row] = compare_methods(reference, maps, N_h, n_boot=300)
+        self.assertEqual((row["method"], row["compared_with"]), ("unet", "threshold"))
+        self.assertEqual((row["n_seeds"], row["n_seeds_compared_with"]), (2, 1))
+        results = {(r["method"], r["seed"]): r["f1"] for r in assess_maps(reference, maps, N_h, n_boot=10)}
+        expected = (results[("unet", 1)] + results[("unet", 2)]) / 2 - results[("threshold", 1)]
+        self.assertAlmostEqual(row["f1_difference"], expected)
+        self.assertGreaterEqual(row["ci_low"], 0)
+        self.assertGreater(row["share_resamples_higher"], 0.9)
 
     def test_summary_over_seeds(self):
         results = [{"method": "rf", "seed": s, "overall_accuracy": 0.9, "users_accuracy": 0.5,

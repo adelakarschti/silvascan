@@ -494,6 +494,7 @@ listed in `outputs/comparison_fixedseed_20261201_192448_387691/per_model.csv`
 - `summary.csv`: mean, SD, min and max over the five seeds of RF and U-Net;
 - `per_map_without_low.csv`, `summary_without_low.csv`: the same two tables for
   the sensitivity check described below;
+- `f1_differences.csv`: paired F1 differences between every two methods (below);
 - `points.csv`: the reference label and the class of every map at each point;
 - `report.json`: all of the above, plus inputs, annotator agreement and notes.
 
@@ -505,7 +506,7 @@ stratum, so a stable point (about 2,567 pixels) weighs about 13 times more than 
 clear-cut point (about 202 pixels). Results describe the test blocks only. The
 Hansen label raster is evaluated as a map too.
 
-Results from `outputs/accuracy_assessment_20261203_203755_040852` (300 points,
+Results from `outputs/accuracy_assessment_20261203_204438_255994` (300 points,
 64 reference clear-cuts, no point labelled 9; annotators agree on 56 of 60
 double-labelled points, kappa 0.83):
 
@@ -525,7 +526,8 @@ Read these numbers with two caveats:
   stable points alone account for about 103 ha of the area estimate and lower the
   producer's accuracy of every map.
 - Intervals are wide. For seed 42, F1 is 0.528 [0.382, 0.726] for U-Net and
-  0.413 [0.291, 0.563] for RF, so the intervals of the two methods overlap.
+  0.413 [0.291, 0.563] for RF. Two separate intervals that overlap do not settle
+  a comparison; the paired comparison below does.
 
 ### Sensitivity check without low-confidence labels
 
@@ -548,3 +550,24 @@ them, the estimated clear-cut area of the test blocks is 134 ± 55 ha.
 U-Net has the highest F1 in both cases. RF and the threshold change places: with
 all points RF is second, and without `low` points the threshold is second.
 Report the order of these two methods as uncertain.
+
+### Paired comparison of the methods
+
+Both methods of a pair are scored on the same bootstrap resamples of the points,
+so each resample judges them on the same points. The F1 of RF and U-Net is the
+mean over the five seeds. The interval shows the uncertainty that comes from
+using 300 points, not from training randomness (see the SD over seeds above).
+
+| Difference in F1 | All points | Without `low` | Resamples where the first is higher (all / without `low`) |
+|---|---|---|---|
+| U-Net − threshold | +0.174 [+0.087, +0.282] | +0.178 [+0.042, +0.318] | 100% / 99% |
+| U-Net − RF | +0.106 [−0.090, +0.311] | +0.217 [−0.074, +0.439] | 87% / 94% |
+| RF − threshold | +0.068 [−0.145, +0.257] | −0.039 [−0.305, +0.257] | 72% / 39% |
+| U-Net − Hansen labels | −0.047 [−0.114, +0.018] | −0.055 [−0.151, +0.042] | 9% / 13% |
+
+- U-Net is better than the threshold: the interval is above 0 in both cases.
+- 300 points do not settle U-Net against RF, or RF against the threshold: those
+  intervals include 0. U-Net still has the higher F1 in most resamples against
+  RF, and every U-Net seed scores above every RF seed.
+- U-Net cannot be told apart from the Hansen labels it was trained on.
+- The same conclusions hold with bootstrap seed 1 and 5,000 resamples.

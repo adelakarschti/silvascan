@@ -145,6 +145,10 @@ reference label has confidence `low`. This is not part of the design (the points
 left out are not a random subset), so it does not replace the main estimates. It
 shows whether the ranking of the methods depends on the uncertain labels.
 
+Two methods are compared with a paired bootstrap. Both are scored on the same
+resamples of the points, and the 95% interval of the difference in F1 (mean over
+seeds) shows whether one method is better on these points.
+
 ## 10. Limitations
 
 - Each point has one main annotator; agreement between the two annotators is

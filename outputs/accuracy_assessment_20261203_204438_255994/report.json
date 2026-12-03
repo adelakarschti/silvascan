@@ -1,5 +1,5 @@
 {
-  "created": "2026-12-03T20:37:55",
+  "created": "2026-12-03T20:44:38",
   "method": "Olofsson et al. (2014) stratified estimators, src/validation/olofsson.py",
   "settings": {
     "n_boot": 2000,
@@ -698,6 +698,68 @@
     "random_forest",
     "threshold"
   ],
+  "f1_differences": [
+    {
+      "method": "threshold",
+      "compared_with": "hansen_labels",
+      "f1_difference": -0.22073401526939396,
+      "ci_low": -0.33238628031087686,
+      "ci_high": -0.12677018996541012,
+      "share_resamples_higher": 0.0,
+      "n_seeds": 1,
+      "n_seeds_compared_with": 1
+    },
+    {
+      "method": "random_forest",
+      "compared_with": "hansen_labels",
+      "f1_difference": -0.15301204389581363,
+      "ci_low": -0.36735551119044507,
+      "ci_high": 0.044912815249926845,
+      "share_resamples_higher": 0.0685,
+      "n_seeds": 5,
+      "n_seeds_compared_with": 1
+    },
+    {
+      "method": "unet",
+      "compared_with": "hansen_labels",
+      "f1_difference": -0.04703266685005447,
+      "ci_low": -0.11426174400774106,
+      "ci_high": 0.01806309963967779,
+      "share_resamples_higher": 0.0855,
+      "n_seeds": 5,
+      "n_seeds_compared_with": 1
+    },
+    {
+      "method": "random_forest",
+      "compared_with": "threshold",
+      "f1_difference": 0.06772197137358033,
+      "ci_low": -0.14544706392358847,
+      "ci_high": 0.25717224545931805,
+      "share_resamples_higher": 0.7235,
+      "n_seeds": 5,
+      "n_seeds_compared_with": 1
+    },
+    {
+      "method": "unet",
+      "compared_with": "threshold",
+      "f1_difference": 0.17370134841933949,
+      "ci_low": 0.08652511894395525,
+      "ci_high": 0.2817951546910911,
+      "share_resamples_higher": 1.0,
+      "n_seeds": 5,
+      "n_seeds_compared_with": 1
+    },
+    {
+      "method": "unet",
+      "compared_with": "random_forest",
+      "f1_difference": 0.10597937704575916,
+      "ci_low": -0.08956225100430228,
+      "ci_high": 0.31074963926874133,
+      "share_resamples_higher": 0.8695,
+      "n_seeds": 5,
+      "n_seeds_compared_with": 5
+    }
+  ],
   "sensitivity_without_low_confidence": {
     "n_points_left_out": 31,
     "n_used": 269,
@@ -716,6 +778,68 @@
       "random_forest"
     ],
     "f1_ranking_unchanged": false,
+    "f1_differences": [
+      {
+        "method": "threshold",
+        "compared_with": "hansen_labels",
+        "f1_difference": -0.23283477461464297,
+        "ci_low": -0.38097434317089485,
+        "ci_high": -0.09630195863484466,
+        "share_resamples_higher": 0.0005,
+        "n_seeds": 1,
+        "n_seeds_compared_with": 1
+      },
+      {
+        "method": "random_forest",
+        "compared_with": "hansen_labels",
+        "f1_difference": -0.2715988309310901,
+        "ci_low": -0.49021174751239105,
+        "ci_high": 0.019218873160469642,
+        "share_resamples_higher": 0.031,
+        "n_seeds": 5,
+        "n_seeds_compared_with": 1
+      },
+      {
+        "method": "unet",
+        "compared_with": "hansen_labels",
+        "f1_difference": -0.05505615708982392,
+        "ci_low": -0.15119610761517857,
+        "ci_high": 0.04174986331127258,
+        "share_resamples_higher": 0.133,
+        "n_seeds": 5,
+        "n_seeds_compared_with": 1
+      },
+      {
+        "method": "random_forest",
+        "compared_with": "threshold",
+        "f1_difference": -0.03876405631644714,
+        "ci_low": -0.3054292510152186,
+        "ci_high": 0.2573529172960926,
+        "share_resamples_higher": 0.3925,
+        "n_seeds": 5,
+        "n_seeds_compared_with": 1
+      },
+      {
+        "method": "unet",
+        "compared_with": "threshold",
+        "f1_difference": 0.17777861752481905,
+        "ci_low": 0.042265889208276196,
+        "ci_high": 0.3182449191163606,
+        "share_resamples_higher": 0.994,
+        "n_seeds": 5,
+        "n_seeds_compared_with": 1
+      },
+      {
+        "method": "unet",
+        "compared_with": "random_forest",
+        "f1_difference": 0.2165426738412662,
+        "ci_low": -0.07370498293384517,
+        "ci_high": 0.43881823035610196,
+        "share_resamples_higher": 0.9395,
+        "n_seeds": 5,
+        "n_seeds_compared_with": 5
+      }
+    ],
     "results": [
       {
         "method": "hansen_labels",
@@ -1323,6 +1447,7 @@
     "Intervals for F1 and IoU are percentile intervals of a stratified bootstrap; the bootstrap uses the same resamples for every map.",
     "clearcut_area_ha is the reference (adjusted) clear-cut area; it depends only on the reference labels and the strata, so it is the same for every map.",
     "f1_vs_hansen_labels is the pixel-level F1 against the Hansen labels on the whole test split, copied from the maps CSV, for comparison.",
-    "sensitivity_without_low_confidence repeats every estimate without the points whose final confidence is low. Leaving points out is not part of the sampling design, so these numbers show how much the conclusions depend on uncertain labels; they do not replace the main estimates."
+    "sensitivity_without_low_confidence repeats every estimate without the points whose final confidence is low. Leaving points out is not part of the sampling design, so these numbers show how much the conclusions depend on uncertain labels; they do not replace the main estimates.",
+    "f1_differences come from a paired stratified bootstrap: every map is scored on the same resamples of the points, and a method's F1 is the mean over its seeds. The interval shows the uncertainty from the sample of points, not from training randomness; the SD over seeds in the summary shows the latter."
   ]
 }

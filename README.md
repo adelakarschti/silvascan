@@ -147,6 +147,53 @@ of a valid energy measurement: inspect P3's CSV and hardware coverage. Default r
 perform no energy measurement. `--output-dir` also controls raster/model/report
 locations; running again in the same directory overwrites those artifacts.
 
+## Current CPU/GPU energy campaign: powermetrics
+
+The selected source in the contract is now macOS `powermetrics`. The older
+CodeCarbon commands above remain available but are a different measurement
+method; do not merge their totals with this campaign. Run from a normal Mac
+Terminal with the project environment (Python itself must not run under sudo):
+
+```bash
+sudo -v
+.venv/bin/python scripts/measure_simple_models.py --method threshold
+# After inspecting threshold results:
+.venv/bin/python scripts/measure_simple_models.py --method random_forest
+```
+
+Each command uses five repetitions, seed 42, and a fresh timestamped directory
+under `outputs/powermetrics_*`. RF uses two workers and the existing three
+candidate configurations. `--method both` runs all threshold repetitions first,
+then all RF repetitions. The launcher may renew sudo authorization in Terminal.
+Only the sampler and the command that stops that specific sampler use sudo.
+
+`all_measurements.csv` contains separate `cpu_energy_wh` and `gpu_energy_wh`
+for every phase and repeat, plus separate `cpu_wh_per_execution` and
+`gpu_wh_per_execution`. Raw sampler text, timestamped samples, phase JSON,
+model outputs, and run logs are retained. These are system-wide macOS power
+estimates, not process-isolated measurements and not whole-laptop electricity.
+No RAM estimate is added and no idle baseline is subtracted. Background GPU
+energy during CPU methods is retained as system activity, not attributed to RF
+or threshold. Keep other applications quiet and power/thermal conditions stable.
+
+Threshold phases are repeated in batches of at least 10 seconds. The batch
+energy is divided by completed executions; this measures repeated in-memory
+operations, not cold-start latency. The five independent batches are distinct
+from executions inside each batch. Threshold has tuning and inference only;
+RF has tuning (including validation), a separate final training fit, and
+inference. Data loading and output file saving remain outside measured phases.
+Inference covers the same eligible finite-feature, label-0/1 pixels in both
+models; test metrics are not computed.
+
+Sampling uses one-second intervals. A complete CPU/GPU sample is required
+before the phase starts and a sample covering its end is collected afterward.
+Header receipt times approximate interval ends; boundary energy is prorated
+assuming constant power within the sample. The saved `coverage_fraction` must
+be at least 0.95; missing GPU values are errors, never silently filled with zero.
+Check `status=ok` and coverage before using a row. The monitor itself and other
+system processes contribute to system-wide power. No claim of external meter
+calibration is made.
+
 ## U-Net input normalization (P2)
 
 `src.models.unet_data.UNetPatchDataset('train')` (or `'val'`) loads P1's
@@ -208,14 +255,180 @@ These components do not run training epochs, export predictions or track energy.
 The one-epoch training/validation runner is described below.
 
 
-## One-epoch U-Net smoke run (P2-05)
+## Additional final RF seeds (fixed configuration)
+
+```bash
+sudo -v
+.venv/bin/python -m src.models.final_rf --measure-energy
+```
+
+This separate runner adds seeds 43–46 to the existing seed-42 model. It reads
+the previously selected parameters from the RF repeat-1 JSON under
+`outputs/powermetrics_20261130_063150_379811/`: 200 trees, depth 12, leaf minimum
+5, sqrt features, bootstrap and two workers. Only `random_state` changes;
+the same seed also drives balanced train-only sampling, as in the original RF.
+No tuning, validation scoring, test scoring, or manual labels are involved.
+The original threshold/RF runners and all previous outputs are preserved.
+
+Each new seed is fitted once and predicts the same full eligible raster once,
+with unchanged phase boundaries: clone+fit for training, batched pixel prediction
+for inference; input preparation and file I/O are excluded. CPU/GPU are separate
+system-wide powermetrics estimates. A fresh `outputs/rf_final_<timestamp>/`
+contains per-seed models, maps, reports and raw energy, plus an eight-row
+`all_measurements.csv` and a manifest identifying the existing seed-42 artifact.
+These are seed-variability experiments, not additional fixed-seed energy repeats.
+
+## Final U-Net training and inference (fixed configuration)
+
+For five energy repetitions of the same seed, in a separate timestamped campaign:
+
+```bash
+sudo -v
+.venv/bin/python -m src.models.final_unet --seeds 42 --energy-repeats 5 --device mps --measure-energy
+```
+
+This resets Python/NumPy/PyTorch RNGs and initializes a fresh model and optimizer
+for each repetition. All settings and phase boundaries match the final U-Net
+seed experiment. Results are stored under `outputs/unet_energy_repeats_*/`,
+with `seed_42/repeat_1/` through `repeat_5/` and a ten-row `all_measurements.csv`.
+CSV repeat numbers are 1–5, all with seed 42. Metadata labels the experiment as
+fixed-seed energy repetition. Existing seed-variability results are untouched.
+One training occurs per repetition; inference still uses >=10s batches and
+per-execution energy. No tuning or additional validation/test scoring is done.
+Fixed RNG seeds do not guarantee bitwise determinism on every GPU/backend;
+check saved predictions after the campaign.
+
+```bash
+sudo -v
+.venv/bin/python -m src.models.final_unet --device mps --measure-energy
+```
+
+Run once: seeds 42–46 are processed sequentially. Every seed starts from new
+random weights and trains for exactly 11 epochs, base channels 16, Adam learning
+rate 0.001, batch size 4, train-only rotations/flips. These settings were fixed
+using tuning validation results; final training never adds val/test patches or
+selects another checkpoint. The epoch-11 checkpoint is saved and reloaded before
+inference. There is no test scoring or selection among seeds in this command.
+
+Each seed has separate powermetrics `training` and `inference` intervals, with
+CPU and GPU in separate columns, synchronized MPS boundaries, and file I/O
+outside the intervals. Final training does not include validation. Inference
+covers precisely the eligible mask used by threshold/RF (finite features and
+label 0/1) over the whole raster, including unassigned blocks and partial edge
+blocks. Windows stay within the 200px block grid. Partial blocks are padded with
+missing values, normalized to zero, then cropped. Overlapping probabilities are
+averaged before applying threshold 0.5. Output eligibility is checked exactly.
+Measured inference repeats complete predictions until at least 10 seconds have
+elapsed, as for threshold. Use `cpu_wh_per_execution`/`gpu_wh_per_execution` for
+one-map comparisons; batch totals and execution counts are retained. The final
+prediction from the batch is exported. Training is performed once per seed.
+
+A fresh `outputs/unet_final_<timestamp>/` contains `manifest.json`, combined
+`all_measurements.csv` (10 rows), and `seed_42/` … `seed_46/`. Each seed directory
+contains `unet_<seed>.pt`, `pred_unet_<seed>.tif`, `report.json`, and raw/parsed
+energy samples under `energy/`. Interrupted campaigns are marked incomplete;
+existing output directories are never overwritten and no resume is implemented.
+`--seeds` can specify a subset explicitly; the default is all five. Repeat is 1
+for each seed: this is seed variability, not five fixed-seed energy repetitions.
+The system-wide GPU values during CPU work can include other applications.
+
+## Energy comparison including model selection
+
+The corrected [comparison table](outputs/comparison_fixedseed_20261201_192448_387691/comparison.csv)
+includes tuning, final training and single-map inference (CPU + GPU, Wh):
+
+| Method | Tuning | Final training | Inference | Total |
+| --- | ---: | ---: | ---: | ---: |
+| Threshold | 0.00032133 | 0 (no training phase) | 0.00001125 | 0.00033258 |
+| Random Forest | 0.17187384 | 0.04291679 | 0.02457130 | 0.23936192 |
+| U-Net | 0.46622971 | 0.03194196 | 0.00151004 | 0.49968171 |
+
+Total means one complete search + one final fit + one full-map prediction.
+Training and inference use means of five fixed-seed-42 repetitions, with
+inference normalized per execution. RF/threshold tuning uses the mean cost of
+five complete searches. U-Net tuning is the **sum of all four measured trials**
+(`unet_tuning_trial01_seed42` through `unet_tuning_trial04_seed42`, including the
+pilot), representing one observed search. Different configurations are not
+statistical repetitions: no U-Net search SD or combined total SD is reported.
+In `energy_by_phase.csv`, this cumulative row uses `*_total`, leaves `*_mean`
+and `*_sd` empty, and records `n_runs=1`, `n_trials=4` and every source CSV.
+
+Including search increases U-Net's reported lifecycle energy from 0.03345200
+Wh to 0.49968171 Wh (14.94 times). For these measured search budgets, its total
+is 2.09 times RF's total, although its inference energy remains lower and its
+Hansen-labelled test F1 remains higher (0.7582 versus 0.5097). Thus the results
+support an inference-energy advantage over RF, not a lower total cost for
+search, training and one prediction. Search budgets and measurement sessions
+differ; this is the observed experiment cost, not a universal model ranking.
+CPU/GPU estimates exclude RAM and other components and have no idle subtraction.
+
+The five fixed-seed repetitions describe **within-session repeatability**, not
+total measurement uncertainty. RF inference averaged 0.024571 Wh in the
+fixed-seed session (sample SD / mean = 0.68%), versus 0.016540 Wh in the
+separate seeds-43–46 campaign, a 32.7% decrease. U-Net inference averaged
+0.002058 Wh in the seeds-42–46 campaign versus 0.001510 Wh in the fixed-seed
+session, a 26.6% decrease. Both session conditions and seed populations changed,
+so these differences cannot isolate a session effect or provide a numerical
+estimate of total uncertainty. Small within-session SDs do not establish
+comparable reproducibility across sessions; the campaigns remain separate.
+
+Power estimates cover CPU and GPU activity across the system, including other
+processes, **not the entire laptop's electrical consumption**. No idle baseline
+is subtracted, so longer measurement intervals also accumulate more baseline
+energy. Results describe gross CPU/GPU energy during each phase, not energy
+attributable exclusively to the model.
+
+RF used `n_jobs=2` (two parallel workers) in the measured campaigns. This is a
+parallelism setting, not a guarantee of two reserved physical CPU cores. The
+reported runtime and energy depend on that setting; RF was not benchmarked
+across alternative worker counts, so the comparison does not establish its
+best achievable runtime or energy efficiency.
+
+Regenerate a new timestamped comparison from the saved measurements without
+training or scoring models again:
+
+```bash
+.venv/bin/python scripts/update_unet_energy_comparison.py
+```
+
+## U-Net tuning and one-epoch integration runs
+
+For the first multi-epoch tuning experiment, use the separate runner:
+
+```bash
+sudo -v
+.venv/bin/python -m src.models.tune_unet --epochs 5 --device mps --measure-energy
+```
+
+This is one configuration and one tuning trial, not five independent runs.
+Defaults are seed 42, batch size 4, Adam lr 0.001, base channels 16, train-only
+augmentation, and a fixed probability threshold of 0.5. Weights and optimizer
+state continue between epochs. Every epoch is scored on reconstructed validation
+blocks (unique pixels); the earliest maximum validation F1 selects the checkpoint.
+Test blocks are never read for prediction or scoring. No early stopping is used
+in this first five-epoch trial.
+
+Results go to `outputs/unet_tuning_trial01_seed42/` (must not already exist):
+`report.json` contains each epoch's losses, validation metrics and timings;
+`unet_best.pt` holds an independent CPU copy of the selected weights and
+normalization; `pred_unet_val_best.tif` contains validation-only predictions.
+`energy/power_metrics.csv` records separate CPU/GPU energy for the entire
+`unet/tuning` phase, including all five epochs, validation and in-memory model
+selection. Energy is not measured separately per epoch in this experiment.
+Data loading/model construction and artifact writes are outside measurement.
+MPS is synchronized at measurement boundaries. Reports mark interrupted trials
+incomplete; no resume is implemented. No final refit or full-raster inference
+is performed by this runner.
+
+The original one-epoch integration runner remains available:
 
 ```bash
 python -m src.models.train_unet --device mps
 ```
 
-This command runs **exactly one epoch** over the saved train patches, without
-augmentation, energy tracking, hyperparameter search, or test evaluation. It
+This command runs **exactly one epoch** over the saved train patches, with
+train-only random rotations/flips. Use `--no-augment` to disable them. There is
+no hyperparameter search or test evaluation, and energy is optional. It
 uses batch size 4, seed 42, Adam (lr 0.001), 16 base channels, and gradient norm
 clipping at 1.0. Every training patch is visited once, including a final partial
 batch. Empty loss masks skip optimizer updates. Use `--device cpu` if necessary.
@@ -238,5 +451,30 @@ Default output directory: `outputs/unet_smoke_seed42/`:
 
 The runner refuses to overwrite an existing output directory. Rerunning with a
 new `--output-dir` starts a new randomly initialized one-epoch experiment; it does
-not continue the previous checkpoint. There is deliberately no epochs or energy
-option in this initial runner. Augmentations remain coordinated with P1.
+not continue the previous checkpoint. There is still no multi-epoch tuning or
+full-raster inference in this diagnostic runner.
+
+To check the connected powermetrics monitor from a normal Mac Terminal:
+
+```bash
+sudo -v
+.venv/bin/python -m src.models.train_unet --device mps --measure-energy \
+  --machine-label 'Adela Apple M2 Max 32GB' --repeat 1 \
+  --output-dir outputs/unet_integration_energy_1
+```
+
+This produces separate CPU/GPU readings under `energy_smoke/`, method
+`unet_smoke`, for `training`, `validation_loss`, and `validation_inference`.
+These are diagnostic phases, not the final tuning/training/full-raster
+inference experiment. In particular, validation-only energy must not be compared
+with RF's or threshold's full eligible-raster inference energy. The `--repeat`
+argument identifies this run; it does not run a loop.
+
+Raw train/val arrays are loaded into RAM before training, and validation raster
+windows are loaded before measured prediction. Normalization, train augmentation,
+batch preparation and device transfers remain inside computation phases. Model
+construction and file saves are outside; validation loss is a separate phase,
+and raster scoring is outside the measured inference. MPS is synchronized before
+opening each phase and before closing it, including error paths. Checkpoints and
+reports record augmentation, device, seed, repeat and energy source. Validation
+and test are never augmented; the dataset rejects `augment=True` for validation.

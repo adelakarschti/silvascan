@@ -1,0 +1,50 @@
+{
+  "method": "threshold",
+  "split_seed": 42,
+  "band": "dNBR",
+  "rule": "dNBR >= threshold",
+  "threshold": 0.19606240093708038,
+  "selection_split": "train",
+  "selection_metric": "F1_class_1",
+  "candidate_thresholds": "all distinct train dNBR values",
+  "tie_break": "lowest threshold",
+  "train_f1_for_selection_only": 0.47997026414551386,
+  "train_pixels": 1428945,
+  "train_positive_pixels": 44847,
+  "prediction_mask": "all features finite and label in {0, 1}",
+  "test_evaluated": false,
+  "validation": {
+    "precision": 0.4723690533397405,
+    "recall": 0.3838044666562549,
+    "f1": 0.4235060962474689,
+    "iou": 0.2686379536510713,
+    "accuracy": 0.9736090566633138,
+    "confusion_matrix": [
+      [
+        488734,
+        5490
+      ],
+      [
+        7891,
+        4915
+      ]
+    ],
+    "tp": 4915,
+    "fp": 5490,
+    "fn": 7891,
+    "tn": 488734,
+    "n_pixels_evaluated": 507030,
+    "n_label_valid_but_pred_invalid": 0
+  },
+  "metrics_source": "src.validation.metrics",
+  "energy_tracking_requested": true,
+  "energy_backend": "powermetrics",
+  "energy_batch_seconds": 10.0,
+  "machine_label": "Adela Apple M2 Max 32GB",
+  "repeat": 1,
+  "energy_phases": [
+    "tuning",
+    "inference"
+  ],
+  "energy_note": "Threshold fitting is tuning; no separate training phase. I/O excluded."
+}

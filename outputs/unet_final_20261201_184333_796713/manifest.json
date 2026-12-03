@@ -1,0 +1,32 @@
+{
+  "status": "complete",
+  "configuration": {
+    "epochs": 11,
+    "base_channels": 16,
+    "learning_rate": 0.001,
+    "batch_size": 4,
+    "augmentation": true,
+    "probability_threshold": 0.5,
+    "patch_size": 128,
+    "stride": 36
+  },
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "experiment": "seed_variability",
+  "repeat_per_seed": 1,
+  "device": "mps",
+  "test_evaluated": false,
+  "energy_source": "powermetrics",
+  "completed_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ]
+}

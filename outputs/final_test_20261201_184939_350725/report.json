@@ -1,0 +1,268 @@
+{
+  "reference": "Hansen-derived raster labels; not independent manual reference",
+  "split": "test",
+  "configuration_frozen": true,
+  "no_model_selection_on_test": true,
+  "labels_sha256": "25825d68f56c918f74c8d3484aaa46bd27c17f6067d144b1c4af824e5efaa7f0",
+  "split_sha256": "279cdd20d05eef91e9dee9003c1753d859660d00ba2c25ff709bdfeeacf5887f",
+  "rf_threshold_energy_repeats_identical": {
+    "threshold": true,
+    "random_forest": true
+  },
+  "uncertainty_note": "U-Net sample SD is across seeds, not a spatial confidence interval. RF/threshold have only seed 42.",
+  "results": [
+    {
+      "method": "threshold",
+      "seed": 42,
+      "prediction": "outputs/powermetrics_20261130_062708_714505/threshold/repeat_1/predictions/pred_threshold_42.tif",
+      "prediction_sha256": "511aa2d57b141c5e0e883ef2b20ef57087328c1b234ef2e416fe7419f60ffea8",
+      "precision": 0.6503574620196604,
+      "recall": 0.4115651067439559,
+      "f1": 0.5041129102086761,
+      "iou": 0.3369993053947673,
+      "accuracy": 0.9741621419209886,
+      "confusion_matrix": [
+        [
+          426027,
+          3130
+        ],
+        [
+          8324,
+          5822
+        ]
+      ],
+      "tp": 5822,
+      "fp": 3130,
+      "fn": 8324,
+      "tn": 426027,
+      "n_pixels_evaluated": 443303,
+      "split": "test",
+      "n_label_valid_but_pred_invalid": 0
+    },
+    {
+      "method": "random_forest",
+      "seed": 42,
+      "prediction": "outputs/powermetrics_20261130_063150_379811/random_forest/repeat_1/predictions/pred_random_forest_42.tif",
+      "prediction_sha256": "d52c38cb6a688f750dde0b2cdd1ce2bf45d76a57c49559fe26221c9d97220322",
+      "precision": 0.36022293085121665,
+      "recall": 0.8863989820443942,
+      "f1": 0.5122663670718006,
+      "iou": 0.34432666959578206,
+      "accuracy": 0.9461384199971578,
+      "confusion_matrix": [
+        [
+          406887,
+          22270
+        ],
+        [
+          1607,
+          12539
+        ]
+      ],
+      "tp": 12539,
+      "fp": 22270,
+      "fn": 1607,
+      "tn": 406887,
+      "n_pixels_evaluated": 443303,
+      "split": "test",
+      "n_label_valid_but_pred_invalid": 0
+    },
+    {
+      "method": "unet",
+      "seed": 42,
+      "prediction": "outputs/unet_final_20261201_184333_796713/seed_42/pred_unet_42.tif",
+      "prediction_sha256": "778e72e34b617894b18f4947818cbe7df586e1f719d818b58a20ea365b7d061b",
+      "precision": 0.7623492245835727,
+      "recall": 0.7506008765728828,
+      "f1": 0.7564294364892783,
+      "iou": 0.6082722273143905,
+      "accuracy": 0.9845748844469809,
+      "confusion_matrix": [
+        [
+          425847,
+          3310
+        ],
+        [
+          3528,
+          10618
+        ]
+      ],
+      "tp": 10618,
+      "fp": 3310,
+      "fn": 3528,
+      "tn": 425847,
+      "n_pixels_evaluated": 443303,
+      "split": "test",
+      "n_label_valid_but_pred_invalid": 0
+    },
+    {
+      "method": "unet",
+      "seed": 43,
+      "prediction": "outputs/unet_final_20261201_184333_796713/seed_43/pred_unet_43.tif",
+      "prediction_sha256": "f1d9b3c3f79863a26a03f747c98d2759ed01ced345e901fdc21b45a5aba58b4d",
+      "precision": 0.8285571891353103,
+      "recall": 0.7051463311183374,
+      "f1": 0.7618865762841321,
+      "iou": 0.6153608883405305,
+      "accuracy": 0.9859351278922092,
+      "confusion_matrix": [
+        [
+          427093,
+          2064
+        ],
+        [
+          4171,
+          9975
+        ]
+      ],
+      "tp": 9975,
+      "fp": 2064,
+      "fn": 4171,
+      "tn": 427093,
+      "n_pixels_evaluated": 443303,
+      "split": "test",
+      "n_label_valid_but_pred_invalid": 0
+    },
+    {
+      "method": "unet",
+      "seed": 44,
+      "prediction": "outputs/unet_final_20261201_184333_796713/seed_44/pred_unet_44.tif",
+      "prediction_sha256": "016009da8eb52431a47bec8e7842d96d3c526a7210cf1ba2bc711c99ec9edcd8",
+      "precision": 0.7663591199432221,
+      "recall": 0.7633253216456949,
+      "f1": 0.7648392123530245,
+      "iou": 0.6192223878885194,
+      "accuracy": 0.9850215315483992,
+      "confusion_matrix": [
+        [
+          425865,
+          3292
+        ],
+        [
+          3348,
+          10798
+        ]
+      ],
+      "tp": 10798,
+      "fp": 3292,
+      "fn": 3348,
+      "tn": 425865,
+      "n_pixels_evaluated": 443303,
+      "split": "test",
+      "n_label_valid_but_pred_invalid": 0
+    },
+    {
+      "method": "unet",
+      "seed": 45,
+      "prediction": "outputs/unet_final_20261201_184333_796713/seed_45/pred_unet_45.tif",
+      "prediction_sha256": "68a78295dcb25e0c1a7a21563d37dc2657e1d824b08eb443ad3d244c00838552",
+      "precision": 0.8548210372534697,
+      "recall": 0.6618125265092606,
+      "f1": 0.7460355406805323,
+      "iou": 0.5949415353329944,
+      "accuracy": 0.9856215726038398,
+      "confusion_matrix": [
+        [
+          427567,
+          1590
+        ],
+        [
+          4784,
+          9362
+        ]
+      ],
+      "tp": 9362,
+      "fp": 1590,
+      "fn": 4784,
+      "tn": 427567,
+      "n_pixels_evaluated": 443303,
+      "split": "test",
+      "n_label_valid_but_pred_invalid": 0
+    },
+    {
+      "method": "unet",
+      "seed": 46,
+      "prediction": "outputs/unet_final_20261201_184333_796713/seed_46/pred_unet_46.tif",
+      "prediction_sha256": "62b4c02c35dfb25e7b653e0ac7009e1c29bf994adcad641a32e52ecd1a9c72bd",
+      "precision": 0.7807212822796082,
+      "recall": 0.7437438145058674,
+      "f1": 0.7617840851495185,
+      "iou": 0.6152271796970937,
+      "accuracy": 0.9851568791548896,
+      "confusion_matrix": [
+        [
+          426202,
+          2955
+        ],
+        [
+          3625,
+          10521
+        ]
+      ],
+      "tp": 10521,
+      "fp": 2955,
+      "fn": 3625,
+      "tn": 426202,
+      "n_pixels_evaluated": 443303,
+      "split": "test",
+      "n_label_valid_but_pred_invalid": 0
+    }
+  ],
+  "summaries": [
+    {
+      "method": "threshold",
+      "n_seeds": 1,
+      "seeds": [
+        42
+      ],
+      "precision_mean": 0.6503574620196604,
+      "precision_sample_sd": null,
+      "recall_mean": 0.4115651067439559,
+      "recall_sample_sd": null,
+      "f1_mean": 0.5041129102086761,
+      "f1_sample_sd": null,
+      "iou_mean": 0.3369993053947673,
+      "iou_sample_sd": null,
+      "accuracy_mean": 0.9741621419209886,
+      "accuracy_sample_sd": null
+    },
+    {
+      "method": "random_forest",
+      "n_seeds": 1,
+      "seeds": [
+        42
+      ],
+      "precision_mean": 0.36022293085121665,
+      "precision_sample_sd": null,
+      "recall_mean": 0.8863989820443942,
+      "recall_sample_sd": null,
+      "f1_mean": 0.5122663670718006,
+      "f1_sample_sd": null,
+      "iou_mean": 0.34432666959578206,
+      "iou_sample_sd": null,
+      "accuracy_mean": 0.9461384199971578,
+      "accuracy_sample_sd": null
+    },
+    {
+      "method": "unet",
+      "n_seeds": 5,
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "precision_mean": 0.7985615706390367,
+      "precision_sample_sd": 0.04102277550068711,
+      "recall_mean": 0.7249257740704086,
+      "recall_sample_sd": 0.04141969087746427,
+      "f1_mean": 0.7581949701912971,
+      "f1_sample_sd": 0.007443528916311849,
+      "iou_mean": 0.6106048437147057,
+      "iou_sample_sd": 0.00960505526709961,
+      "accuracy_mean": 0.9852619991292637,
+      "accuracy_sample_sd": 0.0005299520893889748
+    }
+  ]
+}

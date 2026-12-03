@@ -1,4 +1,4 @@
-"""P2-05: exactly one U-Net epoch, no augmentation, tuning or energy tracking.
+"""One-epoch integration run with train augmentation and optional powermetrics.
 
 Run: python -m src.models.train_unet --device mps
 Validation predictions cover validation blocks only; all other pixels are 255.
@@ -8,6 +8,8 @@ import argparse
 import json
 import math
 import random
+import subprocess
+from contextlib import contextmanager, nullcontext
 from pathlib import Path
 from time import perf_counter
 
@@ -23,6 +25,26 @@ from .unet import UNet
 from .unet_data import UNetPatchDataset, normalize_patch
 from .unet_loss import MaskedDiceBCELoss
 from src.validation.metrics import evaluate
+from src.validation.power_metrics import PowerMetrics
+
+
+def synchronize_device(device):
+    if torch.device(device).type == 'mps':
+        torch.mps.synchronize()
+
+
+@contextmanager
+def smoke_phase(args, phase, device):
+    """Diagnostic phases only; synchronize pending GPU work at both boundaries."""
+    synchronize_device(device)
+    tracker = (PowerMetrics(args.output_dir / 'energy_smoke', 'unet_smoke', phase,
+                            args.seed, args.repeat, args.machine_label)
+               if args.measure_energy else nullcontext())
+    with tracker:
+        try:
+            yield
+        finally:
+            synchronize_device(device)
 
 
 def window_offsets(block_size, patch_size, stride):
@@ -61,7 +83,7 @@ def predict_block(model, image, patch_size, stride, batch_size, device):
     return total / count
 
 
-def train_one_epoch(model, loader, optimizer, criterion, device):
+def train_one_epoch(model, loader, optimizer, criterion, device, epoch=1, epochs=1):
     """Visit every train patch once and skip optimizer steps on empty masks."""
     model.train()
     losses, seen, steps, skipped = [], 0, 0, 0
@@ -81,7 +103,7 @@ def train_one_epoch(model, loader, optimizer, criterion, device):
         losses.append(loss.item())
         steps += 1
         if batch_number == 1 or batch_number % 10 == 0 or batch_number == len(loader):
-            print(f'Epoch 1/1, batch {batch_number}/{len(loader)}, loss={loss.item():.5f}', flush=True)
+            print(f'Epoch {epoch}/{epochs}, batch {batch_number}/{len(loader)}, loss={loss.item():.5f}', flush=True)
     if not losses:
         raise ValueError('No valid training batches.')
     return {'mean_batch_loss': float(np.mean(losses)), 'batch_losses': losses,
@@ -106,32 +128,47 @@ def validation_patch_loss(model, loader, criterion, device):
     return float(np.mean(losses))
 
 
-def export_validation(model, dataset, stride, batch_size, device, path):
-    """Read only validation feature windows and export on the shared grid."""
+def load_validation_blocks():
+    """Read validation windows before the measured prediction phase."""
     blocks = pd.read_csv(SPLIT_CSV)
     blocks = blocks[blocks['split'] == 'val']
     if blocks.empty:
         raise ValueError('No validation blocks.')
-    patch_size = dataset.features.shape[-1]
+    loaded = []
     with rasterio.open(FEATURES_TIF) as features, rasterio.open(LABEL_TIF) as labels:
         if features.shape != labels.shape or features.crs != labels.crs or features.transform != labels.transform:
             raise ValueError('Feature and label grids differ.')
         if list(features.descriptions) != BAND_NAMES:
             raise ValueError('Feature band order differs from the contract.')
-        prediction = np.full(features.shape, IGNORE, dtype='uint8')
         profile = features.profile
         for block in blocks.itertuples():
             window = Window(block.col, block.row, BLOCK, BLOCK)
             raw = features.read(window=window, masked=True).astype('float32').filled(np.nan)
-            image, valid = normalize_patch(raw, dataset.mean, dataset.std)
             truth = labels.read(1, window=window)
             if not np.isin(truth, [0,1,IGNORE]).all():
                 raise ValueError('Unexpected label code.')
-            valid &= np.isin(truth, [0,1])
-            probability = predict_block(model, image, patch_size, stride, batch_size, device)
-            block_prediction = np.full((BLOCK,BLOCK),IGNORE,dtype='uint8')
-            block_prediction[valid] = (probability[valid] >= 0.5).astype('uint8')
-            prediction[block.row:block.row+BLOCK,block.col:block.col+BLOCK] = block_prediction
+            loaded.append((block.row, block.col, raw, truth))
+    return loaded, profile
+
+
+def predict_validation(model, dataset, loaded, profile, stride, batch_size, device):
+    """Compute predictions in memory, without file I/O or test access."""
+    prediction = np.full((profile['height'], profile['width']), IGNORE, dtype='uint8')
+    patch_size = dataset.features.shape[-1]
+    for row, col, raw, truth in loaded:
+        image, valid = normalize_patch(raw, dataset.mean, dataset.std)
+        valid &= np.isin(truth, [0, 1])
+        probability = predict_block(model, image, patch_size, stride, batch_size, device)
+        block_prediction = np.full((BLOCK, BLOCK), IGNORE, dtype='uint8')
+        block_prediction[valid] = (probability[valid] >= 0.5).astype('uint8')
+        prediction[row:row+BLOCK, col:col+BLOCK] = block_prediction
+    return prediction
+
+
+def export_validation(model, dataset, stride, batch_size, device, path):
+    """Compatibility helper for unmeasured validation export."""
+    loaded, profile = load_validation_blocks()
+    prediction = predict_validation(model, dataset, loaded, profile, stride, batch_size, device)
     save_prediction(prediction, profile, path)
     return evaluate(path, 'val')
 
@@ -152,10 +189,19 @@ def main():
     parser.add_argument('--device', choices=['auto','cpu','mps'], default='auto')
     parser.add_argument('--batch-size', type=int, default=4)
     parser.add_argument('--seed', type=int, default=42)
+    parser.add_argument('--augment', action=argparse.BooleanOptionalAction, default=True,
+                        help='Train-only rotations/flips (default: enabled).')
+    parser.add_argument('--measure-energy', action='store_true', help='Diagnostic powermetrics, CPU/GPU separately.')
+    parser.add_argument('--machine-label')
+    parser.add_argument('--repeat', type=int, default=1)
     parser.add_argument('--output-dir', type=Path, default=ROOT/'outputs/unet_smoke_seed42')
     args = parser.parse_args()
     if args.batch_size < 1:
         parser.error('batch-size must be positive.')
+    if args.repeat < 1:
+        parser.error('repeat must be positive.')
+    if args.measure_energy and (not args.machine_label or args.machine_label == 'UNSET'):
+        parser.error('--measure-energy requires --machine-label.')
     device = 'mps' if args.device == 'auto' and torch.backends.mps.is_available() else args.device
     if device == 'auto':
         device = 'cpu'
@@ -163,11 +209,15 @@ def main():
         parser.error('MPS is unavailable in this process; use CPU or an MPS-enabled terminal.')
     if args.output_dir.exists():
         parser.error('Output directory exists. Use a new --output-dir; previous runs are preserved.')
+    if args.measure_energy:
+        check = subprocess.run(['sudo', '-n', 'true'], capture_output=True)
+        if check.returncode:
+            parser.error('Run sudo -v in your Terminal before enabling powermetrics.')
     random.seed(args.seed)
     np.random.seed(args.seed)
     torch.manual_seed(args.seed)
-    train_data = UNetPatchDataset('train')
-    val_data = UNetPatchDataset('val')
+    train_data = UNetPatchDataset('train', augment=args.augment, preload=True)
+    val_data = UNetPatchDataset('val', preload=True)
     generator = torch.Generator().manual_seed(args.seed)
     train_loader = DataLoader(train_data, batch_size=args.batch_size, shuffle=True,
                               generator=generator, num_workers=0, drop_last=False)
@@ -177,10 +227,12 @@ def main():
     optimizer = torch.optim.Adam(model.parameters(), lr=1e-3)
     initial_head = model.head.weight.detach().cpu().clone()
     args.output_dir.mkdir(parents=True)
-    print(f'Exactly one epoch; device={device}; train={len(train_data)}, val={len(val_data)}; no augmentation/energy.', flush=True)
-    start = perf_counter()
-    training = train_one_epoch(model, train_loader, optimizer, criterion, device)
-    training_seconds = perf_counter() - start
+    print(f'One-epoch diagnostic; device={device}; train={len(train_data)}, val={len(val_data)}; augmentation={args.augment}; powermetrics={args.measure_energy}.', flush=True)
+    with smoke_phase(args, 'training', device):
+        start = perf_counter()
+        training = train_one_epoch(model, train_loader, optimizer, criterion, device)
+        synchronize_device(device)
+        training_seconds = perf_counter() - start
     if training['patches_seen'] != len(train_data):
         raise ValueError('Not all training patches were visited exactly once.')
     if torch.equal(initial_head, model.head.weight.detach().cpu()):
@@ -189,18 +241,23 @@ def main():
         'epoch': 1, 'seed': args.seed, 'model_kwargs': {'in_channels':17,'base_channels':16},
         'model_state_dict': {k:v.detach().cpu() for k,v in model.state_dict().items()},
         'normalization': {'bands':BAND_NAMES,'mean':train_data.mean,'std':train_data.std},
-        'probability_threshold': 0.5, 'augmentation': False, 'purpose':'one_epoch_smoke_test',
+        'probability_threshold': 0.5, 'augmentation': args.augment, 'purpose':'one_epoch_smoke_test',
     }
     checkpoint_path = args.output_dir/'unet_epoch1.pt'
     torch.save(checkpoint, checkpoint_path)
     # Restore the saved model before validation to check the actual artifact.
     restored = torch.load(checkpoint_path, map_location='cpu', weights_only=True)
     model.load_state_dict(restored['model_state_dict'])
-    val_loss = validation_patch_loss(model, val_loader, criterion, device)
+    with smoke_phase(args, 'validation_loss', device):
+        val_loss = validation_patch_loss(model, val_loader, criterion, device)
     print('Training complete. Reconstructing validation blocks (overlaps averaged).', flush=True)
     prediction_path = args.output_dir/'pred_unet_val_epoch1.tif'
-    metrics = export_validation(model, train_data, stride=36, batch_size=args.batch_size,
-                                device=device, path=prediction_path)
+    loaded, profile = load_validation_blocks()
+    with smoke_phase(args, 'validation_inference', device):
+        prediction = predict_validation(model, train_data, loaded, profile, stride=36,
+                                        batch_size=args.batch_size, device=device)
+    save_prediction(prediction, profile, prediction_path)
+    metrics = evaluate(prediction_path, 'val')
     report = {
         'purpose':'one_epoch_smoke_test', 'epochs':1, 'seed':args.seed, 'device':device,
         'torch_version':str(torch.__version__), 'batch_size':args.batch_size,
@@ -212,7 +269,11 @@ def main():
         'validation_metrics_unique_pixels':metrics,
         'prediction_scope':'validation blocks only; 255 elsewhere',
         'overlap_handling':'average probabilities before thresholding at fixed 0.5',
-        'augmentation':False,'energy_measured':False,'test_evaluated':False,
+        'augmentation':args.augment,'energy_measured':args.measure_energy,'test_evaluated':False,
+        'machine_label':args.machine_label,'repeat':args.repeat,
+        'energy_source':'powermetrics' if args.measure_energy else None,
+        'energy_phases':['training','validation_loss','validation_inference'] if args.measure_energy else [],
+        'energy_note':'Diagnostic unet_smoke only, not final training/tuning/full-raster inference. Raw patch arrays and validation blocks loaded before measurement. Normalization, train augmentation and device transfers included; file saving and raster scoring excluded. CPU/GPU synchronized at phase boundaries.',
         'checkpoint':checkpoint_path.name,'prediction':prediction_path.name,
     }
     (args.output_dir/'report.json').write_text(json.dumps(json_safe(report),indent=2,allow_nan=False)+'\n')

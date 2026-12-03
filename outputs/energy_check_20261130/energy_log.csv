@@ -1,0 +1,2 @@
+timestamp,name,method,phase,seed,repeat,status,duration_s,energy_kwh,cpu_energy_kwh,gpu_energy_kwh,ram_energy_kwh,emissions_kg,tracking_mode,machine_label,cpu_model,cpu_count,gpu_model,gpu_count,ram_gb,os,python_version,codecarbon_version
+2026-11-30T06:07:43,diagnostic_cpu_60s,,training,,,ok,61.807,0.00025682209161086503,0.00015684400188771105,0.0,9.997808972315394e-05,6.178702926601674e-05,machine,Adela Mac - diagnostic,Apple M2 Max,12,,0,32.0,macOS-27.0.1-arm64-arm-64bit-Mach-O,3.13.7,3.3.2

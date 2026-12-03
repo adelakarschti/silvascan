@@ -84,6 +84,9 @@ def evaluate_pixels(truth, prediction):
 def add_run_arguments(parser):
     """Shared options for optional P3 energy tracking and artifact location."""
     parser.add_argument("--measure-energy", action="store_true")
+    parser.add_argument("--energy-backend", choices=['codecarbon', 'powermetrics'], default='codecarbon')
+    parser.add_argument("--energy-batch-seconds", type=float, default=10.0,
+                        help='Minimum threshold batch duration when using powermetrics (at least 10s).')
     parser.add_argument("--machine-label", default=os.environ.get("SILVASCAN_MACHINE"))
     parser.add_argument("--repeat", type=int, default=1)
     parser.add_argument("--output-dir", type=Path, default=ROOT / "outputs")
@@ -92,14 +95,20 @@ def add_run_arguments(parser):
 def validate_run_arguments(parser, args):
     if args.repeat < 1:
         parser.error("repeat must be positive.")
+    if not np.isfinite(args.energy_batch_seconds) or args.energy_batch_seconds < 10:
+        parser.error('energy-batch-seconds must be finite and at least 10.')
     if args.measure_energy and (not args.machine_label or args.machine_label == "UNSET"):
         parser.error("Energy tracking requires --machine-label or SILVASCAN_MACHINE.")
 
 
 def track_phase(args, method, phase, seed):
-    """Use P3's unchanged tracker only when energy measurement is requested."""
+    """Choose an explicit source; never mix powermetrics with CodeCarbon totals."""
     if not args.measure_energy:
         return nullcontext()
+    if args.energy_backend == 'powermetrics':
+        from src.validation.power_metrics import PowerMetrics
+        return PowerMetrics(args.output_dir / 'energy', method, phase, seed,
+                            args.repeat, args.machine_label)
     from src.validation.energy import energy
     return energy(
         f"{method}_{phase}", method=method, phase=phase, seed=seed,

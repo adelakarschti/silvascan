@@ -1,0 +1,271 @@
+{
+  "method": "random_forest",
+  "seed": 42,
+  "split_seed": 42,
+  "bands": [
+    "B2_pre",
+    "B3_pre",
+    "B4_pre",
+    "B8_pre",
+    "B11_pre",
+    "B12_pre",
+    "NBR_pre",
+    "NDVI_pre",
+    "B2_post",
+    "B3_post",
+    "B4_post",
+    "B8_post",
+    "B11_post",
+    "B12_post",
+    "NBR_post",
+    "NDVI_post",
+    "dNBR"
+  ],
+  "feature_scale": [
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    1.0,
+    1.0,
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    9.999999747378752e-05,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "sampling": "equal class counts without replacement, train only",
+  "train_pixels_per_class": 44847,
+  "validation_distribution": "original, no balancing",
+  "selection_metric": "validation F1 for class 1",
+  "tie_break": "first candidate",
+  "selected_candidate": 0,
+  "refit_on_validation": false,
+  "test_evaluated": false,
+  "prediction_mask": "all features finite and label in {0, 1}",
+  "threshold_baseline": {
+    "threshold_selected_on_train": 0.19606240093708038,
+    "validation": {
+      "precision": 0.4723690533397405,
+      "recall": 0.3838044666562549,
+      "f1": 0.4235060962474689,
+      "iou": 0.2686379536510713,
+      "accuracy": 0.9736090566633138,
+      "confusion_matrix": [
+        [
+          488734,
+          5490
+        ],
+        [
+          7891,
+          4915
+        ]
+      ],
+      "tp": 4915,
+      "fp": 5490,
+      "fn": 7891,
+      "tn": 488734,
+      "n_pixels_evaluated": 507030,
+      "n_label_valid_but_pred_invalid": 0
+    }
+  },
+  "trials": [
+    {
+      "candidate": 0,
+      "parameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": 12,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 5,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 200,
+        "n_jobs": 2,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "validation": {
+        "precision": 0.297079060106452,
+        "recall": 0.8934874277682336,
+        "f1": 0.44589933945168647,
+        "iou": 0.28691792672835326,
+        "accuracy": 0.943914561268564,
+        "confusion_matrix": [
+          [
+            467151,
+            27073
+          ],
+          [
+            1364,
+            11442
+          ]
+        ],
+        "tp": 11442,
+        "fp": 27073,
+        "fn": 1364,
+        "tn": 467151,
+        "n_pixels_evaluated": 507030,
+        "n_label_valid_but_pred_invalid": 0
+      },
+      "fit_seconds": 14.474514875095338,
+      "validation_prediction_seconds": 1.9344048340572044
+    },
+    {
+      "candidate": 1,
+      "parameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": 20,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 5,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 200,
+        "n_jobs": 2,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "validation": {
+        "precision": 0.2947503860010293,
+        "recall": 0.8944244885210058,
+        "f1": 0.4433863662756939,
+        "iou": 0.2848403461653238,
+        "accuracy": 0.9432814626353471,
+        "confusion_matrix": [
+          [
+            466818,
+            27406
+          ],
+          [
+            1352,
+            11454
+          ]
+        ],
+        "tp": 11454,
+        "fp": 27406,
+        "fn": 1352,
+        "tn": 466818,
+        "n_pixels_evaluated": 507030,
+        "n_label_valid_but_pred_invalid": 0
+      },
+      "fit_seconds": 17.654171208036132,
+      "validation_prediction_seconds": 2.7496019169921055
+    },
+    {
+      "candidate": 2,
+      "parameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": 20,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 200,
+        "n_jobs": 2,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "validation": {
+        "precision": 0.29481065195535044,
+        "recall": 0.8930188973918476,
+        "f1": 0.443281586138729,
+        "iou": 0.28475386569059535,
+        "accuracy": 0.9433465475415655,
+        "confusion_matrix": [
+          [
+            466869,
+            27355
+          ],
+          [
+            1370,
+            11436
+          ]
+        ],
+        "tp": 11436,
+        "fp": 27355,
+        "fn": 1370,
+        "tn": 466869,
+        "n_pixels_evaluated": 507030,
+        "n_label_valid_but_pred_invalid": 0
+      },
+      "fit_seconds": 18.586317165987566,
+      "validation_prediction_seconds": 2.879732917062938
+    }
+  ],
+  "selected_validation": {
+    "precision": 0.297079060106452,
+    "recall": 0.8934874277682336,
+    "f1": 0.44589933945168647,
+    "iou": 0.28691792672835326,
+    "accuracy": 0.943914561268564,
+    "confusion_matrix": [
+      [
+        467151,
+        27073
+      ],
+      [
+        1364,
+        11442
+      ]
+    ],
+    "tp": 11442,
+    "fp": 27073,
+    "fn": 1364,
+    "tn": 467151,
+    "n_pixels_evaluated": 507030,
+    "n_label_valid_but_pred_invalid": 0
+  },
+  "inference_seconds": 9.575596707989462,
+  "metrics_source": "src.validation.metrics",
+  "energy_tracking_requested": true,
+  "energy_backend": "powermetrics",
+  "machine_label": "Adela Apple M2 Max 32GB",
+  "repeat": 1,
+  "energy_phases": [
+    "tuning",
+    "training",
+    "inference"
+  ],
+  "energy_note": "Tuning includes candidate fits and validation. Training is a separate final fit. Data preparation, baseline comparison and file I/O excluded.",
+  "timing_note": "Wall time only, not energy; inference excludes raster export.",
+  "versions": {
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1",
+    "rasterio": "1.5.2",
+    "joblib": "1.6.0"
+  },
+  "model_path": "/Users/adela/silvascan/outputs/powermetrics_20261130_063150_379811/random_forest/repeat_1/models/random_forest_42.joblib",
+  "prediction_path": "/Users/adela/silvascan/outputs/powermetrics_20261130_063150_379811/random_forest/repeat_1/predictions/pred_random_forest_42.tif"
+}

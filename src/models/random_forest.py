@@ -156,6 +156,7 @@ def main():
         'inference_seconds': inference_seconds,
         'metrics_source': 'src.validation.metrics',
         'energy_tracking_requested': args.measure_energy,
+        'energy_backend': args.energy_backend if args.measure_energy else None,
         'machine_label': args.machine_label, 'repeat': args.repeat,
         'energy_phases': ['tuning', 'training', 'inference'],
         'energy_note': 'Tuning includes candidate fits and validation. Training is a separate final fit. Data preparation, baseline comparison and file I/O excluded.',

@@ -127,8 +127,10 @@ The reference label of a point is the label of its assigned annotator. For a
 double-labelled point where the two annotators disagree, it is the label they
 agree on after discussion (protocol, section 7).
 
-For each method and seed, read the map class at each point from
-`outputs/predictions/pred_{method}_{seed}.tif`. Then:
+`python -m src.validation.assess_accuracy` does the steps below. For each method
+and seed, it reads the map class at each point from the prediction listed in
+`outputs/comparison_fixedseed_20261201_192448_387691/per_model.csv` (the file's
+SHA-256 must match the one recorded there). Then:
 
 - `estimate(map_label, ref_label, stratum, N_h)`: accuracies, F1, IoU and the
   adjusted clear-cut area with standard errors;
@@ -137,6 +139,15 @@ For each method and seed, read the map class at each point from
 The Hansen label raster is evaluated the same way, so the paper can also
 report how accurate the training labels are. Points labelled 9 ("cannot
 decide") are left out of the estimates, and their number is reported.
+
+As a sensitivity check, every estimate is repeated without the points whose
+reference label has confidence `low`. This is not part of the design (the points
+left out are not a random subset), so it does not replace the main estimates. It
+shows whether the ranking of the methods depends on the uncertain labels.
+
+Two methods are compared with a paired bootstrap. Both are scored on the same
+resamples of the points, and the 95% interval of the difference in F1 (mean over
+seeds) shows whether one method is better on these points.
 
 ## 10. Limitations
 

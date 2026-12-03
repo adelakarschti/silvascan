@@ -182,10 +182,18 @@ def estimate(map_label, ref_label, stratum, N_h, pixel_area_ha=0.01, positive=1)
     }
 
 
-def bootstrap(map_label, ref_label, stratum, N_h, n_boot=2000, seed=42, positive=1):
+BOOTSTRAP_METRICS = ("users_accuracy", "producers_accuracy", "f1", "iou")
+
+
+def bootstrap_draws(map_label, ref_label, stratum, N_h, n_boot=2000, seed=42, positive=1):
     """
-    Bootstrap stratificat (reesantionam punctele in interiorul fiecarui strat) pentru
-    acuratete de utilizator, de producator, F1 si IoU. Returneaza {metrica: (mediana, low95, high95)}.
+    Stratified bootstrap: resample the points within each stratum n_boot times and
+    return an array (n_boot, 4) with user's accuracy, producer's accuracy, F1 and IoU
+    of every resample (column order as in BOOTSTRAP_METRICS).
+
+    The resampled points depend only on stratum, N_h, n_boot and seed, not on the
+    labels. So two maps scored on the same points with the same seed use the same
+    resamples, and row b of their arrays can be compared (paired bootstrap).
     """
     map_label = np.asarray(map_label)
     ref_label = np.asarray(ref_label)
@@ -197,9 +205,17 @@ def bootstrap(map_label, ref_label, stratum, N_h, n_boot=2000, seed=42, positive
     for b in range(n_boot):
         idx = np.concatenate([rng.choice(ix, size=len(ix), replace=True) for ix in idx_by_h])
         res[b] = _point_metrics(map_label[idx], ref_label[idx], stratum[idx], N_h, positive)
+    return res
 
+
+def bootstrap(map_label, ref_label, stratum, N_h, n_boot=2000, seed=42, positive=1):
+    """
+    Bootstrap stratificat (reesantionam punctele in interiorul fiecarui strat) pentru
+    acuratete de utilizator, de producator, F1 si IoU. Returneaza {metrica: (mediana, low95, high95)}.
+    """
+    res = bootstrap_draws(map_label, ref_label, stratum, N_h, n_boot, seed, positive)
     out = {}
-    for j, name in enumerate(["users_accuracy", "producers_accuracy", "f1", "iou"]):
+    for j, name in enumerate(BOOTSTRAP_METRICS):
         col = res[:, j]
         out[name] = (np.nanmedian(col), np.nanpercentile(col, 2.5), np.nanpercentile(col, 97.5))
     return out

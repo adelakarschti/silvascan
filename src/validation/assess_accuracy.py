@@ -1,4 +1,4 @@
-"""P3-07: accuracy of every map against the manual reference labels.
+"""Accuracy of every map against the manual reference labels (analysis of P3-02).
 
 Run from the repository root:
 

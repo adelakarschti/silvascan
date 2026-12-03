@@ -1,0 +1,7 @@
+inference_source,method,compared_with,crossover_forest_km2,cheaper_below,cheaper_above
+main_campaign,threshold,random_forest,,threshold,threshold
+main_campaign,threshold,unet,,threshold,threshold
+main_campaign,random_forest,unet,2988.323101092651,random_forest,unet
+other_campaign,threshold,random_forest,,,
+other_campaign,threshold,unet,,,
+other_campaign,random_forest,unet,4758.751769103702,random_forest,unet

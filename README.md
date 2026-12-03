@@ -479,7 +479,7 @@ opening each phase and before closing it, including error paths. Checkpoints and
 reports record augmentation, device, seed, repeat and energy source. Validation
 and test are never augmented; the dataset rejects `augment=True` for validation.
 
-## Accuracy against the manual reference (P3-07)
+## Accuracy against the manual reference
 
 ```bash
 .venv/bin/python -m src.validation.assess_accuracy
@@ -571,3 +571,65 @@ using 300 points, not from training randomness (see the SD over seeds above).
   RF, and every U-Net seed scores above every RF seed.
 - U-Net cannot be told apart from the Hansen labels it was trained on.
 - The same conclusions hold with bootstrap seed 1 and 5,000 resamples.
+
+## Energy table and scenarios (P3-09)
+
+```bash
+.venv/bin/python -m src.validation.energy_scenarios
+```
+
+It reads the energy comparison (`outputs/comparison_fixedseed_20261201_192448_387691`)
+and the accuracy assessment (`outputs/accuracy_assessment_20261203_204438_255994`)
+and writes `outputs/energy_scenarios_<timestamp>/`:
+
+- `methods.csv`: the final table, one row per method;
+- `scenarios.csv`: energy per method, forest area and number of maps;
+- `crossover.csv`: the forest area at which two methods cost the same;
+- `report.json`: all of the above, plus inputs, area sources and notes.
+
+Tuning and training are one-off costs: the model trained in the study area is
+reused. Inference grows with the forest area and the number of maps. Forest
+areas for Romania (6 981.62 thousand ha) and the EU-27 (159 558.29 thousand ha)
+are 2020 values from the European Parliament fact sheet
+[The European Union and forests](https://www.europarl.europa.eu/factsheets/en/sheet/105/the-european-union-and-forests)
+(table "Basic data on EU forests", source Eurostat and DG AGRI).
+
+Results from `outputs/energy_scenarios_20261203_211540_878055` (system CPU+GPU
+energy, Apple M2 Max):
+
+| Method | F1 vs Hansen | F1 vs manual reference | One-off (tuning + training), Wh | Inference, Wh per km² of forest |
+|---|---|---|---|---|
+| Threshold | 0.504 | 0.355 | 0.0003 | 4.6e-8 |
+| Random Forest | 0.510 | 0.423 | 0.215 | 1.0e-4 |
+| U-Net | 0.758 | 0.529 | 0.498 | 6.2e-6 |
+
+Total energy for one map, in Wh:
+
+| Forest area | Threshold | Random Forest | U-Net |
+|---|---|---|---|
+| Study area (243 km²) | 0.0003 | 0.239 | 0.500 |
+| Romania (69 816 km²) | 0.004 | 7.27 | 0.93 |
+| EU-27 (1 595 583 km²) | 0.074 | 161 | 10.4 |
+
+With ten yearly maps from one trained model, Romania costs 0.033 Wh with the
+threshold, 70.8 Wh with RF and 4.8 Wh with U-Net.
+
+- The threshold is the cheapest method at every scale.
+- In the study area U-Net costs about twice as much as RF, because of its tuning.
+  But RF inference costs about 16 times more per km² than U-Net inference, so
+  above about 3 000 km² of forest per map U-Net costs less in total (4 800 km²
+  with the inference energy of the other measurement campaign).
+- Even for all forests of Romania, one map costs less than 10 Wh of computing
+  with any method.
+
+Limits of these numbers:
+
+- Building the Sentinel-2 composites in Google Earth Engine and downloading them
+  are not measured; over large areas they may cost more than the models.
+- Inference is assumed to grow in proportion to the forest area, on the same
+  hardware and settings (RF with `n_jobs=2` on the CPU, U-Net on the GPU).
+  The RF/U-Net crossover depends on this hardware.
+- Reusing the study-area model elsewhere is not tested; other regions may need
+  retraining, which would repeat the one-off cost.
+- National forest statistics use a different definition of forest than the
+  Hansen tree cover >= 30% mask of the study area.

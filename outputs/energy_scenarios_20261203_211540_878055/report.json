@@ -1,0 +1,325 @@
+{
+  "created": "2026-12-03T21:15:40",
+  "inputs": {
+    "outputs/comparison_fixedseed_20261201_192448_387691/comparison.csv": "56dda9477cbb69fded4a58081787da24e214d561876e68386301e38e2ba926cb",
+    "outputs/comparison_fixedseed_20261201_192448_387691/energy_by_phase.csv": "412f057e75db09b45088a68b6fb06cb7de6c13611deb00a4d3f8ff9b3c36ed7c",
+    "outputs/comparison_fixedseed_20261201_192448_387691/report.json": "d462a6982f4c5945ec6762a5828a5dc3565b377cd008ffc30c45c104d4ccca78",
+    "outputs/accuracy_assessment_20261203_204438_255994/summary.csv": "d3b1ed298270cdb689f255fd16efd8865097c02568140f5e844a47492c67805f",
+    "outputs/accuracy_assessment_20261203_204438_255994/summary_without_low.csv": "f041c3bccd8f6c6a296ebb556bd29a759a8b14e5301157a5dbfa60a530a297d6"
+  },
+  "forest_area_km2": {
+    "study_area": 243.1866,
+    "romania": 69816.2,
+    "eu27": 1595582.9000000001
+  },
+  "forest_area_sources": {
+    "study_area": "eligible forest pixels of the study area (comparison report.json, eligible_area_km2)",
+    "romania": "European Parliament, fact sheet 'The European Union and forests' (04-2026), table 'Basic data on EU forests (EU-27, 2020)', column 'Forests/Wooded land area (1 000 hectare, 2020)'; source Eurostat and DG AGRI. https://www.europarl.europa.eu/factsheets/en/sheet/105/the-european-union-and-forests",
+    "eu27": "European Parliament, fact sheet 'The European Union and forests' (04-2026), table 'Basic data on EU forests (EU-27, 2020)', column 'Forests/Wooded land area (1 000 hectare, 2020)'; source Eurostat and DG AGRI. https://www.europarl.europa.eu/factsheets/en/sheet/105/the-european-union-and-forests"
+  },
+  "methods": [
+    {
+      "method": "threshold",
+      "f1_hansen_test": 0.5041129102086761,
+      "f1_manual_reference": 0.35516029576800867,
+      "f1_manual_reference_without_low": 0.5171142418018623,
+      "tuning_wh": 0.00032133257416742207,
+      "training_wh": 0.0,
+      "one_off_wh": 0.00032133257416742207,
+      "inference_wh": 1.1250618984749338e-05,
+      "inference_wh_per_km2": 4.626331789970886e-08,
+      "inference_wh_per_km2_other_campaign": null,
+      "total_wh": 0.0003325831931521714,
+      "energy_protocol": "fixed_seed_42_energy_repeats",
+      "tuning_protocol": "fixed_seed_42_energy_repeats"
+    },
+    {
+      "method": "random_forest",
+      "f1_hansen_test": 0.5096524217757253,
+      "f1_manual_reference": 0.422882267141589,
+      "f1_manual_reference_without_low": 0.47835018548541514,
+      "tuning_wh": 0.17187383537032916,
+      "training_wh": 0.04291679095021955,
+      "one_off_wh": 0.2147906263205487,
+      "inference_wh": 0.024571296423665047,
+      "inference_wh_per_km2": 0.00010103885832387576,
+      "inference_wh_per_km2_other_campaign": 6.801312196962971e-05,
+      "total_wh": 0.23936192274421375,
+      "energy_protocol": "fixed_seed_42_energy_repeats",
+      "tuning_protocol": "fixed_seed_42_energy_repeats"
+    },
+    {
+      "method": "unet",
+      "f1_hansen_test": 0.7581949701912971,
+      "f1_manual_reference": 0.5288616441873482,
+      "f1_manual_reference_without_low": 0.6948928593266813,
+      "tuning_wh": 0.4662297148105552,
+      "training_wh": 0.031941955397361416,
+      "one_off_wh": 0.49817167020791664,
+      "inference_wh": 0.0015100442644785444,
+      "inference_wh_per_km2": 6.209405717578783e-06,
+      "inference_wh_per_km2_other_campaign": 8.463673366904625e-06,
+      "total_wh": 0.4996817144723952,
+      "energy_protocol": "fixed_seed_42_energy_repeats",
+      "tuning_protocol": "cumulative_four_trial_search"
+    }
+  ],
+  "scenarios": [
+    {
+      "area": "study_area",
+      "forest_area_km2": 243.1866,
+      "n_maps": 1,
+      "method": "threshold",
+      "one_off_wh": 0.00032133257416742207,
+      "inference_wh": 1.1250618984749338e-05,
+      "total_wh": 0.0003325831931521714,
+      "total_kwh": 3.325831931521714e-07,
+      "one_off_share": 0.966172015855288
+    },
+    {
+      "area": "study_area",
+      "forest_area_km2": 243.1866,
+      "n_maps": 1,
+      "method": "random_forest",
+      "one_off_wh": 0.2147906263205487,
+      "inference_wh": 0.024571296423665047,
+      "total_wh": 0.23936192274421375,
+      "total_kwh": 0.00023936192274421375,
+      "one_off_share": 0.8973466784442472
+    },
+    {
+      "area": "study_area",
+      "forest_area_km2": 243.1866,
+      "n_maps": 1,
+      "method": "unet",
+      "one_off_wh": 0.49817167020791664,
+      "inference_wh": 0.0015100442644785444,
+      "total_wh": 0.4996817144723952,
+      "total_kwh": 0.0004996817144723952,
+      "one_off_share": 0.9969779877455133
+    },
+    {
+      "area": "study_area",
+      "forest_area_km2": 243.1866,
+      "n_maps": 10,
+      "method": "threshold",
+      "one_off_wh": 0.00032133257416742207,
+      "inference_wh": 0.00011250618984749338,
+      "total_wh": 0.00043383876401491544,
+      "total_kwh": 4.3383876401491544e-07,
+      "one_off_share": 0.7406728047850851
+    },
+    {
+      "area": "study_area",
+      "forest_area_km2": 243.1866,
+      "n_maps": 10,
+      "method": "random_forest",
+      "one_off_wh": 0.2147906263205487,
+      "inference_wh": 0.24571296423665046,
+      "total_wh": 0.46050359055719914,
+      "total_kwh": 0.00046050359055719914,
+      "one_off_share": 0.4664255192031333
+    },
+    {
+      "area": "study_area",
+      "forest_area_km2": 243.1866,
+      "n_maps": 10,
+      "method": "unet",
+      "one_off_wh": 0.49817167020791664,
+      "inference_wh": 0.015100442644785444,
+      "total_wh": 0.5132721128527021,
+      "total_kwh": 0.0005132721128527022,
+      "one_off_share": 0.9705800446455991
+    },
+    {
+      "area": "romania",
+      "forest_area_km2": 69816.2,
+      "n_maps": 1,
+      "method": "threshold",
+      "one_off_wh": 0.00032133257416742207,
+      "inference_wh": 0.003229929055149654,
+      "total_wh": 0.003551261629317076,
+      "total_kwh": 3.551261629317076e-06,
+      "one_off_share": 0.09048406107696881
+    },
+    {
+      "area": "romania",
+      "forest_area_km2": 69816.2,
+      "n_maps": 1,
+      "method": "random_forest",
+      "one_off_wh": 0.2147906263205487,
+      "inference_wh": 7.054149140511375,
+      "total_wh": 7.268939766831924,
+      "total_kwh": 0.007268939766831924,
+      "one_off_share": 0.029549099760137715
+    },
+    {
+      "area": "romania",
+      "forest_area_km2": 69816.2,
+      "n_maps": 1,
+      "method": "unet",
+      "one_off_wh": 0.49817167020791664,
+      "inference_wh": 0.43351711145962385,
+      "total_wh": 0.9316887816675405,
+      "total_kwh": 0.0009316887816675406,
+      "one_off_share": 0.5346975084494275
+    },
+    {
+      "area": "romania",
+      "forest_area_km2": 69816.2,
+      "n_maps": 10,
+      "method": "threshold",
+      "one_off_wh": 0.00032133257416742207,
+      "inference_wh": 0.03229929055149654,
+      "total_wh": 0.03262062312566396,
+      "total_kwh": 3.262062312566396e-05,
+      "one_off_share": 0.009850595831034778
+    },
+    {
+      "area": "romania",
+      "forest_area_km2": 69816.2,
+      "n_maps": 10,
+      "method": "random_forest",
+      "one_off_wh": 0.2147906263205487,
+      "inference_wh": 70.54149140511375,
+      "total_wh": 70.7562820314343,
+      "total_kwh": 0.07075628203143429,
+      "one_off_share": 0.0030356403721880907
+    },
+    {
+      "area": "romania",
+      "forest_area_km2": 69816.2,
+      "n_maps": 10,
+      "method": "unet",
+      "one_off_wh": 0.49817167020791664,
+      "inference_wh": 4.335171114596238,
+      "total_wh": 4.833342784804155,
+      "total_kwh": 0.004833342784804155,
+      "one_off_share": 0.1030697991820794
+    },
+    {
+      "area": "eu27",
+      "forest_area_km2": 1595582.9000000001,
+      "n_maps": 1,
+      "method": "threshold",
+      "one_off_wh": 0.00032133257416742207,
+      "inference_wh": 0.07381695893803938,
+      "total_wh": 0.0741382915122068,
+      "total_kwh": 7.41382915122068e-05,
+      "one_off_share": 0.004334232251825158
+    },
+    {
+      "area": "eu27",
+      "forest_area_km2": 1595582.9000000001,
+      "n_maps": 1,
+      "method": "random_forest",
+      "one_off_wh": 0.2147906263205487,
+      "inference_wh": 161.21587457709884,
+      "total_wh": 161.43066520341938,
+      "total_kwh": 0.1614306652034194,
+      "one_off_share": 0.0013305441444467212
+    },
+    {
+      "area": "eu27",
+      "forest_area_km2": 1595582.9000000001,
+      "n_maps": 1,
+      "method": "unet",
+      "one_off_wh": 0.49817167020791664,
+      "inference_wh": 9.907621582130936,
+      "total_wh": 10.405793252338853,
+      "total_kwh": 0.010405793252338853,
+      "one_off_share": 0.047874453982251215
+    },
+    {
+      "area": "eu27",
+      "forest_area_km2": 1595582.9000000001,
+      "n_maps": 10,
+      "method": "threshold",
+      "one_off_wh": 0.00032133257416742207,
+      "inference_wh": 0.7381695893803939,
+      "total_wh": 0.7384909219545613,
+      "total_kwh": 0.0007384909219545614,
+      "one_off_share": 0.0004351205473412622
+    },
+    {
+      "area": "eu27",
+      "forest_area_km2": 1595582.9000000001,
+      "n_maps": 10,
+      "method": "random_forest",
+      "one_off_wh": 0.2147906263205487,
+      "inference_wh": 1612.1587457709884,
+      "total_wh": 1612.373536397309,
+      "total_kwh": 1.6123735363973088,
+      "one_off_share": 0.00013321393676584233
+    },
+    {
+      "area": "eu27",
+      "forest_area_km2": 1595582.9000000001,
+      "n_maps": 10,
+      "method": "unet",
+      "one_off_wh": 0.49817167020791664,
+      "inference_wh": 99.07621582130936,
+      "total_wh": 99.57438749151727,
+      "total_kwh": 0.09957438749151727,
+      "one_off_share": 0.005003010139031544
+    }
+  ],
+  "crossover": [
+    {
+      "inference_source": "main_campaign",
+      "method": "threshold",
+      "compared_with": "random_forest",
+      "crossover_forest_km2": null,
+      "cheaper_below": "threshold",
+      "cheaper_above": "threshold"
+    },
+    {
+      "inference_source": "main_campaign",
+      "method": "threshold",
+      "compared_with": "unet",
+      "crossover_forest_km2": null,
+      "cheaper_below": "threshold",
+      "cheaper_above": "threshold"
+    },
+    {
+      "inference_source": "main_campaign",
+      "method": "random_forest",
+      "compared_with": "unet",
+      "crossover_forest_km2": 2988.323101092651,
+      "cheaper_below": "random_forest",
+      "cheaper_above": "unet"
+    },
+    {
+      "inference_source": "other_campaign",
+      "method": "threshold",
+      "compared_with": "random_forest",
+      "crossover_forest_km2": null,
+      "cheaper_below": null,
+      "cheaper_above": null
+    },
+    {
+      "inference_source": "other_campaign",
+      "method": "threshold",
+      "compared_with": "unet",
+      "crossover_forest_km2": null,
+      "cheaper_below": null,
+      "cheaper_above": null
+    },
+    {
+      "inference_source": "other_campaign",
+      "method": "random_forest",
+      "compared_with": "unet",
+      "crossover_forest_km2": 4758.751769103702,
+      "cheaper_below": "random_forest",
+      "cheaper_above": "unet"
+    }
+  ],
+  "notes": [
+    "Energy is the system-wide CPU+GPU estimate of powermetrics on one laptop (Apple M2 Max, 32 GB), not wall-plug energy. Idle consumption is not subtracted; loading and saving files are excluded.",
+    "Building the Sentinel-2 composites in Google Earth Engine and downloading them are not measured and not included; over large areas they may cost more than the models.",
+    "Inference energy is assumed to grow in proportion to the forest area, on the same hardware and settings (RF with n_jobs=2 on the CPU, U-Net on the GPU through MPS).",
+    "Tuning and training are counted once: the model trained in the study area is reused elsewhere without retraining. How accurate it would be elsewhere is not tested.",
+    "Romania and EU-27 areas are forest areas in national statistics, whose definition of forest differs from the Hansen tree cover >= 30% mask used in the study area.",
+    "The inference energy of RF and U-Net differed by -33% and -27% between measurement sessions; crossover areas are given for both campaigns."
+  ]
+}

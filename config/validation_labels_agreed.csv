@@ -1,0 +1,5 @@
+point_id,label_david,label_adela,ref_label,confidence,loss_type,source,image_date,taken_from,notes
+V086,1,0,0,low,none,GEP 2019 + S2 composites,2019-09-16,Adela,"no high-res image after 2019, so confidence low"
+V157,0,1,0,low,none,GEP 2019 + S2 composites,2019-10-18,David,
+V184,0,1,1,high,harvest,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,Adela,
+V214,0,1,0,low,none,GEP 2019 + GEP 2025 + S2 composites,2025-07-26,David,forest at margin of deforestation

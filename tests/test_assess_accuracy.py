@@ -9,7 +9,7 @@ import rasterio
 from rasterio.transform import from_origin
 from sklearn.metrics import cohen_kappa_score
 
-from src.validation.assess_accuracy import (assess_map, assess_maps, build_reference, cohen_kappa,
+from src.validation.assess_accuracy import (HANSEN, assess_map, assess_maps, build_reference, cohen_kappa, evaluate,
                                             read_map, sha256, summarize)
 
 
@@ -114,6 +114,29 @@ class EstimateTests(unittest.TestCase):
         self.assertAlmostEqual(result["producers_accuracy"], 0.25)   # same as without the 9 point
         self.assertEqual(result["n_map_clearcut"], 4)
         self.assertEqual(result["n_agree"], 6)
+
+    def test_sensitivity_check_leaves_out_low_confidence_points(self):
+        reference = pd.DataFrame({
+            "row": [0] * 6 + [1] * 6, "col": list(range(6)) * 2,
+            "stratum": ["a"] * 6 + ["b"] * 6,
+            "ref_label": [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1],
+            "confidence": ["high"] * 5 + ["low"] + ["high"] * 5 + ["low"]})
+        good = np.array([[1, 1, 1, 1, 0, 0], [0, 0, 0, 0, 1, 0]])   # misses only the low point in b
+        weak = np.array([[1, 0, 0, 0, 0, 1], [0, 0, 0, 0, 0, 1]])   # finds only the low point in b
+        maps = [{"method": HANSEN, "seed": None, "values": good, "map_area_ha": 1.0},
+                {"method": "weak", "seed": 1, "values": weak, "map_area_ha": 1.0},
+                {"method": "good", "seed": 1, "values": good, "map_area_ha": 1.0}]
+        out = evaluate(reference, maps, {"a": 100, "b": 900}, n_boot=50)
+        self.assertEqual([r["n_points"] for r in out["all_points"]["results"]], [12, 12, 12])
+        self.assertEqual([r["n_points"] for r in out["without_low_confidence"]["results"]], [10, 10, 10])
+        self.assertEqual(out["all_points"]["f1_ranking"], ["good", "weak"])   # Hansen left out
+        self.assertEqual(out["without_low_confidence"]["f1_ranking"], ["good", "weak"])
+        # With all points, "good" misses the low-confidence clear-cut in b:
+        # (0.1*4/6 + 0.9*1/6) / (0.1*4/6 + 0.9*2/6) = 1.3 / 2.2. Without it, "good" is right everywhere.
+        self.assertAlmostEqual(out["all_points"]["results"][2]["producers_accuracy"], 1.3 / 2.2)
+        good_check = out["without_low_confidence"]["results"][2]
+        self.assertAlmostEqual(good_check["producers_accuracy"], 1.0)
+        self.assertAlmostEqual(good_check["users_accuracy"], 1.0)
 
     def test_summary_over_seeds(self):
         results = [{"method": "rf", "seed": s, "overall_accuracy": 0.9, "users_accuracy": 0.5,

@@ -140,6 +140,11 @@ The Hansen label raster is evaluated the same way, so the paper can also
 report how accurate the training labels are. Points labelled 9 ("cannot
 decide") are left out of the estimates, and their number is reported.
 
+As a sensitivity check, every estimate is repeated without the points whose
+reference label has confidence `low`. This is not part of the design (the points
+left out are not a random subset), so it does not replace the main estimates. It
+shows whether the ranking of the methods depends on the uncertain labels.
+
 ## 10. Limitations
 
 - Each point has one main annotator; agreement between the two annotators is

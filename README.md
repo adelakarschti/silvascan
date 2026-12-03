@@ -492,6 +492,8 @@ listed in `outputs/comparison_fixedseed_20261201_192448_387691/per_model.csv`
 
 - `per_map.csv`: one row per map, with standard errors and bootstrap 95% intervals;
 - `summary.csv`: mean, SD, min and max over the five seeds of RF and U-Net;
+- `per_map_without_low.csv`, `summary_without_low.csv`: the same two tables for
+  the sensitivity check described below;
 - `points.csv`: the reference label and the class of every map at each point;
 - `report.json`: all of the above, plus inputs, annotator agreement and notes.
 
@@ -503,7 +505,7 @@ stratum, so a stable point (about 2,567 pixels) weighs about 13 times more than 
 clear-cut point (about 202 pixels). Results describe the test blocks only. The
 Hansen label raster is evaluated as a map too.
 
-Results from `outputs/accuracy_assessment_20261203_160214_185698` (300 points,
+Results from `outputs/accuracy_assessment_20261203_203755_040852` (300 points,
 64 reference clear-cuts, no point labelled 9; annotators agree on 56 of 60
 double-labelled points, kappa 0.83):
 
@@ -524,3 +526,25 @@ Read these numbers with two caveats:
   producer's accuracy of every map.
 - Intervals are wide. For seed 42, F1 is 0.528 [0.382, 0.726] for U-Net and
   0.413 [0.291, 0.563] for RF, so the intervals of the two methods overlap.
+
+### Sensitivity check without low-confidence labels
+
+The script repeats every estimate without the 31 points whose reference label has
+confidence `low` (23 clear-cuts and 8 non-clear-cuts), which leaves 269 points
+and 41 clear-cuts. Leaving points out is not part of the sampling design, so
+these numbers do not replace the main ones. They show how much the conclusions
+depend on the uncertain labels.
+
+| Map | F1 mean, all points | F1 mean, without `low` | User's | Producer's |
+|---|---|---|---|---|
+| Hansen labels | 0.576 | 0.750 | 0.731 | 0.770 |
+| Threshold | 0.355 | 0.517 | 0.801 | 0.382 |
+| Random Forest | 0.423 | 0.478 (SD 0.031) | 0.319 | 0.959 |
+| U-Net | 0.529 | 0.695 (SD 0.055) | 0.723 | 0.674 |
+
+User's and producer's accuracy in this table are without `low` points. Without
+them, the estimated clear-cut area of the test blocks is 134 ± 55 ha.
+
+U-Net has the highest F1 in both cases. RF and the threshold change places: with
+all points RF is second, and without `low` points the threshold is second.
+Report the order of these two methods as uncertain.

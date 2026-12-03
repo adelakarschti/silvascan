@@ -22,11 +22,18 @@ What it does:
      in src/validation/olofsson.py: overall, user's and producer's accuracy with
      standard errors, F1 and IoU, stratified-bootstrap 95% intervals, and the
      clear-cut area of the test blocks with its standard error.
-  6. Writes outputs/accuracy_assessment_<timestamp>/:
-       per_map.csv   one row per map (method, seed)
-       summary.csv   mean, SD, min and max over the seeds of each method
-       points.csv    reference label and the class of every map at each point
-       report.json   all of the above, plus inputs, agreement and notes
+  6. Repeats every estimate without the points whose reference label has
+     confidence "low", as a sensitivity check: if the ranking of the methods is
+     the same, the conclusions do not depend on the uncertain labels. Leaving
+     points out is not part of the sampling design, so these numbers do not
+     replace the main ones.
+  7. Writes outputs/accuracy_assessment_<timestamp>/:
+       per_map.csv               one row per map (method, seed)
+       summary.csv               mean, SD, min and max over the seeds of each method
+       per_map_without_low.csv   the same two tables for the sensitivity check
+       summary_without_low.csv
+       points.csv                reference label and the class of every map at each point
+       report.json               all of the above, plus inputs, agreement and notes
 
 Points labelled 9 ("cannot decide") are left out of the estimates and counted.
 """
@@ -57,6 +64,7 @@ MAPS_CSV = ROOT_DIR / "outputs" / "comparison_fixedseed_20261201_192448_387691" 
 PIXEL_AREA_HA = 0.01        # 10 m x 10 m
 CANNOT_DECIDE = 9
 VALID_LABELS = (0, 1, CANNOT_DECIDE)
+LOW_CONFIDENCE = "low"
 HANSEN = "hansen_labels"
 METHOD_ORDER = (HANSEN, "threshold", "random_forest", "unet")
 METRICS = ("overall_accuracy", "users_accuracy", "producers_accuracy", "f1", "iou")
@@ -266,6 +274,24 @@ def summarize(results):
     return rows
 
 
+def ranking(summary, metric="f1_mean"):
+    """Methods from best to worst by a summary metric; the Hansen labels are left out."""
+    rows = [r for r in summary if r["method"] != HANSEN]
+    return [r["method"] for r in sorted(rows, key=lambda r: r[metric], reverse=True)]
+
+
+def evaluate(reference, maps, N_h, n_boot=2000, seed=42):
+    """Estimates on all points, and the same estimates without low-confidence points."""
+    subsets = {"all_points": reference,
+               "without_low_confidence": reference[reference["confidence"] != LOW_CONFIDENCE]}
+    out = {}
+    for name, subset in subsets.items():
+        results = assess_maps(subset, maps, N_h, n_boot, seed)
+        summary = summarize(results)
+        out[name] = {"results": results, "summary": summary, "f1_ranking": ranking(summary)}
+    return out
+
+
 # ---------------------------------------------------------------------------
 # 4. Run
 # ---------------------------------------------------------------------------
@@ -318,16 +344,19 @@ def run(maps_csv=MAPS_CSV, labels_path=LABELS_PATH, features_path=FEATURES_PATH,
                      "map_area_ha": float((values[frame] == 1).sum()) * PIXEL_AREA_HA,
                      "f1_vs_hansen_labels": float(entry["f1"])})
 
-    results = assess_maps(reference, maps, N_h, n_boot, seed)
-    summary = summarize(results)
+    evaluation = evaluate(reference, maps, N_h, n_boot, seed)
+    main_set, check = evaluation["all_points"], evaluation["without_low_confidence"]
+    results, summary = main_set["results"], main_set["summary"]
 
     points = reference.drop(columns=["row", "col"]).copy()
     points["used"] = points["ref_label"] != CANNOT_DECIDE
+    points["used_without_low"] = points["used"] & (points["confidence"] != LOW_CONFIDENCE)
     for m in maps:
         column = m["method"] if m["seed"] is None else f"{m['method']}_{m['seed']}"
         points[column] = m["values"][reference["row"].to_numpy(), reference["col"].to_numpy()]
 
     used = reference[reference["ref_label"] != CANNOT_DECIDE]
+    confident = used[used["confidence"] != LOW_CONFIDENCE]
     excluded = reference.loc[reference["ref_label"] == CANNOT_DECIDE, "point_id"].tolist()
     report = {
         "created": datetime.now().isoformat(timespec="seconds"),
@@ -357,6 +386,20 @@ def run(maps_csv=MAPS_CSV, labels_path=LABELS_PATH, features_path=FEATURES_PATH,
         "annotator_agreement": agreement,
         "results": results,
         "summary": summary,
+        "f1_ranking": main_set["f1_ranking"],
+        "sensitivity_without_low_confidence": {
+            "n_points_left_out": len(used) - len(confident),
+            "n_used": len(confident),
+            "n_clearcut": int((confident["ref_label"] == 1).sum()),
+            "n_not_clearcut": int((confident["ref_label"] == 0).sum()),
+            "n_used_by_stratum": {s: int((confident["stratum"] == s).sum()) for s in STRATA},
+            "clearcut_area_ha": check["results"][0]["area_ref_ha"],
+            "clearcut_area_ha_se": check["results"][0]["area_ref_ha_se"],
+            "f1_ranking": check["f1_ranking"],
+            "f1_ranking_unchanged": check["f1_ranking"] == main_set["f1_ranking"],
+            "results": check["results"],
+            "summary": check["summary"],
+        },
         "notes": [
             "Estimates describe the test blocks only (the sampling frame), not the whole study area.",
             "Strata come from the Hansen labels, so every map is evaluated on the same 300 points; "
@@ -367,6 +410,10 @@ def run(maps_csv=MAPS_CSV, labels_path=LABELS_PATH, features_path=FEATURES_PATH,
             "reference labels and the strata, so it is the same for every map.",
             "f1_vs_hansen_labels is the pixel-level F1 against the Hansen labels on the whole "
             "test split, copied from the maps CSV, for comparison.",
+            "sensitivity_without_low_confidence repeats every estimate without the points whose "
+            "final confidence is low. Leaving points out is not part of the sampling design, so "
+            "these numbers show how much the conclusions depend on uncertain labels; they do not "
+            "replace the main estimates.",
         ],
     }
 
@@ -375,10 +422,11 @@ def run(maps_csv=MAPS_CSV, labels_path=LABELS_PATH, features_path=FEATURES_PATH,
         output_dir = ROOT_DIR / "outputs" / f"accuracy_assessment_{stamp}"
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=False)
-    write_csv(output_dir / "per_map.csv",
-              [{**r, "confusion_proportions": json.dumps(_jsonable(r["confusion_proportions"]))}
-               for r in results], PER_MAP_COLUMNS)
-    write_csv(output_dir / "summary.csv", summary, list(summary[0]))
+    for suffix, part in (("", main_set), ("_without_low", check)):
+        write_csv(output_dir / f"per_map{suffix}.csv",
+                  [{**r, "confusion_proportions": json.dumps(_jsonable(r["confusion_proportions"]))}
+                   for r in part["results"]], PER_MAP_COLUMNS)
+        write_csv(output_dir / f"summary{suffix}.csv", part["summary"], list(part["summary"][0]))
     points.to_csv(output_dir / "points.csv", index=False, lineterminator="\n")
     (output_dir / "report.json").write_text(
         json.dumps(_jsonable(report), indent=2, allow_nan=False) + "\n", encoding="utf-8")
@@ -406,12 +454,17 @@ def main(argv=None):
         print(f"Annotators: {a['n_agree']}/{a['n_points']} agree, kappa {a['cohen_kappa']:.2f}.")
     print(f"Clear-cut area in the test blocks: {ref['clearcut_area_ha']:.0f} "
           f"+/- {1.96 * ref['clearcut_area_ha_se']:.0f} ha (95%).")
-    print(f"{'method':<15}{'seed':>5}  {'F1 [95% CI]':<22}{'UA':>7}{'PA':>7}{'OA':>7}")
-    for r in results:
+    check = report["sensitivity_without_low_confidence"]
+    print(f"Without low-confidence points: {check['n_used']} points ({check['n_clearcut']} clear-cut), "
+          f"area {check['clearcut_area_ha']:.0f} +/- {1.96 * check['clearcut_area_ha_se']:.0f} ha.")
+    print(f"{'method':<15}{'seed':>5}  {'F1 [95% CI]':<22}{'UA':>7}{'PA':>7}{'OA':>7}  {'F1 no low':>9}")
+    for r, c in zip(results, check["results"]):
         seed = "-" if r["seed"] is None else r["seed"]
         f1 = f"{r['f1']:.3f} [{r['f1_ci_low']:.3f}, {r['f1_ci_high']:.3f}]"
         print(f"{r['method']:<15}{seed:>5}  {f1:<22}{r['users_accuracy']:>7.3f}"
-              f"{r['producers_accuracy']:>7.3f}{r['overall_accuracy']:>7.3f}")
+              f"{r['producers_accuracy']:>7.3f}{r['overall_accuracy']:>7.3f}  {c['f1']:>9.3f}")
+    print(f"Ranking by mean F1: {' > '.join(report['f1_ranking'])}; without low-confidence points: "
+          f"{' > '.join(check['f1_ranking'])}.")
     print(f"Saved to {_relative(output_dir)}")
 
 

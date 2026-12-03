@@ -1,0 +1,31 @@
+{
+  "diagnostic_only": true,
+  "workload": "60s NumPy CPU matrix multiplication",
+  "iterations": 156281,
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "configuration": {
+    "gpu_ids": null,
+    "measure_power_secs": 1,
+    "tracking_mode": "machine",
+    "force_cpu_power": null,
+    "force_ram_power": null,
+    "force_mode_cpu_load": false,
+    "rapl_include_dram": false,
+    "cpu_count": 12,
+    "cpu_physical_count": 1,
+    "ram_total_size": 32.0,
+    "gpu_count": 0,
+    "gpu_model": "",
+    "cpu_model": "Apple M2 Max"
+  },
+  "hardware": [
+    {
+      "class": "RAM",
+      "mode": "unknown"
+    },
+    {
+      "class": "CPU",
+      "mode": "cpu_load"
+    }
+  ]
+}

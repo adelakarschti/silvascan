@@ -1,0 +1,34 @@
+{
+  "diagnostic_only": true,
+  "scope": "System-wide CPU/GPU power estimates from macOS; not process-isolated; excludes RAM and other components.",
+  "torch_version": "2.15.0",
+  "phases": [
+    {
+      "phase": "idle",
+      "samples": 5,
+      "duration_s": 5.07923,
+      "cpu_mean_w": 0.3036276443476669,
+      "cpu_energy_wh": 0.00042838740000000004,
+      "gpu_mean_w": 0.05325716299517841,
+      "gpu_energy_wh": 7.514038333333334e-05
+    },
+    {
+      "phase": "mps_load",
+      "samples": 20,
+      "duration_s": 20.19357,
+      "cpu_mean_w": 0.4463218673072666,
+      "cpu_energy_wh": 0.002503564408333333,
+      "gpu_mean_w": 25.07449639464443,
+      "gpu_energy_wh": 0.1406509994888889
+    },
+    {
+      "phase": "recovery",
+      "samples": 5,
+      "duration_s": 5.08086,
+      "cpu_mean_w": 0.17751977617962314,
+      "cpu_energy_wh": 0.00025054253611111115,
+      "gpu_mean_w": 0.01456321370791559,
+      "gpu_energy_wh": 2.0553791666666668e-05
+    }
+  ]
+}

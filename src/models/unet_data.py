@@ -12,6 +12,7 @@ import torch
 from torch.utils.data import Dataset
 
 from .common import BAND_NAMES, BLOCK, IGNORE, ROOT, SPLIT_CSV
+from src.data.augment import random_flip_rotate
 
 
 def normalize_patch(values, mean, std):
@@ -37,15 +38,18 @@ def normalize_patch(values, mean, std):
 
 
 class UNetPatchDataset(Dataset):
-    """Return image, binary target and loss mask; no augmentation or training.
+    """Return image, binary target and loss mask; optional train-only augmentation.
 
     Both Dice and BCE in MaskedDiceBCELoss use valid_mask. Replacing
     ignored targets with zero alone does not exclude them from the loss.
     """
 
-    def __init__(self, split, patch_dir=None):
+    def __init__(self, split, patch_dir=None, *, augment=False, preload=False):
         if split not in ('train', 'val'):
             raise ValueError('This training dataset supports train and val only.')
+        if augment and split != 'train':
+            raise ValueError('Augmentation is allowed only for train.')
+        self.augment = augment
         patch_dir = Path(patch_dir or ROOT / 'data/processed/patches_p128_s36')
         params = json.loads((patch_dir / 'params.json').read_text())
         if params.get('format_version') != 2 or params.get('missing_values') != 'nan':
@@ -53,8 +57,9 @@ class UNetPatchDataset(Dataset):
                 'Legacy patches replaced missing values with zero. '
                 'Regenerate them with: python src/data/make_patches.py'
             )
-        self.features = np.load(patch_dir / f'X_{split}.npy', mmap_mode='r')
-        self.labels = np.load(patch_dir / f'y_{split}.npy', mmap_mode='r')
+        mmap_mode = None if preload else 'r'
+        self.features = np.load(patch_dir / f'X_{split}.npy', mmap_mode=mmap_mode)
+        self.labels = np.load(patch_dir / f'y_{split}.npy', mmap_mode=mmap_mode)
         self.meta = pd.read_csv(patch_dir / f'meta_{split}.csv')
         stats = json.loads((patch_dir / 'norm_stats.json').read_text())
         if stats['bands'] != BAND_NAMES:
@@ -84,8 +89,9 @@ class UNetPatchDataset(Dataset):
             raise ValueError('Unexpected label code.')
         valid = np.isin(labels, [0, 1]) & feature_valid
         target = np.where(valid, labels, 0).astype(np.float32)
-        return {
+        sample = {
             'image': torch.from_numpy(image),
             'target': torch.from_numpy(target[None]),
             'valid_mask': torch.from_numpy(valid[None]),
         }
+        return random_flip_rotate(sample) if self.augment else sample

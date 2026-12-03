@@ -86,7 +86,8 @@ predictions:
   methods: [threshold, random_forest, unet]
 
 energy:
-  tool: codecarbon
+  tool: powermetrics # selected for the current measurement campaign; legacy CodeCarbon remains optional
+  scope: system_cpu_gpu # separate components; excludes RAM/other components, no baseline subtraction
   phases: [training, tuning, inference] # report separately
   repeats: 5 # runs per method, report mean and spread
-  reference_machine: TODO # fill in once decided (same machine for all methods)
+  reference_machine: "Adela's laptop, Apple M2 Max, 32 GB RAM" # same machine for all methods

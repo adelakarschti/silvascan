@@ -4,6 +4,7 @@ Run from the project root: python -m src.models.threshold
 """
 import argparse
 import json
+from time import perf_counter
 
 import numpy as np
 from sklearn.metrics import precision_recall_curve
@@ -51,14 +52,30 @@ def main():
     train = valid & (split == SPLIT_CODES["train"])
     dnbr = X[:, :, BAND_NAMES.index("dNBR")]
 
-    with track_phase(args, "threshold", "tuning", 42):
-        threshold, train_f1 = choose_threshold(dnbr[train], y[train])
+    batch_seconds = args.energy_batch_seconds if args.measure_energy and args.energy_backend == 'powermetrics' else 0
+
+    def run_batch(phase, operation):
+        with track_phase(args, 'threshold', phase, 42) as measurement:
+            start = perf_counter()
+            executions = 0
+            while True:
+                result = operation()
+                executions += 1
+                if perf_counter() - start >= batch_seconds:
+                    break
+            if args.measure_energy and args.energy_backend == 'powermetrics':
+                measurement.executions = executions
+        return result
+
+    threshold, train_f1 = run_batch('tuning', lambda: choose_threshold(dnbr[train], y[train]))
 
     # Run inference on all eligible pixels, including those outside train blocks.
     # Labels are used here only to define the eligibility mask.
-    with track_phase(args, "threshold", "inference", 42):
+    def infer():
         prediction = np.full(y.shape, IGNORE, dtype="uint8")
         prediction[valid] = (dnbr[valid] >= threshold).astype("uint8")
+        return prediction
+    prediction = run_batch('inference', infer)
     prediction_path = args.output_dir / "predictions/pred_threshold_42.tif"
     save_prediction(prediction, profile, prediction_path)
 
@@ -78,6 +95,8 @@ def main():
         "validation": evaluate_pixels(y[split == SPLIT_CODES["val"]], prediction[split == SPLIT_CODES["val"]]),
         "metrics_source": "src.validation.metrics",
         "energy_tracking_requested": args.measure_energy,
+        "energy_backend": args.energy_backend if args.measure_energy else None,
+        "energy_batch_seconds": batch_seconds,
         "machine_label": args.machine_label, "repeat": args.repeat,
         "energy_phases": ["tuning", "inference"],
         "energy_note": "Threshold fitting is tuning; no separate training phase. I/O excluded.",

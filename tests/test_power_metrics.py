@@ -40,10 +40,16 @@ class PowerTests(unittest.TestCase):
 
     def test_sampler_lifecycle_and_output_without_admin(self):
         real_popen = subprocess.Popen
+        # Report actual elapsed time, as powermetrics does. Include delayed
+        # wakeups so coverage cannot depend on sleep returning in exactly 100ms.
         child_code = '''import time
+previous = time.monotonic()
 for i in range(100):
- time.sleep(.1)
- print('*** Sampled system activity (100ms elapsed) ***', flush=True)
+ time.sleep(.1 + .03 * (i % 2))
+ now = time.monotonic()
+ elapsed_ms = (now - previous) * 1000
+ previous = now
+ print(f'*** Sampled system activity ({elapsed_ms:.6f}ms elapsed) ***', flush=True)
  print('CPU Power: 1000 mW', flush=True)
  print('GPU Power: 2000 mW', flush=True)
 '''

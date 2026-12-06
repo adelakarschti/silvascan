@@ -76,7 +76,7 @@ rules:
   - "Threshold (dNBR) is chosen on train blocks only."
   - "Hyperparameters (Random Forest, U-Net) are compared on val blocks."
   - "Test blocks are used once, for the final evaluation."
-  - "Manual validation points are drawn from test (and val) blocks."
+  - "Manual validation points are drawn from test blocks only (docs/sampling_design.md)."
   - "U-Net patches are cut inside one block, never across two blocks."
   - "Pixels with label 255 are excluded from training and from every metric."
 

@@ -211,7 +211,12 @@ zero only after normalization in the P2 loader.
 
 Notes:
 
-- Class balancing and augmentation (flips, 90-degree rotations, train only) are applied at training time.
+- There is no class balancing: every train patch is used once per epoch, in shuffled order, so
+  clear-cuts stay a small share of the labelled pixels (3.3% in the train patches; "262 with clear-cut"
+  counts patches with at least one clear-cut pixel). The loss, 0.5 binary cross-entropy + 0.5 soft Dice
+  on the clear-cut class, keeps the rare class from being ignored (`src/models/unet_loss.py`).
+  The Random Forest, in contrast, is trained on a balanced sample (equal pixels of both classes).
+- Augmentation (flips, 90-degree rotations) is applied to train patches only, at training time.
 - There are no test patches. The test set is evaluated by sliding-window prediction over the test blocks,
   stitched back together, with pixel-level F1.
 

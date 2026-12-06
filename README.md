@@ -1,13 +1,141 @@
 # SilvaScan
 
-Comparing accuracy and energy consumption for clear-cut detection
-(dNBR threshold vs Random Forest vs U-Net) in a small area of the Romanian Carpathians, using Sentinel-2.
+**How much energy does a better clear-cut map cost? Threshold, Random Forest and
+U-Net on Sentinel-2 data from the Romanian Carpathians**
 
-Research question: _how much energy does a better detection cost?_
+Code, data description and results for the SilvaScan paper
+(Satellite Data Processing Masterclass 2026, Ideathon, Scientific Research track).
+Team: Anastasia Hutanu, David Hora, Adela Karschti (Babeș-Bolyai University, Computer Science).
 
-## Team
+We map clear-cuts between summer 2019 and summer 2024 in a ~20 x 20 km area of the
+Romanian Carpathians with three methods of increasing complexity: a dNBR threshold,
+a Random Forest (RF) and a U-Net. All three are trained on Hansen Global Forest
+Change labels, checked against 300 manually labelled points, and the CPU and GPU
+energy of every step (tuning, training, inference) is measured on one laptop.
 
-Anastasia Hutanu, David Hora, Adela Karschti (UBB CS)
+## Main results
+
+| Method | F1 vs manual reference (300 points) | One-off energy (tuning + training), Wh | Inference, Wh per km² of forest |
+|---|---|---|---|
+| Threshold (dNBR) | 0.355 | 0.0003 | 4.6e-8 |
+| Random Forest | 0.423 | 0.215 | 1.0e-4 |
+| U-Net | 0.529 | 0.498 | 6.2e-6 |
+
+RF and U-Net: mean of five seeds. Energy: system CPU + GPU energy measured with
+macOS `powermetrics` on an Apple M2 Max.
+
+- U-Net is more accurate than the threshold: paired F1 difference +0.17
+  (95% bootstrap interval +0.09 to +0.28). With 300 points the differences
+  RF - threshold and U-Net - RF are not significant.
+- The Hansen labels themselves reach F1 0.58 against the manual reference.
+- The threshold is the cheapest method at every scale. U-Net costs about twice as
+  much as RF in the study area (its tuning), but its inference is about 16 times
+  cheaper per km², so above about 3 000 km² of forest per map U-Net costs less in total.
+
+Details: [Accuracy against the manual reference](#accuracy-against-the-manual-reference)
+and [Energy table and scenarios](#energy-table-and-scenarios-p3-09).
+
+## Data sources
+
+| Data | Source | Used for |
+|---|---|---|
+| Sentinel-2 L2A | `COPERNICUS/S2_SR_HARMONIZED` in Google Earth Engine, masked with Cloud Score+ (`GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED`) | 17 feature bands, summer 2019 and summer 2024 |
+| Hansen Global Forest Change v1.12 | `UMD/hansen/global_forest_change_2024_v1_12` in Google Earth Engine | training labels (loss 2020-2024) |
+| Manual reference | 300 stratified points split between two annotators (60 labelled by both), on dated high-resolution imagery (Google Earth Pro, Esri World Imagery Wayback, ANCPI orthophotos), see `docs/labeling_protocol.md` | accuracy assessment |
+| Country outlines | Natural Earth 1:50m admin-0 countries, v5.1.1 (`data/aoi/countries_ne50m.geojson`) | locator map in Figure 1 |
+| Forest area of Romania and the EU-27 | European Parliament fact sheet [The European Union and forests](https://www.europarl.europa.eu/factsheets/en/sheet/105/the-european-union-and-forests) (2020, Eurostat) | energy scenarios |
+
+The two rasters are exported by `earth_engine/silvascan_export.js` (run in the
+Earth Engine Code Editor). They are too large for git; download them from the
+[project Drive folder](https://drive.google.com/drive/folders/1JjetIHvXB9cnrASRDTAsK4-a1Pq_ajMS?usp=sharing)
+and place them at:
+
+```
+data/raw/silvascan_features_2019_2024.tif        17 bands, float32
+data/labels/silvascan_label_2020_2024_min05ha.tif 0 stable forest, 1 clear-cut, 255 ignored
+```
+
+The 11 prediction maps used in the paper (`*.tif`) and the trained models
+(`*.joblib`, `*.pt`) are not in git either. Their paths are listed in
+`outputs/comparison_fixedseed_20261201_192448_387691/per_model.csv`;
+`assess_accuracy` checks their SHA-256 before using them.
+
+## Setup
+
+Python 3.13. From the repository root:
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python src/data/verify_rasters.py      # checks the two rasters against config/contract.yaml
+.venv/bin/python -m unittest discover -s tests   # unit tests
+```
+
+`earthengine authenticate` is needed only to export the rasters again.
+The energy runs need macOS on Apple silicon: `powermetrics` runs through `sudo`,
+so start them from a Terminal after `sudo -v`.
+
+## Reproduce the paper
+
+These commands need only the two rasters and the prediction maps. Each writes a
+new folder; the folder used in the paper is the one in the last column, already in git.
+
+| Paper item | Command | Result in the paper |
+|---|---|---|
+| Figure 1, study area | `.venv/bin/python -m src.figures.study_area` | `paper/figures/fig_study_area.pdf` |
+| Figure 2, before/after example | `.venv/bin/python -m src.figures.before_after` | `paper/figures/fig_before_after.pdf` |
+| Energy per phase, F1 vs Hansen labels (test blocks) | `.venv/bin/python scripts/update_unet_energy_comparison.py` | `outputs/comparison_fixedseed_20261201_192448_387691/` |
+| Accuracy vs manual reference, paired F1 differences | `.venv/bin/python -m src.validation.assess_accuracy` | `outputs/accuracy_assessment_20261203_204438_255994/` |
+| Energy table and area scenarios | `.venv/bin/python -m src.validation.energy_scenarios` | `outputs/energy_scenarios_20261203_211540_878055/` |
+
+## Full pipeline
+
+How the results above were produced, in order. Each step is described in detail
+further down.
+
+1. **Rasters:** run `earth_engine/silvascan_export.js` in Earth Engine, download
+   the two GeoTIFFs, check them with `src/data/verify_rasters.py`.
+2. **Split:** `src/data/make_split.py` assigns 2 x 2 km blocks to train / val / test
+   (`config/split_blocks.csv`).
+3. **U-Net patches:** `src/data/make_patches.py`.
+4. **Threshold and RF (seed 42), five energy repeats:**
+   `scripts/measure_simple_models.py --method threshold`, then `--method random_forest`.
+5. **RF seeds 43-46:** `python -m src.models.final_rf --measure-energy`.
+6. **U-Net tuning, four trials on the validation blocks:**
+   `python -m src.models.tune_unet` (5 or 15 epochs, learning rate 0.001 or 0.0003,
+   16 or 32 base channels; folders `outputs/unet_tuning_trial0{1,2,3,4}_seed42`).
+7. **Final U-Net, seeds 42-46, and five energy repeats of seed 42:**
+   `python -m src.models.final_unet --device mps --measure-energy`, and the same with
+   `--seeds 42 --energy-repeats 5`.
+8. **Test evaluation against the Hansen labels and energy comparison:**
+   `scripts/evaluate_final_test.py`, `scripts/compare_results.py`,
+   `scripts/update_rf_seed_comparison.py`, `scripts/update_unet_energy_comparison.py`.
+   These scripts read frozen output folders named inside them.
+9. **Manual reference:** `python -m src.validation.sample_points` draws the 300
+   stratified points (`docs/sampling_design.md`); two annotators label them
+   (`docs/labeling_protocol.md`, `config/validation_labels_*.csv`).
+10. **Accuracy, energy scenarios and figures:** the commands in
+    [Reproduce the paper](#reproduce-the-paper).
+
+## Repository structure
+
+```
+config/          grid contract, block split, validation points, strata and labels
+data/aoi/        study-area polygon, country outlines for Figure 1
+data/raw/        Sentinel-2 feature raster (not in git)
+data/labels/     Hansen label raster (not in git)
+data/processed/  U-Net patches (not in git)
+docs/            sampling design and labelling protocol of the manual reference
+earth_engine/    Earth Engine export script
+paper/figures/   figures of the paper (PDF and PNG)
+scripts/         energy measurement runs and the test / energy comparison
+src/data/        raster check, block split, patches, augmentation
+src/models/      threshold, Random Forest, U-Net (training, tuning, final runs)
+src/validation/  metrics, energy measurement, point sampling, accuracy assessment, scenarios
+src/figures/     scripts for the paper figures
+tests/           unit tests
+outputs/         reports, metrics and energy logs of every run (maps and models not in git)
+```
 
 ## Study area
 
@@ -76,33 +204,24 @@ Notes:
 - There are no test patches. The test set is evaluated by sliding-window prediction over the test blocks,
   stitched back together, with pixel-level F1.
 
-## Repository structure
-
-```
-config/          shared contract (contract.yaml) and block split (split_blocks.csv / .geojson)
-data/aoi/        study-area polygon
-data/labels/     label raster (not in git)
-data/raw/        Sentinel-2 feature raster (not in git)
-data/processed/  patches (not in git)
-earth_engine/    Google Earth Engine export script
-src/data/        data scripts (verify_rasters.py, make_split.py, make_patches.py)
-outputs/         predictions and results
-```
-
-## Setup
+## Paper figures
 
 ```bash
-pip install -r requirements.txt
-earthengine authenticate
+.venv/bin/python -m src.figures.study_area
+.venv/bin/python -m src.figures.before_after
 ```
 
-Rasters are exported from Google Earth Engine (`earth_engine/silvascan_export.js`) to Google Drive.
-Run `python src/data/verify_rasters.py` after downloading to check that features and labels share the same grid.
+Both write a PDF (for LaTeX) and a 300 dpi PNG to `paper/figures/`.
 
-## Data
-
-Large files are not stored in git.
-Drive link: https://drive.google.com/drive/folders/1JjetIHvXB9cnrASRDTAsK4-a1Pq_ajMS?usp=sharing
+- `fig_study_area`: (a) Sentinel-2 true colour, summer 2024, with a locator map
+  of Romania and the window of the before/after figure; (b) the label map
+  (stable forest, clear-cut 2020-2024, excluded), the train / val / test blocks
+  and the 300 validation points.
+- `fig_before_after`: one 1.5 x 1.5 km window of the test blocks: Sentinel-2 in
+  summer 2019 and 2024, the Hansen labels, and the threshold, RF and U-Net maps
+  (seed 42). The window is not picked by eye: it is the 150 x 150 px window fully
+  inside the test blocks with the most Hansen clear-cut pixels, so it shows an
+  easy case, not typical errors.
 
 ## P2 models integrated with P3 validation
 

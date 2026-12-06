@@ -21,8 +21,9 @@ energy of every step (tuning, training, inference) is measured on one laptop.
 | Random Forest | 0.423 | 0.215 | 1.0e-4 |
 | U-Net | 0.529 | 0.498 | 6.2e-6 |
 
-RF and U-Net: mean of five seeds. Energy: system CPU + GPU energy measured with
-macOS `powermetrics` on an Apple M2 Max.
+F1 of RF and U-Net: mean of five seeds. Energy: system CPU + GPU energy measured
+with macOS `powermetrics` on an Apple M2 Max, in repeated runs with seed 42 (see
+[Energy comparison](#energy-comparison-including-model-selection)).
 
 - U-Net is more accurate than the threshold: paired F1 difference +0.17
   (95% bootstrap interval +0.09 to +0.28). With 300 points the differences
@@ -157,22 +158,23 @@ The full grid definition is in `config/contract.yaml`.
 
 ## Data and labels
 
-| Item               | Definition                                                                                         |
-| ------------------ | -------------------------------------------------------------------------------------------------- |
-| Imagery            | Sentinel-2 L2A (harmonized), summer median composites (1 Jun - 15 Sep), Cloud Score+ cloud masking |
-| "Before" / "after" | Summer 2019 / summer 2024                                                                          |
-| Features           | 17 bands: B2, B3, B4, B8, B11, B12, NBR, NDVI (before), the same 8 (after), dNBR                   |
-| Labels             | Hansen Global Forest Change v1.12, loss years 2020-2024, tree cover 2000 >= 30%                    |
-| Clear-cut          | 8-connected loss patch >= 0.5 ha (counted on the native Hansen grid)                               |
-| Label codes        | `0` stable forest, `1` clear-cut, `255` ignored (outside AOI, non-forest, old loss, small patches) |
+| Item               | Definition                                                                                                         |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| Imagery            | Sentinel-2 L2A (harmonized), summer median composites (1 Jun - 15 Sep), Cloud Score+ cloud masking (cs_cdf >= 0.6) |
+| "Before" / "after" | Summer 2019 / summer 2024                                                                                          |
+| Features           | 17 bands: B2, B3, B4, B8, B11, B12, NBR, NDVI (before), the same 8 (after), dNBR                                   |
+| Labels             | Hansen Global Forest Change v1.12, loss years 2020-2024, tree cover 2000 >= 30%                                    |
+| Clear-cut          | 8-connected loss patch >= 0.5 ha (counted on the native Hansen grid)                                               |
+| Label codes        | `0` stable forest, `1` clear-cut, `255` ignored (outside AOI, non-forest, old loss, small patches)                 |
 
 Clear-cuts are rare (~3% of labelled pixels), so F1 is used instead of accuracy.
 
 ## Train / validation / test split
 
 The area is divided into 200 x 200 px blocks (2 x 2 km). Whole blocks are assigned to
-train / val / test (60 / 20 / 20, seed 42, stratified by clear-cut count).
-The assignment is stored in `config/split_blocks.csv`
+train / val / test (60 / 20 / 20, seed 42, stratified by clear-cut count). Only full
+blocks with at least 20% labelled pixels (0 or 1) are assigned: 95 blocks, of which
+57 train, 18 val and 20 test. The assignment is stored in `config/split_blocks.csv`
 (`config/split_blocks.geojson` can be opened in QGIS).
 
 Rules:
@@ -254,7 +256,8 @@ coverage. The threshold search retains its efficient precision-recall sweep;
 the selected threshold's reported F1 and all validation metrics use P3's functions.
 Undefined metrics follow P3's `NaN` convention. Neither script evaluates test.
 
-Energy tracking is optional and delegates to P3's unchanged `energy.py`:
+Energy tracking is optional. With the default `--energy-backend codecarbon` it uses
+the legacy CodeCarbon wrapper `src/validation/energy.py`:
 
 ```bash
 python -m src.models.threshold --measure-energy --machine-label reference-machine --repeat 1 --output-dir outputs/energy_runs/repeat_1
@@ -274,7 +277,7 @@ Measured boundaries:
   the selected configuration on the same train sample), and inference.
 - Data loading/preparation, RF's threshold comparison, and file export are outside
   these measurement blocks. Trackers never overlap. The final RF fit does not add
-  validation samples. Confirm these measurement boundaries with P3 before formal runs.
+  validation samples. The powermetrics campaign below uses the same boundaries.
 
 The energy CSV is written under the selected output directory as
 `energy/energy_log.csv`. A JSON field indicating tracking was requested is not proof
@@ -348,7 +351,8 @@ with `python src/data/make_patches.py` rather than reusing the old patch arrays.
 
 Normalization uses `(raw - train_mean) / train_std`. The existing statistics are
 in raw units, so do not independently divide features by 10000 first. The same
-normalization helper must also be used for future U-Net inference windows.
+helper, `normalize_patch`, normalizes the inference windows in `train_unet.py`
+and `final_unet.py`.
 This module does not train a model or measure energy.
 
 
@@ -369,8 +373,8 @@ Both exclude the loader's invalid mask and raw target 255. Missing features must
 already be replaced with zero after normalization by the loader. Do not apply
 sigmoid before passing logits to the loss. For inference, use `logits.sigmoid()`.
 This soft training objective is separate from P3's binary evaluation metrics.
-An entirely ignored batch returns differentiable zero; a future training loop
-must skip its optimizer step to avoid momentum/weight-decay updates.
+An entirely ignored batch returns differentiable zero; `train_one_epoch` skips the
+optimizer step for such a batch, so momentum and weight decay do not change the weights.
 
 ```python
 from src.models.unet import UNet

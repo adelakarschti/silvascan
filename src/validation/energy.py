@@ -1,24 +1,26 @@
 """
 energy.py  (SilvaScan, task P3-04)
 
-Wrapper subtire peste CodeCarbon. Foloseste-l asa:
+Thin wrapper around CodeCarbon (the legacy energy backend; the paper's energy
+figures come from macOS powermetrics, see src/validation/power_metrics.py).
+Use it like this:
 
-    from energy import energy
+    from src.validation.energy import energy
 
     with energy("rf_train", method="random_forest", phase="training", seed=42, repeat=1):
         rf.fit(X_train, y_train)
 
-La iesirea din blocul `with`, o linie e adaugata in outputs/energy/energy_log.csv
-(energie in kWh, durata, hardware detectat). Daca blocul da eroare, linia se scrie
-oricum (cu status=error), iar eroarea se propaga mai departe.
+When the `with` block ends, one row is appended to outputs/energy/energy_log.csv
+(energy in kWh, duration, detected hardware). If the block raises an error, the row
+is still written (with status=error) and the error is raised again.
 
 Contract (contract.yaml):
-  - phases:  training | tuning | inference  (raportate separat)
+  - phases:  training | tuning | inference  (reported separately)
   - methods: threshold | random_forest | unet
-  - repeats: 5 rulari per metoda -> medie si dispersie
-  - toate metodele pe ACEEASI masina de referinta (machine_label)
+  - repeats: 5 runs per method -> mean and spread
+  - all methods on the SAME reference machine (machine_label)
 
-Idle: pentru a vedea consumul de baza al masinii, masoara si "nimic":
+Idle: to see the baseline consumption of the machine, also measure "nothing":
     with energy("idle", phase="idle"):
         time.sleep(60)
 """
@@ -48,7 +50,7 @@ FIELDS = [
 
 
 def _get(data, attr):
-    """Citeste un camp din rezultatul CodeCarbon, tolerant la diferente de versiune."""
+    """Reads one field of the CodeCarbon result, tolerant of version differences."""
     return getattr(data, attr, "") if data is not None else ""
 
 
@@ -56,26 +58,26 @@ def _get(data, attr):
 def energy(name, method=None, phase=None, seed=None, repeat=None,
            machine_label=None, out_csv=ENERGY_CSV, measure_power_secs=1):
     """
-    Masoara energia consumata de codul din interiorul blocului `with`.
+    Measures the energy used by the code inside the `with` block.
 
-    name           : eticheta libera a masuratorii (ex. "rf_train")
+    name           : free label of the measurement (e.g. "rf_train")
     method         : threshold | random_forest | unet
     phase          : training | tuning | inference | idle
-    seed, repeat   : pentru cele 5 repetari din contract
-    machine_label  : numele masinii de referinta; implicit variabila de mediu SILVASCAN_MACHINE
-    measure_power_secs : cat de des citeste puterea (1 s; valoarea implicita CodeCarbon e 15 s,
-                         prea rara pentru pasi de cateva secunde, cum e pragul dNBR)
+    seed, repeat   : for the 5 repeats of the contract
+    machine_label  : name of the reference machine; defaults to the SILVASCAN_MACHINE environment variable
+    measure_power_secs : how often power is read (1 s; the CodeCarbon default of 15 s is
+                         too coarse for steps of a few seconds, such as the dNBR threshold)
     """
     if phase not in VALID_PHASES:
-        raise ValueError(f"phase trebuie sa fie una din {sorted(VALID_PHASES)}, nu {phase!r}")
+        raise ValueError(f"phase must be one of {sorted(VALID_PHASES)}, not {phase!r}")
     if method not in VALID_METHODS:
-        raise ValueError(f"method trebuie sa fie una din {sorted(m for m in VALID_METHODS if m)}, nu {method!r}")
+        raise ValueError(f"method must be one of {sorted(m for m in VALID_METHODS if m)}, not {method!r}")
 
     machine_label = machine_label or os.environ.get("SILVASCAN_MACHINE", "UNSET")
     out_csv = Path(out_csv)
     out_csv.parent.mkdir(parents=True, exist_ok=True)
 
-    # fisierul brut CodeCarbon il punem in tmp: nu vrem sa umplem repo-ul cu emissions.csv
+    # the raw CodeCarbon file goes to a temporary folder, so the repository does not fill up with emissions.csv
     tmp_dir = tempfile.mkdtemp(prefix="codecarbon_")
     tracker = EmissionsTracker(
         project_name=name,

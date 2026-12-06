@@ -49,7 +49,7 @@ bands:
   - NDVI_post
   - dNBR
 band_notes:
-  reflectance_bands: "B2..B12 are surface reflectance x 10000; divide by 10000 before training (especially U-Net)"
+  reflectance_bands: "B2..B12 are surface reflectance x 10000. RF divides them by 10000; U-Net standardizes all 17 bands with train-block mean/std (norm_stats.json)"
   index_bands: "NBR, NDVI, dNBR are roughly in [-1, 1]"
   dnbr: "NBR_pre - NBR_post (high value = vegetation lost)"
 
@@ -81,7 +81,7 @@ rules:
   - "Pixels with label 255 are excluded from training and from every metric."
 
 predictions:
-  path: outputs/predictions/pred_{method}_{seed}.tif
+  path: outputs/<run folder>/.../pred_{method}_{seed}.tif # the paper's 11 maps are listed in outputs/comparison_fixedseed_20261201_192448_387691/per_model.csv
   format: "GeoTIFF uint8 on the same grid as the features; 1 = clear-cut, 0 = not clear-cut, 255 = invalid"
   methods: [threshold, random_forest, unet]
 

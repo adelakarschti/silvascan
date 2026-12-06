@@ -134,7 +134,8 @@ SHA-256 must match the one recorded there). Then:
 
 - `estimate(map_label, ref_label, stratum, N_h)`: accuracies, F1, IoU and the
   adjusted clear-cut area with standard errors;
-- `bootstrap(...)`: confidence intervals for F1 and IoU.
+- `bootstrap(...)`: confidence intervals for user's and producer's accuracy,
+  F1 and IoU.
 
 The Hansen label raster is evaluated the same way, so the paper can also
 report how accurate the training labels are. Points labelled 9 ("cannot

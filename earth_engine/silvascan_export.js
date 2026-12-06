@@ -10,9 +10,9 @@
 var roi = ee.Geometry.BBox(25.0, 47.2, 25.26, 47.38);
 
 var CRS = 'EPSG:32635';
-// [pixel, 0, x_left, 0, -pixel, y_up] = grid for features files
+// [pixel, 0, x_left, 0, -pixel, y_top] = grid of the feature raster
 var GRID = [10, 0, 348510, 0, -10, 5249340];
-// UTM rectangle which covers the whole raster (2015 x 2049 px), slightly withdrawn 1 m
+// UTM rectangle covering the whole raster (2015 x 2049 px), shrunk by 1 m on each side
 var exportRegion = ee.Geometry.Rectangle([348511, 5228851, 368659, 5249339], CRS, false);
 
 // ==========================================
@@ -21,20 +21,20 @@ var exportRegion = ee.Geometry.Rectangle([348511, 5228851, 368659, 5249339], CRS
 var hansen = ee.Image('UMD/hansen/global_forest_change_2024_v1_12');
 var treeCover2000 = hansen.select('treecover2000');
 var lossYear = hansen.select('lossyear');
-var hProj = lossYear.projection();   // native grid Hansen (~30 m)
+var hProj = lossYear.projection();   // native Hansen grid (~30 m)
 
-// 10 pixela Hansen ~ 0.52 ha (9 pixels ~ 0.47 ha), so >= 10 pixel = 0.5 ha
+// At this latitude 10 Hansen pixels ~ 0.52 ha (9 pixels ~ 0.47 ha), so >= 10 pixels means >= 0.5 ha
 var MIN_PIXELS = 10;
 
-// 1 = loss 2020-2024 on land with >=30% coverage in 2000
+// 1 = loss in 2020-2024 where tree cover in 2000 was >= 30%
 var lossBin = lossYear.gte(20).and(lossYear.lte(24))
   .and(treeCover2000.gte(30)).unmask(0);
 
-// size of each spot (neighboring pixels, diagonal included), on grid Hansen
+// size of each loss patch (8-connected, diagonals included), counted on the native Hansen grid
 var patchSize = lossBin.connectedPixelCount(128, true).reproject(hProj);
 var bigLoss = lossBin.and(patchSize.gte(MIN_PIXELS));
 
-// stable forest: >=30% coverage in 2000 and no loss until 2024
+// stable forest: tree cover in 2000 >= 30% and no loss in 2001-2024
 var stable = treeCover2000.unmask(0).gte(30).and(lossYear.unmask(0).eq(0));
 
 // ==========================================
@@ -47,11 +47,11 @@ var insideRoi = ll.select('longitude').gte(25.0).and(ll.select('longitude').lt(2
 var label = ee.Image(255)
   .where(stable, 0)
   .where(bigLoss, 1)
-  .where(insideRoi.not(), 255)     // edges out of the zone = ignored
+  .where(insideRoi.not(), 255)     // pixels outside the AOI = ignored
   .rename('label')
   .toUint8();
 
-// VERIFYING: waiting 1 ~ 75.000, 0 = millions, 255 = margins (~190.000) + ignored
+// Check: expect about 75,000 pixels of 1, millions of 0, and 255 for the margins (~190,000) and ignored pixels
 var hist = label.reduceRegion({
   reducer: ee.Reducer.frequencyHistogram(),
   geometry: exportRegion,
@@ -59,10 +59,10 @@ var hist = label.reduceRegion({
   crsTransform: GRID,
   maxPixels: 1e9
 });
-print('Labels pixels (exporting grid):', hist);
+print('Label pixels (export grid):', hist);
 
 // ==========================================
-// 4. COMPOZITE SENTINEL-2 (for visual verification and reproducing)
+// 4. SENTINEL-2 COMPOSITES (features, and layers for visual checks)
 // ==========================================
 var csPlus = ee.ImageCollection('GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED');
 var BANDS = ['B2', 'B3', 'B4', 'B8', 'B11', 'B12'];
@@ -107,7 +107,7 @@ Map.addLayer(roi, {color: 'white'}, 'SilvaScan AOI T-01', true, 0.3);
 // ==========================================
 // 6. EXPORT
 // ==========================================
-// LABEL (new version)
+// Label raster
 Export.image.toDrive({
   image: label,
   description: 'silvascan_label_2020_2024_min05ha',
@@ -119,7 +119,7 @@ Export.image.toDrive({
   fileFormat: 'GeoTIFF'
 });
 
-// Features: already exported. kept for reproducing the output
+// Features were exported once; set EXPORT_FEATURES = true to export them again
 var EXPORT_FEATURES = false;
 if (EXPORT_FEATURES) {
   var features = before.regexpRename('$', '_pre')

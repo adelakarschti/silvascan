@@ -219,7 +219,7 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# date mari
+# Large data files (rasters, patches, model weights)
 data/raw/*
 data/processed/*
 !data/raw/.gitkeep
@@ -230,7 +230,7 @@ data/processed/*
 *.pt
 *.pth
 
-# secrete și energie
+# Secrets, CodeCarbon output and macOS metadata
 .env
 emissions.csv
 .DS_Store

@@ -9,7 +9,7 @@ and why they were chosen this way are described in
 While labelling, do **not** open or load:
 
 - the Hansen label raster (`data/labels/...tif`),
-- any prediction raster (`outputs/predictions/...`),
+- any prediction map (`pred_*.tif` under `outputs/`),
 - `config/validation_strata.csv` (it tells which stratum each point is in),
 - the `dNBR` band of the features file (the threshold method uses it directly).
 
@@ -252,7 +252,7 @@ A record of how these rules were applied, for the paper.
   used. For 118 of the 300 points (39%) the annotator found no high-resolution
   image after 2019, so the state in 2024 was judged from the composites alone.
   For 21 points the before image was from 2017. In the final reference, 12% of
-  the points judged from the composites alone are 1, against 28% of those with
+  the points judged from the composites alone are 1, against 27% of those with
   a 2025 image.
 - **Confidence rule.** Both annotators first gave `high` or `medium` to some
   labels 1 without a high-resolution image after 2019. The rule of section 4.1

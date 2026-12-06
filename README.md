@@ -55,10 +55,21 @@ data/raw/silvascan_features_2019_2024.tif        17 bands, float32
 data/labels/silvascan_label_2020_2024_min05ha.tif 0 stable forest, 1 clear-cut, 255 ignored
 ```
 
-The 11 prediction maps used in the paper (`*.tif`) and the trained models
-(`*.joblib`, `*.pt`) are not in git either. Their paths are listed in
-`outputs/comparison_fixedseed_20261201_192448_387691/per_model.csv`;
-`assess_accuracy` checks their SHA-256 before using them.
+The 11 prediction maps used in the paper (`*.tif`) are not in git either. They
+are in the same Drive folder, under `silvascan_predictions/predictions_export/`
+(one subfolder per method: `threshold`, `random_forest`, `unet`). Download
+`predictions_export` and copy each map to the path listed in
+`outputs/comparison_fixedseed_20261201_192448_387691/per_model.csv`:
+
+```bash
+EXPORT=~/Downloads/predictions_export   # where you saved the downloaded folder
+tail -n +2 outputs/comparison_fixedseed_20261201_192448_387691/per_model.csv | tr -d '\r' | cut -d, -f1,3 |
+while IFS=, read -r method dest; do mkdir -p "$(dirname "$dest")"; cp "$EXPORT/$method/$(basename "$dest")" "$dest"; done
+```
+
+`assess_accuracy` checks the SHA-256 of every map before using it. The trained
+models (`*.joblib`, `*.pt`) are neither in git nor on Drive; the maps are enough
+to reproduce the paper's results.
 
 ## Setup
 

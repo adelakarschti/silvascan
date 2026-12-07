@@ -42,7 +42,7 @@ and [Energy table and scenarios](#energy-table-and-scenarios-p3-09).
 |---|---|---|
 | Sentinel-2 L2A | `COPERNICUS/S2_SR_HARMONIZED` in Google Earth Engine, masked with Cloud Score+ (`GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED`) | 17 feature bands, summer 2019 and summer 2024 |
 | Hansen Global Forest Change v1.12 | `UMD/hansen/global_forest_change_2024_v1_12` in Google Earth Engine | training labels (loss 2020-2024) |
-| Manual reference | 300 stratified points split between two annotators (60 labelled by both), on dated high-resolution imagery (Google Earth Pro, Esri World Imagery Wayback, ANCPI orthophotos), see `docs/labeling_protocol.md` | accuracy assessment |
+| Manual reference | 300 stratified points split between two annotators (60 labelled by both), on dated high-resolution imagery in Google Earth Pro and the project composites, see `docs/labeling_protocol.md` (section 9) | accuracy assessment |
 | Country outlines | Natural Earth 1:50m admin-0 countries, v5.1.1 (`data/aoi/countries_ne50m.geojson`) | locator map in Figure 1 |
 | Forest area of Romania and the EU-27 | European Parliament fact sheet [The European Union and forests](https://www.europarl.europa.eu/factsheets/en/sheet/105/the-european-union-and-forests) (2020, Eurostat) | energy scenarios |
 
